@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: Catalog of the 22 classic design patterns (creational, structural, behavioral, after refactoring.guru) with the force each answers, trade-offs, and how each appears in Go, Python, PHP, and TypeScript. Use when a design problem may call for a pattern, when implementing or reviewing a named pattern, or when deciding whether a pattern is over-engineering.
+description: Use when a design problem may call for a pattern, when implementing or reviewing a named pattern (factory, strategy, observer, adapter, decorator, and others), or when deciding whether a pattern is over-engineering.
 ---
 
 # Design patterns

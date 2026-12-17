@@ -1,6 +1,6 @@
 ---
 name: refactoring
-description: Catalog of code smells and refactoring techniques (after refactoring.guru), with a safe-refactoring process. Use when writing, changing, or reviewing code and you see a smell (long method, large class, duplicate code, switch statements, feature envy, shotgun surgery), when asked to refactor or clean up code, or when deciding which refactoring technique fits a problem.
+description: Use when writing, changing, or reviewing code and a smell shows up (long method, large class, duplicate code, switch statements, feature envy, shotgun surgery), when asked to refactor or clean up code, or when choosing which refactoring technique fits a problem.
 ---
 
 # Refactoring

@@ -1,6 +1,6 @@
 ---
 name: api-contract-testing
-description: Contract-first rules for HTTP and event APIs - the OpenAPI or AsyncAPI document comes before the code, a functional test loads it and validates real requests and responses, mutation proves the test, and stubs are as strict as the real contract. Use when designing, hardening, building, testing, verifying, or reviewing any ticket that creates or changes an API, or when building on a stub of an unlanded API.
+description: Use when a ticket or change creates or changes an HTTP or event API, when writing or reviewing an OpenAPI or AsyncAPI document or its tests, or when building on a stub of an API that has not landed yet.
 ---
 
 # API contract testing

@@ -1,6 +1,6 @@
 ---
 name: cloud-platform-contexts
-description: Framing guidance per platform - AWS, Azure, Google Cloud, sovereign cloud, hybrid, multi-cloud, and on-prem - with each platform's well-architected framework, boundaries, and pitfalls, plus rules against vendor defaults and unjustified multi-cloud. Use when designing or reviewing architecture on a cloud platform, or when the platform choice itself is open.
+description: Use when designing or reviewing architecture on AWS, Azure, Google Cloud, a sovereign cloud, hybrid, multi-cloud, or on-prem, when the platform choice itself is open, or when a design leans on a vendor service or a multi-cloud claim.
 ---
 
 # Cloud platform contexts

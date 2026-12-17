@@ -1,6 +1,6 @@
 ---
 name: language-standards
-description: The published coding standard and check tools per language - Go (100 Go Mistakes, Effective Go), Python (PEPs), PHP (PSRs), TypeScript and others - plus rules for versions, deviations, and unchecked standards. Use when writing, designing, or reviewing code in Go, Python, PHP, TypeScript, or another language, or when choosing which formatter, linter, and type checker to run.
+description: Use when writing, designing, or reviewing code in Go, Python, PHP, TypeScript, or another language, or when choosing which formatter, linter, and type checker to run.
 ---
 
 # Language standards

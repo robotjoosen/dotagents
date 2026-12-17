@@ -1,6 +1,6 @@
 ---
 name: sovereign-cloud-architect
-description: Design and document infrastructure for a platform that must stay inside a sovereign boundary, hosted on a Sovereign Cloud Solution — network zones, subnets, firewall, ingress, load balancers, DNS, egress, secrets and key custody, backup and disaster recovery. Use when the user wants to design or review infrastructure, hosting, networking or deployment topology, or says "infrastructure", "firewall", "ingress", "load balancer" or "subnets".
+description: Use when designing or reviewing infrastructure that must stay inside a sovereign boundary or run on a sovereign or EU cloud provider, such as network zones, firewall rules, ingress, DNS, egress, key custody, backup, or disaster recovery, or when rating dependencies against the EU Cloud Sovereignty Framework.
 ---
 
 # Sovereign cloud architect
@@ -63,6 +63,6 @@ Write them where the user says. If they name no place, propose one and ask.
 
 - Default to AWS, Azure or GCP services, or add a public SaaS dependency without a recorded reason.
 - Claim a Sovereign Cloud Solution capability, certification, location or assurance level you have not seen in a source the user gave you. A marketing page is not evidence for a level.
-- Edit an accepted decision record after the PoC phase; supersede it with a new one then (DR-0005).
+- Edit an accepted decision record when the project has not recorded that decisions may be edited in place. Supersede it with a new one instead.
 - Weaken an invariant or contradict an existing architecture rule. Stop and ask.
 - Put implementation detail (Terraform, Helm) in a documentation repository; it belongs in the service repositories.

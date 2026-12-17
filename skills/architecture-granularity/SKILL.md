@@ -1,6 +1,6 @@
 ---
 name: architecture-granularity
-description: Choosing monolith, service, or microservice per part of a system from named forces, after Chris Richardson's microservices.io pattern language - granularity table, choosing rules, migration paths, the distributed-monolith smell, and the pattern groups a distributed design must address. Use when deciding or reviewing system decomposition, service boundaries, or a move between granularities.
+description: Use when deciding or reviewing system decomposition, service boundaries, monolith versus microservices, a split or merge of services, or a suspected distributed monolith.
 ---
 
 # Architecture granularity
