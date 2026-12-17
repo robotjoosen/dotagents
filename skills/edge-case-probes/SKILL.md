@@ -1,6 +1,6 @@
 ---
 name: edge-case-probes
-description: "Use when hunting for bugs the author did not think of: writing tests for a change, reviewing a diff for edge cases, checking that tests would catch a regression, or chasing a flaky test."
+description: "Use when hunting for bugs the author did not think of: writing tests for a change, reviewing a diff for edge cases, mutation testing, checking that tests would catch a regression, verifying a fix against the real running stack, or chasing a flaky test."
 ---
 
 # Edge-case probes
