@@ -22,8 +22,8 @@ The amount of documentation scales with the project. The level is set in the fro
 | Specs | Acceptance criteria and named scenarios per feature in the section | `specs/<feature>/spec.md` for features and APIs that others depend on | Plus `scenarios.feature` per feature and `specs/contracts/`; every feature has a spec |
 | Front matter | None | `type`, `title`, `description` | Plus `status` and `owner` |
 | Folder index | None | `index.md` in every folder | Same |
-| Audit | Dead links, glossary use, vision still true | Level 1, plus structure, references, duplication, and spec drift | Every check below, including authority, coverage, and mechanical checks in CI |
-| Escalation | Vision and scope changes only | Plus standards and conflicting decisions | All triggers below |
+| Audit | Dead links, glossary use, vision still true | Level 1, plus structure, references, duplication, and spec drift | Level 2, plus authority, testability, and coverage, with the mechanical checks (paths exist, no reference cycle, front matter and indexes complete, every criterion tagged) required in CI |
+| Escalation | Vision and scope changes only | Plus standards and conflicting decisions | Plus changes to ownership, risks, definition of done, or the change process, and any conflict in the hierarchy of authority |
 
 Rules for levels:
 
