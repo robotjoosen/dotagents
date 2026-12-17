@@ -1,6 +1,6 @@
 ---
 name: dig
-description: Use when the user wants to understand one subject in depth - "dig into X", "deep dive on X", "help me really understand X", "teach me X from the ground up", "explain X and where to read more" - or asks for a mindmap, the original sources, or a reading path on a topic.
+description: Use when the user wants to understand one subject in depth - "dig into X", "deep dive on X", "help me really understand X", "teach me X from the ground up", "explain X and where to read more" - or asks for a mindmap or concept map, the original sources, or a reading path on a topic.
 ---
 
 # Dig into a subject
@@ -16,13 +16,13 @@ A dig leaves the user able to explain the subject, see its shape, and read on fr
    - **Depth:** quick (about 3 sources), standard (5 to 8), or thorough (10 or more).
    - **Output:** claude.ai artifact or markdown.
    No answer, or you cannot ask: take the first option of each, and state the answers you assumed in the dig's first line. The level sets the words in "In one minute" and the first "Go deeper" item; the goal sets which facts make the top 10.
-2. **Find the shape.** Search for an overview (an encyclopedia entry, a survey, a hub site) to learn the 4 to 7 parts the subject breaks into. These become the subtopics and the mindmap branches.
+2. **Find the shape.** Search for an overview (an encyclopedia entry, a survey, a hub site) to learn the 4 to 7 parts the subject breaks into. These become the subtopics. Note how the key concepts act on each other (issues, requires, replaces, limits): these relations become the map's edges.
 3. **Find the standard or specification.** Search for the document that defines the subject: an RFC (IETF), ISO/IEC, W3C, IEEE, ECMA, NIST, ETSI, or WHATWG standard, a language or format spec, or an industry body's spec. Open it and note its identifier, version or year, and status (current, draft, superseded by X). Several apply: list the 1 to 3 that define the core. None exists: say so, and name the de facto reference (reference implementation, founding paper, or official docs) and open that instead.
 4. **Find and open the primary sources.** For the subject and for each subtopic, find the primary source: the paper that introduced it, the spec or standard, the official documentation, the originator's own writing or talk, the primary dataset. Overviews point you to them; follow the citations. Open each one (fetch the page, abstract, or DOI landing page) before you cite it.
 5. **Write the dig** in the shape below.
-6. **Check before you answer.** Every URL in the dig is in your list of opened pages. Every mindmap branch has its subtopic section, in the same order. The top 10 has exactly 10 facts, each with a link.
+6. **Check before you answer.** Every URL in the dig is in your list of opened pages. Every map node names an existing subtopic, every subtopic has at least one node, and every edge has a verb label. The top 10 has exactly 10 facts, each with a link.
 7. **Deliver.**
-   - **claude.ai artifact:** read the artifact server's guide (topics pages and diagrams) first, then publish the dig as one page that renders the mindmap. Reply with the link and the "In one minute" text. No artifact tool, or the publish fails: deliver markdown and say why.
+   - **claude.ai artifact:** read the artifact server's guide (topics pages and diagrams) first, then publish the dig as one page that draws the map as inline SVG (boxes and labelled arrows; Mermaid does not render there). Reply with the link and the "In one minute" text. No artifact tool, or the publish fails: deliver markdown and say why.
    - **Markdown:** write `dig-<subject-slug>.md` in the working directory, or reply inline when there is no working directory. Reply with the path.
 
 ## Sources rule
@@ -64,20 +64,16 @@ None exists: "No formal standard: <why>. De facto reference: [<title>](<url>)."
 
 ## Map
 ```mermaid
-mindmap
-  root((<subject>))
-    <Branch 1>
-      <leaf>
-      <leaf>
-    <Branch 2>
-      <leaf>
+flowchart LR
+  A["<Concept><br/><small>Subtopic 1</small>"] -->|<verb>| B["<Concept><br/><small>Subtopic 2</small>"]
+  C["<Concept><br/><small>Subtopic 1</small>"] -->|<verb>| B
 ```
 
 ## Subtopics
-### <Branch 1>
+### <Subtopic 1>
 What it is (2-4 sentences). Why it matters. The hard part or a common misconception.
 Source: [<title>](<url>) - <kind>
-(No opened source for a branch: find one, or merge the branch into another.)
+(No opened source for a subtopic: find one, or merge it into another.)
 
 ## Primary sources
 | Source | Kind | Year | Why read it |
@@ -95,6 +91,9 @@ At least one item is not a paper.
 <sources you wanted but could not open, with the reason; "none" if none>
 ````
 
-## Mindmap syntax
+## Map rules
 
-Mermaid mindmaps nest by indentation. Brackets and parentheses inside a label change the node shape, so keep labels to plain words of 4 or fewer. Write "OR-Set" not "OR-Set (observed-remove)". 4 to 7 branches, at most 3 leaves each.
+The map is a concept graph, not a spider map: nodes are the subject's concepts (actors, artifacts, rules, versions), and each edge is a verb that makes a sentence, such as "PKCE binds the authorization code". No edge from a hub node to every concept.
+- 8 to 14 nodes and about as many edges. Each node shows its subtopic as a second line, in the subtopics' order of first appearance.
+- Edge labels are 1 to 4 words. Concept labels are 4 words or fewer: no brackets or parentheses inside a label, because they break Mermaid syntax. Write "OR-Set", not "OR-Set (observed-remove)".
+- Lay out the main flow in one direction, and keep arrows from crossing labels. Mark the one central concept (accent fill in SVG).
