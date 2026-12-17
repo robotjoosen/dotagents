@@ -14,7 +14,7 @@ Program state lives in files, not in your context. The coordinator is the only w
 | File | Holds |
 | --- | --- |
 | `standing-orders.md` | Numbered constraints: model policy, verification bar, forbidden paths, escalation rules. Quote the human's rulings word for word. About to restate an instruction? Add it here first. |
-| `tickets/<ticket-id>.md` | The product promise, in the `ticket-hardening` skill's format. |
+| `tickets/<ticket-id>.md` | The product promise each unit serves. |
 | `briefs/<unit-id>.md` | One small unit of work for one worker, in the format of `references/brief.md`. A ticket splits into one or more briefs. |
 | `units.tsv` | One row per brief, rewritten in place. |
 | `ledger.tsv` | One row per verdict or landing. Append only; never edit a row. |
@@ -29,7 +29,7 @@ A unit moves only along these arrows, and only when the condition holds:
 
 | Move | Condition |
 | --- | --- |
-| draft → queued | The brief fills every field; its ticket is `ready` (`ticket-hardening`); every unit in its DEPENDS ON is landed. |
+| draft → queued | The brief fills every field; its ticket is ready to be picked up; every unit in its DEPENDS ON is landed. |
 | queued → running | Worker spawned; `branch`, `worker`, `model` filled. |
 | running → needs-verify | The worker reported and its work is committed. |
 | needs-verify → verified | The newest ledger row for the id is `pass`, at the branch's current head SHA, by a `verifier_model` other than `model`. |
