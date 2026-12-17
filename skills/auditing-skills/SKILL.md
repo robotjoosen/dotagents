@@ -1,6 +1,6 @@
 ---
 name: auditing-skills
-description: Use when reviewing, auditing, cleaning up, or improving agent skills (SKILL.md files) - a skill that does not trigger, triggers on the wrong task, gets ignored or half-followed, overlaps another skill, has grown too long, or is about to be published after a change.
+description: Use when reviewing, auditing, cleaning up, or improving agent skills (SKILL.md files) - a skill that does not trigger, triggers on the wrong task, gets ignored or half-followed, overlaps another skill, has grown too long, may be behind the latest developments in agent skills and harnesses, or is about to be published after a change; also when looking for new skills worth adding.
 ---
 
 # Auditing skills
@@ -13,9 +13,9 @@ A skill is a standalone component: an agent loads it by its description alone, w
 2. **Run the mechanical checks.** `python3 scripts/check_skills.py <skills-dir> [--forbid name ...]`. Pass the names of agents, people, or projects that must not appear in a skill with `--forbid`. Fix every error before judging content; warnings need a look.
 3. **Judge each skill** against the checklist below. Read the whole SKILL.md and every file it points to.
 4. **Judge the set.** Compare skills with each other: overlap, contradiction, the same rule worded differently.
-5. **Check freshness** when the user asks or a skill names versions, tools, or formats: compare against current primary sources with `references/sources.md`. Send only generic topics to the web.
+5. **Scan for developments.** In every audit, search current primary and community sources with `references/sources.md` for new skill-format features, harness capabilities, and practices, and for staleness in the versions, tools, and formats the skills name. Turn each relevant item into an improvement to a named skill or a proposed new skill. Send only generic topics to the web.
 6. **Rank findings** Blocker, Major, Minor, Nit, each with file, line, and evidence. Within a rank, findings that serve the user's goal or problems come first.
-7. **Improve** the skills (see Improving). At most 8 changes per audit; "No changes needed" is a valid result.
+7. **Improve** the skills and propose new ones (see Improving). At most 8 changes per audit; "No changes needed" is a valid result.
 8. **Verify the diff** in a fresh context (see `references/improving.md`) and re-run step 2, then report.
 
 ## Ground rules
@@ -45,7 +45,7 @@ A skill is a standalone component: an agent loads it by its description alone, w
 
 - **Overlap.** Two descriptions that match the same task make the choice random. Merge them, or sharpen both triggers so each names what the other does not.
 - **Contradiction.** The same rule must say the same thing everywhere it appears. Because skills are standalone, some rules are deliberately duplicated; list each duplicate so a change is applied to all copies.
-- **Gaps.** A task the set's owner does often that no description would trigger on.
+- **Gaps.** A task the set's owner does often, or a capability found in step 5, that no description would trigger on. Propose a new skill for each.
 
 ## Improving
 
@@ -56,5 +56,6 @@ Read `references/improving.md` before changing a skill. It covers what to change
 - Skills audited and the script's summary line.
 - Findings ranked, each with file, line, and evidence or the label `inferred`.
 - Changes made, with paths; changes proposed but not made.
+- New skills proposed, each with name, description, the gap it fills, and its source.
 - Duplicated rules across skills, listed so they stay in step.
 - What was not checked (for example: no behavior test was run).

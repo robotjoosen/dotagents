@@ -26,6 +26,18 @@ OLD:      <exact current text; it must occur exactly once in the file>
 NEW:      <replacement text>
 ```
 
+For a proposed new skill, one block instead:
+
+```text
+S<n>: <skill name, lowercase-hyphenated, says what you do>
+Description: <"Use when ..." trigger, third person, no workflow summary>
+Gap:      <the task or capability no current skill triggers on>
+Source:   <URL, date, trust label>, or "audit finding"
+Outline:  <3-5 lines: the steps or rules the body would hold>
+```
+
+Creating the skill is a separate task the user starts; the audit only proposes it.
+
 Keep each change small and in the file's own structure and voice. Ask for approval per change; nothing unapproved is applied, and an unanswered change is neither approved nor skipped.
 
 ## Apply
