@@ -25,7 +25,7 @@ Check each that applies to the change:
 
 - Mutate in a throwaway worktree or copy, never in the working tree: rename a field, flip a status, drop a required property, invert a condition. Confirm a test fails.
 - A surviving mutant is a finding and a candidate for a new test.
-- Before reporting one, name an input on which the mutant's output differs from the original. If there is none, the mutant is equivalent: list it as `equivalent`, not as a gap.
+- Before reporting one, name an input on which the mutant's output differs from the original. Try values and types the signature does not rule out (floats, None, negatives, huge) and count a different exception as a different output. Killable mutants are often wrongly called equivalent. Only when no input differs, list it as `equivalent` with the reason, not as a gap.
 - A mutation list written before the code reflects the bugs the author thought of. Add your own probes. Surviving ones become the next ticket's required mutants.
 - A mutant that only an e2e test kills is not protected while e2e is skipped in CI.
 
@@ -44,5 +44,11 @@ A worker's report is a claim, not evidence. Re-prove runtime behavior on the rea
 - Flaky is a finding, not noise. Reproduce it, then report the conditions.
 
 ## Reporting
+
+Start the report with one line per probe in the probe list, none left out:
+
+```text
+<probe>: probed | not applicable (<why>) | not probed (<why>) - <result>
+```
 
 A failure is reported with the exact command, input, and output. A hunch is labeled `guess`.
