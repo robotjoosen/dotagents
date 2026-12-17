@@ -20,7 +20,7 @@ def frontmatter(text):
     for line in m.group(1).splitlines():
         if ":" in line and not line.startswith(" "):
             k, v = line.split(":", 1)
-            fields[k.strip()] = v.strip()
+            fields[k.strip()] = v.strip().strip("\"'")  # YAML quotes are not part of the value
     return fields, text[m.end():]
 
 
