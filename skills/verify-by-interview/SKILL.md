@@ -1,0 +1,39 @@
+---
+name: verify-by-interview
+description: Verifying a finished ticket or change through a short explanation plus interview-style questions derived from the acceptance criteria, with verdict rules (head SHA, evidence, cross-model, fix tickets). Use when verifying a worker's result, reviewing a change for a verdict, or writing a verifier brief.
+---
+
+# Verify by interview
+
+Verification is a conversation, not a checklist scan. Scale it to the ticket, but always include both parts.
+
+## 1. Short explanation
+
+The worker (or verifier) states in 2–4 sentences:
+
+- What changed.
+- Why that change satisfies the ticket's desired outcome.
+- How a regression would be caught.
+
+## 2. Interview-style questioning
+
+Ask a small set of questions directly derived from the acceptance criteria, one per major criterion. The respondent answers in their own words; "yes" is not enough. Examples:
+
+- "This criterion says the API returns 400 for a missing birth date. Walk me through the code path that enforces that."
+- "This criterion says the model uses a UUID primary key. Where is that configured, and what migration supports it?"
+- "If I changed the email field to allow duplicates, which test would fail?"
+
+A reviewer who cannot answer a question from the code asks the author.
+
+## Verdict rules
+
+- CI green is an input, not a verdict. "It compiles" is not verified.
+- Behavior changes need a test that would fail without the change, or a run against the real artifact.
+- A verdict belongs to one head SHA. A new SHA voids it. Record verdict, SHA, and evidence together.
+- A worker's report is a claim, not evidence. The diff, not the worker's account, shows what changed. Re-prove runtime claims on the real stack (real container, raw sockets, parallel requests, fuzzed inputs, the original failure reproduced on the fixed build) and name each claim as a check in the verifier brief. Compare collected test IDs with the previous SHA; none may go missing.
+- For an API ticket, check that the contract document exists, covers every endpoint, method, and status the code serves, and that the contract test fails when the contract or a response is mutated. A contract test that reads no contract file is a failed verdict.
+- A ticket's verifier runs on a different model than its worker. Same-model verification is one model agreeing with itself and does not count. Agreement across models is high signal.
+- A failed verdict gets a fresh fix ticket, not a re-verify.
+- After two failed rounds on one design, reopen the design before opening a third fix ticket. If a verifier keeps finding new routes outside the ticket, the design is the problem.
+- When a verifier passes a worker's undeclared design decision, record the decision in the verdict evidence.
+- Findings use one scale: Blocker, Major, Minor, Nit. An open Blocker or Major fails the verdict.

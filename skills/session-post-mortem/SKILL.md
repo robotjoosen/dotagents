@@ -1,0 +1,39 @@
+---
+name: session-post-mortem
+description: Use when asked for a post-mortem, retrospective, or lessons learned across past agent sessions, when the same mistakes or corrections keep recurring, or when deciding which skills to create or improve based on how work actually went.
+---
+
+# Session post-mortem
+
+Past sessions show what agents actually do: where the user had to correct them, which tools they misused, which skills they never loaded. A post-mortem turns recurring patterns into new or better skills. One bad session is an anecdote; a pattern across sessions is a finding.
+
+## Process
+
+1. **Scope.** Default: every session since the last post-mortem (the newest folder under `~/.agents/post-mortem/`), otherwise the last 30 days. The user may narrow it to a project or a date.
+2. **Digest.** Run `python3 scripts/digest_sessions.py ~/.agents/post-mortem/<YYYY-MM-DD> --since <date> [--project <text>] [--source all|opencode|claude]`. It reads opencode sessions (`~/.local/share/opencode/opencode.db`) and Claude Code sessions (`~/.claude/projects/*/*.jsonl`) read-only, and writes `index.tsv` (sessions ranked by trouble score) and one digest per session in `sessions/`.
+3. **Read.** Read every digest with a score above 0, highest first, plus five with score 0 as a control. Open the full session only when a digest is not enough to judge: `opencode session export <id>` for opencode, the session's `.jsonl` file for Claude Code. Compare the two sources: a mistake made in both is a skill gap, a mistake made in one may be a tool or harness difference.
+4. **Record observations.** For each problem: session id, what happened, what the user said, and the root cause. Write them to `observations.md` in the run folder.
+5. **Find patterns.** Group observations by root cause, using the signal table in `references/patterns.md`. A pattern needs two or more sessions, or one session with a Blocker (data loss, a leaked secret, a destructive action without consent).
+6. **Decide the fix** per pattern with the decision table in `references/patterns.md`. Not every pattern is a skill: project-specific lessons go to that project's instructions, mechanical ones to a script or hook, one-offs to a watch list. Rank fixes: Blocker patterns first, then by how many sessions show the pattern. At most 8 changes per run; fewer is better. "No skill changes needed" is a valid result.
+7. **Change skills.** Copy the skills directory to `skills-before/` in the run folder. Then make each change as a small, exact replacement that keeps the skill's structure and voice; no rewrites, no cosmetic edits. Settings, hooks, permissions, and instructions files are proposed in the report, never edited in this step.
+8. **Verify the diff.** Run `diff -ru <run folder>/skills-before <skills dir>`. Every hunk must belong to a planned change; any other hunk is a failure to fix before reporting. Each changed skill still has valid frontmatter with `name` and `description`, and every path and section it names still exists.
+9. **Report** and write `report.md` to the run folder.
+
+## Skill rules
+
+- A skill is standalone: no reference to an agent, a person, another skill, or a project. Inline what it needs.
+- Never copy session content into a skill: no secrets, personal data, client or project names, paths, or quotes. Generalize the lesson.
+- Description: starts with "Use when", third person, triggers only, no workflow summary, under 500 characters.
+- Body under about 500 words; long reference goes to `references/`.
+- Prefer improving an existing skill over adding a new one with an overlapping trigger.
+- Cite the evidence for every change in the report, not in the skill.
+- When a session can be replayed, check the change: run the task that failed with the changed skill in a fresh context and confirm the behavior changed.
+
+## Report
+
+- Scope: date range, projects, sessions read, and how many scored above 0.
+- Patterns, ranked Blocker, Major, Minor, Nit, each with session ids as evidence and the root cause.
+- Skills created and changed, with paths and the pattern each answers.
+- Proposed non-skill fixes (project instructions, scripts, config), not applied.
+- Watch list: one-off problems to look for next time.
+- What was not checked: sessions skipped, changes not tested.
