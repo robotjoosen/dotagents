@@ -14,12 +14,16 @@ A dig leaves the user able to explain the subject, see its shape, and read on fr
    - **Goal:** why dig? Decide or choose, build or implement, explain or teach, or curiosity.
    - **Level:** new to it, have used it, or work with it daily.
    - **Depth:** quick (about 3 sources), standard (5 to 8), or thorough (10 or more).
+   - **Output:** claude.ai artifact or markdown.
    No answer, or you cannot ask: take the first option of each, and state the answers you assumed in the dig's first line. The level sets the words in "In one minute" and the first "Go deeper" item; the goal sets which facts make the top 10.
 2. **Find the shape.** Search for an overview (an encyclopedia entry, a survey, a hub site) to learn the 4 to 7 parts the subject breaks into. These become the subtopics and the mindmap branches.
 3. **Find the standard or specification.** Search for the document that defines the subject: an RFC (IETF), ISO/IEC, W3C, IEEE, ECMA, NIST, ETSI, or WHATWG standard, a language or format spec, or an industry body's spec. Open it and note its identifier, version or year, and status (current, draft, superseded by X). Several apply: list the 1 to 3 that define the core. None exists: say so, and name the de facto reference (reference implementation, founding paper, or official docs) and open that instead.
 4. **Find and open the primary sources.** For the subject and for each subtopic, find the primary source: the paper that introduced it, the spec or standard, the official documentation, the originator's own writing or talk, the primary dataset. Overviews point you to them; follow the citations. Open each one (fetch the page, abstract, or DOI landing page) before you cite it.
 5. **Write the dig** in the shape below.
 6. **Check before you answer.** Every URL in the dig is in your list of opened pages. Every mindmap branch has its subtopic section, in the same order. The top 10 has exactly 10 facts, each with a link.
+7. **Deliver.**
+   - **claude.ai artifact:** read the artifact server's guide (topics pages and diagrams) first, then publish the dig as one page that renders the mindmap. Reply with the link and the "In one minute" text. No artifact tool, or the publish fails: deliver markdown and say why.
+   - **Markdown:** write `dig-<subject-slug>.md` in the working directory, or reply inline when there is no working directory. Reply with the path.
 
 ## Sources rule
 
