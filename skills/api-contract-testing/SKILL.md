@@ -11,6 +11,7 @@ An API is only specified when a contract document exists, and the contract is on
 
 - For an HTTP or event API, the contract is an OpenAPI or AsyncAPI document in `docs/specs/contracts/`. It is written or updated before implementation starts.
 - The contract covers every path, method, parameter, status code (including errors), header, and schema.
+- A new contract uses the latest spec version the project's validator supports: OpenAPI 3.2 (3.2.1, September 2026) or AsyncAPI 3.1 (January 2026), else OpenAPI 3.1. Check these are still current at https://spec.openapis.org/oas/latest.html and https://www.asyncapi.com/docs/reference/specification/latest.
 - Specs and tickets reference the contract. They do not restate it.
 - A ticket whose API has no contract is not hardened.
 
