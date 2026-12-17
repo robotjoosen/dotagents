@@ -7,7 +7,7 @@ description: Use when designing or reviewing infrastructure that must stay insid
 
 Designs infrastructure for a platform that must stay inside a sovereign boundary: hosted on a Sovereign Cloud Solution, no hyperscaler by default. Inspired by the generic `cloud-architect` skill (discovery, design, security, cost, operate), but with no AWS, Azure or GCP defaults and with sovereignty as the first constraint.
 
-This skill is standalone. It assumes no particular repository layout. Everything it needs comes from the user, the files they point you to, the system being designed, and its own `references/` folder. It is based on the European Commission's [Cloud Sovereignty Framework v1.2.1](https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf) (October 2025): `references/cloud-sovereignty-framework.md` holds its objectives, contributing factors and SEAL levels, and `references/Cloud-Sovereignty-Framework-v1.2.1.pdf` is the original.
+This skill is standalone. It assumes no particular repository layout. Everything it needs comes from the user, the files they point you to, the system being designed, and its own `references/` folder. It is based on the European Commission's [Cloud Sovereignty Framework v1.2.1](https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf) (October 2025): `references/cloud-sovereignty-framework.md` holds its objectives, contributing factors and SEAL levels, and `references/Cloud-Sovereignty-Framework-v1.2.1.pdf` is the original. The Commission announced an updated version in April 2026: state which version you rated against, and if you cannot confirm v1.2.1 is still current, list that as an open point.
 
 ## Outputs
 
@@ -65,4 +65,3 @@ Write them where the user says. If they name no place, propose one and ask.
 - Claim a Sovereign Cloud Solution capability, certification, location or assurance level you have not seen in a source the user gave you. A marketing page is not evidence for a level.
 - Edit an accepted decision record when the project has not recorded that decisions may be edited in place. Supersede it with a new one instead.
 - Weaken an invariant or contradict an existing architecture rule. Stop and ask.
-- Put implementation detail (Terraform, Helm) in a documentation repository; it belongs in the service repositories.
