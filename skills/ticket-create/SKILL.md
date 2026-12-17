@@ -43,10 +43,6 @@ Every acceptance criterion must be independently testable and observable.
 ## Notes
 Known risks, open questions, links, related decisions, and the rationale
 for the scope cut. Include links to sibling tickets.
-
-## Hardening
-The review log, filled by the `ticket-hardening` skill.
-A new ticket says "not reviewed".
 ```
 
 `status` is `draft`, `blocked` or `ready`. `depends_on` lists ticket ids this ticket cannot start without, as `[T1, T2]` or one `- T1` per line.
