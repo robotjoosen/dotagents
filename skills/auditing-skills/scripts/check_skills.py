@@ -3,6 +3,7 @@
 Usage: python3 check_skills.py <skills-dir or one skill folder> [--forbid NAME ...]
 Exit code 1 when any error is found.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -78,6 +79,20 @@ def check(skill_dir, siblings, forbid):
     return errs, warns
 
 
+def not_owned(skills_root):
+    """Skill names listed in a skills lock file next to or inside the skills directory: installed, not the user's."""
+    names = set()
+    for d in (skills_root, skills_root.parent):
+        for lock in (".skill-lock.json", "skills-lock.json"):
+            f = d / lock
+            if f.is_file():
+                try:
+                    names |= set(json.loads(f.read_text()).get("skills", {}))
+                except (ValueError, AttributeError):
+                    print(f"warn  unreadable lock file {f}")
+    return names
+
+
 def main(argv):
     if not argv or argv[0].startswith("-"):
         sys.exit(__doc__)
@@ -90,6 +105,8 @@ def main(argv):
     else:
         dirs = sorted(d for d in root.iterdir() if d.is_dir() and not d.name.startswith("."))
         siblings = {d.name for d in dirs}
+    skipped = sorted(d.name for d in dirs if d.name in not_owned(dirs[0].parent if dirs else root))
+    dirs = [d for d in dirs if d.name not in skipped]
     n_err = n_warn = 0
     for d in dirs:
         errs, warns = check(d, siblings, forbid)
@@ -101,6 +118,8 @@ def main(argv):
                 print(f"  ERROR {e}")
             for w in warns:
                 print(f"  warn  {w}")
+    if skipped:
+        print(f"skipped, not owned (lock file): {', '.join(skipped)}")
     print(f"\n{len(dirs)} skills, {n_err} errors, {n_warn} warnings")
     return 1 if n_err else 0
 
