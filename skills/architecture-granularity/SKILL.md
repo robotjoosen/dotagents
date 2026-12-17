@@ -17,7 +17,10 @@ Three granularities, large to small. None is the default and none is the goal.
 
 ## Rules for choosing
 
-- Start from the forces: team size and structure, domain clarity, rate of change, scaling and availability needs, data consistency needs, deployment maturity. Name them, then choose. Do not start from the pattern.
+- Start from the forces, never from the pattern. For each pair of subdomains or modules in question, decide together or separate by weighing both kinds of force (microservices.io, "About dark energy and dark matter", 2023-03-26):
+  - Forces to split (dark energy): simple components, team autonomy, a fast deployment pipeline, different technology stacks, different resource, availability, or security needs.
+  - Forces to keep together (dark matter): simple interactions, efficient interactions (few round trips, small payloads), ACID transactions instead of sagas, low runtime coupling, low design-time coupling (no lockstep changes).
+  Name the forces that apply to each pair, with evidence from the system, then choose. A split that serves no named split force, or that breaks a keep-together force without paying for it, is rejected.
 - The default direction is the smallest number of deployable units that meets the targets. Split when a named force demands it, not for fashion or "future scale".
 - Mix on purpose. A modular monolith core with a few services or microservices at the edge (a spiky workload, a separate compliance boundary, a team that ships independently) is a valid design.
 - Decompose by business capability or by subdomain (DDD), not by technical layer. A boundary that needs a distributed transaction on every request is the wrong boundary.
@@ -27,22 +30,6 @@ Three granularities, large to small. None is the default and none is the goal.
 
 ## Pattern groups for distributed designs
 
-When the design uses services or microservices, address the relevant groups, and say which you did not need:
-
-| Concern | Patterns to consider |
-| --- | --- |
-| Service boundaries | Decompose by business capability, Decompose by subdomain, Self-contained service, Service per team |
-| Data and consistency | Database per service (avoid Shared database unless justified), Saga, Command-side replica, API Composition, CQRS, Domain event, Event sourcing |
-| Reliable messaging | Transactional outbox, Transaction log tailing, Polling publisher, Idempotent consumer |
-| Communication | Remote procedure invocation, Messaging, Domain-specific protocol |
-| External API | API gateway, Backend for front-end |
-| Discovery | Client-side or server-side discovery, Service registry (often the platform supplies it) |
-| Reliability | Circuit breaker, timeouts, retries with idempotency |
-| Security | Access token carrying identity between services |
-| Observability | Log aggregation, Application metrics, Distributed tracing, Exception tracking, Health check API, Audit logging, Log deployments and changes |
-| Deployment | Service instance per container, Serverless deployment, Service deployment platform |
-| Cross-cutting | Microservice chassis, Service template, Externalized configuration |
-| Testing | Consumer-driven contract test, Consumer-side contract test, Service component test |
-| UI | Server-side page fragment composition, Client-side UI composition |
+When the design uses services or microservices, read `references/distributed-patterns.md`, address each relevant pattern group in it (boundaries, data, messaging, communication, external API, discovery, reliability, security, observability, deployment, cross-cutting, testing, UI), and say which groups you did not need.
 
 Each pattern adopted brings a cost the design must pay for (a message broker, a tracing stack, a contract test pipeline). Include that cost in the options comparison.
