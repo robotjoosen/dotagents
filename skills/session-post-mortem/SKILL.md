@@ -14,10 +14,11 @@ Past sessions show what agents actually do: where the user had to correct them, 
 3. **Read.** Read every digest with a score above 0, highest first, plus five with score 0 as a control. Open the full session only when a digest is not enough to judge: `opencode session export <id>` for opencode, the session's `.jsonl` file for Claude Code. Compare the two sources: a mistake made in both is a skill gap, a mistake made in one may be a tool or harness difference.
 4. **Record observations.** For each problem: session id, what happened, what the user said, and the root cause. Write them to `observations.md` in the run folder.
 5. **Find patterns.** Group observations by root cause, using the signal table in `references/patterns.md`. A pattern needs two or more sessions, or one session with a Blocker (data loss, a leaked secret, a destructive action without consent).
-6. **Decide the fix** per pattern with the decision table in `references/patterns.md`. Not every pattern is a skill: project-specific lessons go to that project's instructions, mechanical ones to a script or hook, one-offs to a watch list. Rank fixes: Blocker patterns first, then by how many sessions show the pattern. At most 8 changes per run; fewer is better. "No skill changes needed" is a valid result.
-7. **Change skills.** Copy the skills directory to `skills-before/` in the run folder. Then make each change as a small, exact replacement that keeps the skill's structure and voice; no rewrites, no cosmetic edits. Settings, hooks, permissions, and instructions files are proposed in the report, never edited in this step.
-8. **Verify the diff.** Run `diff -ru <run folder>/skills-before <skills dir>`. Every hunk must belong to a planned change; any other hunk is a failure to fix before reporting. Each changed skill still has valid frontmatter with `name` and `description`, and every path and section it names still exists.
-9. **Report** and write `report.md` to the run folder.
+6. **Decide the fix** per pattern with the decision table in `references/patterns.md`. Not every pattern is a skill: project-specific lessons go to that project's instructions, mechanical ones to a script or hook, one-offs to a watch list. Rank fixes: Blocker patterns first, then by how many sessions show the pattern. Give every pattern its fix; there is no cap on changes. "No skill changes needed" is a valid result.
+7. **Change skills.** Change only skills the user owns. A skill listed in a skills lock file next to the skills directory (`.skill-lock.json`, `skills-lock.json`), loaded from a plugin or package cache, or named by the user as someone else's is not theirs: propose its fix in the report and leave its files alone. Copy the skills directory to `skills-before/` in the run folder. Then make each change as a small, exact replacement that keeps the skill's structure and voice; no rewrites, no cosmetic edits. Settings, hooks, permissions, and instructions files are proposed in the report, never edited in this step.
+8. **Benchmark each change** before keeping it. First write 2 to 4 pass/fail criteria: the failure the pattern shows, plus one regression check. Run the task that failed in the sessions with the old and the new version, 3 runs each, every run in a fresh context (a subagent) on a different model, the same models for both versions. Keep the change only when the new version passes more criteria, nothing that passed with the old version on a model fails with the new one on that model, and each targeted criterion passes in at least 2 of 3 new runs. Otherwise restore the old text from `skills-before/`. A change you cannot benchmark is restored too and reported as proposed, not made.
+9. **Verify the diff.** Run `diff -ru <run folder>/skills-before <skills dir>`. Every hunk must belong to a planned change; any other hunk is a failure to fix before reporting. Each changed skill still has valid frontmatter with `name` and `description`, and every path and section it names still exists.
+10. **Report** and write `report.md` to the run folder.
 
 ## Skill rules
 
@@ -27,13 +28,12 @@ Past sessions show what agents actually do: where the user had to correct them, 
 - Body under about 500 words; long reference goes to `references/`.
 - Prefer improving an existing skill over adding a new one with an overlapping trigger.
 - Cite the evidence for every change in the report, not in the skill.
-- When a session can be replayed, check the change: run the task that failed with the changed skill in a fresh context and confirm the behavior changed.
 
 ## Report
 
 - Scope: date range, projects, sessions read, and how many scored above 0.
 - Patterns, ranked Blocker, Major, Minor, Nit, each with session ids as evidence and the root cause.
-- Skills created and changed, with paths and the pattern each answers.
+- Skills created and changed, with paths, the pattern each answers, and its benchmark result; fixes proposed but not made, with the reason.
 - Proposed non-skill fixes (project instructions, scripts, config), not applied.
 - Watch list: one-off problems to look for next time.
 - What was not checked: sessions skipped, changes not tested.
