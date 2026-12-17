@@ -1,30 +1,56 @@
 # Brief format
 
-A brief is one small unit of work: one worker, one branch or worktree, one verifiable result. It is the only thing the worker sees, so it stands on its own. A ticket that needs more than one writer, branch, or verify run becomes more than one brief.
+A brief is one small unit of work: one worker, one branch or worktree, one verifiable result. The worker sees only the brief and cannot ask questions, so the brief stands on its own. A ticket that needs more than one writer, branch, or verify run becomes more than one brief.
 
-Write it to `briefs/<unit-id>.md` and fill every field. A field you cannot fill means the unit stays `draft`.
+Write it to `briefs/<unit-id>.md`: YAML front matter for the fields the check script reads, a `##` section for each part the worker reads. Every key and every section is filled; write "none" rather than leave one empty. While a brief is incomplete its unit stays `draft`; from `queued` on, the check script rejects a missing key, an empty section, a ticket or branch that differs from `units.tsv`, and a dependency that is not landed.
 
-```text
-UNIT        <unit-id>, serving ticket <ticket-id>
-GOAL        One sentence. The outcome, executable by a stranger with no chat access.
-SCOPE       Paths it may write. Paths it may not. Its branch or worktree.
-DEPENDS ON  Unit ids that must be landed first; "none" if none.
-CONTEXT     Pointers to files, docs, the ticket, and upstream reports. Paste
-            upstream reports in full when this unit depends on them; workers
-            cannot see siblings.
-ACCEPTANCE  The ticket's acceptance criteria this unit covers, copied verbatim.
-            One per line. For an API unit: the contract path and the contract test.
-VERIFY      Exact commands to prove it works, plus known gotchas.
-TIMEBOX     Rough cap. On expiry, return partial findings and stop.
-FORBIDDEN   No force-push, no rebase of shared branches, no edits outside SCOPE,
-            no new dependencies unless named here.
-REPORT      Status, branch, head SHA, what you actually ran and its output,
-            deviations from the brief, suggested follow-ups.
-STANDING    Rules the user set for every worker in this effort (branches,
-            commits, reporting), pasted verbatim; "none" if there are none.
+```markdown
+---
+unit: U5-1
+ticket: T5
+branch: t5-api
+depends_on: []
+budget: 15 commits
+---
+
+## Goal
+One sentence: the outcome, executable by a stranger with no chat access.
+
+## Acceptance
+The ticket's acceptance criteria this unit covers, copied verbatim, one per line.
+For an API: the contract path and the contract test.
+
+## Not doing
+The ticket's out-of-scope items that touch this unit, and the behaviour left to sibling units.
+
+## Scope
+The paths it may write; everything else is read-only. No new dependencies unless named here.
+
+## Context
+Pointers to files and docs, the facts the worker would otherwise rediscover, and the full
+report of each unit in depends_on. Check each claim against the repo before writing it.
+
+## Verify
+Exact commands that prove Acceptance, plus known gotchas.
+
+## If blocked
+When a claim in Context is false or Acceptance cannot be met inside Scope: commit what you
+have, stop, and report blocked with what you found. Do not build the missing piece or widen Scope.
+
+## Rules
+The standing orders for every worker, pasted verbatim, plus: no force-push, no rebase of
+shared branches. On reaching the budget: commit, stop, and report partial.
+
+## Report
+- Status (done, blocked or partial), branch, head SHA.
+- Two to four sentences: what changed, why it meets Goal, and which test fails if it regresses.
+- Commands run, with their output.
+- Decisions the brief did not make, and deviations from it.
+- Follow-ups found but not done.
 ```
 
-- Size each brief to one worker's session. A two-line edit still needs goal, scope, verify command, and report shape.
-- Two briefs that would write the same file are merged or sequenced with DEPENDS ON.
-- Every acceptance criterion of the ticket is covered by at least one brief. List a criterion in more than one brief only when each brief proves a different part of it.
-- A dependency is a context relay: paste the upstream unit's report into the downstream brief.
+`budget` is a cap the worker can count: commits or tool calls. `depends_on` lists unit ids, as `[U1, U2]` or one `- U1` per line.
+
+- Size each brief to one worker session. A two-line edit still fills every section, briefly.
+- Two briefs that would write the same file are merged or sequenced with `depends_on`.
+- Every acceptance criterion of the ticket is covered by at least one brief. Put a criterion in two briefs only when each proves a different part of it.

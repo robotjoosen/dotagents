@@ -10,6 +10,14 @@ U = "id\tticket\tstate\tbranch\tworker\tmodel\tbrief\n"
 L = "unit\tsha\tverdict\tverifier_model\tevidence\n"
 
 
+SECTIONS = ["Goal", "Acceptance", "Not doing", "Scope", "Context", "Verify", "If blocked", "Rules", "Report"]
+
+
+def brief(unit="U1", ticket="T1", branch="t1", depends="[]", drop=None):
+    head = f"---\nunit: {unit}\nticket: {ticket}\nbranch: {branch}\ndepends_on: {depends}\nbudget: 10 commits\n---\n"
+    return head + "".join(f"## {s}\n{s} text.\n\n" for s in SECTIONS if s != drop)
+
+
 def git(repo, *args):
     return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, check=True).stdout.strip()
 
@@ -21,8 +29,9 @@ class CheckLedger(unittest.TestCase):
         self.repo = str(Path(self.tmp.name) / "repo")
         (self.d / "tickets").mkdir(parents=True)
         (self.d / "briefs").mkdir()
-        for f in ("tickets/T1.md", "briefs/U1.md", "standing-orders.md"):
+        for f in ("tickets/T1.md", "standing-orders.md"):
             (self.d / f).write_text("x\n")
+        (self.d / "briefs/U1.md").write_text(brief())
         subprocess.run(["git", "init", "-q", "-b", "main", self.repo], check=True)
         git(self.repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "a")
         git(self.repo, "branch", "t1")
@@ -86,6 +95,35 @@ class CheckLedger(unittest.TestCase):
         self.assertEqual(summary, "queued=2")
         self.assertEqual([e for e in errs if "U2" in e and "brief" in e].__len__(), 1, errs)
         self.assertFalse(any("U1" in e for e in errs), errs)
+
+    def test_brief_missing_section_or_front_matter(self):
+        (self.d / "briefs/U1.md").write_text(brief(drop="If blocked"))
+        _, _, errs, _ = self.write("queued", [])
+        self.assertTrue(any("'## If blocked' is missing" in e for e in errs), errs)
+        (self.d / "briefs/U1.md").write_text("GOAL  build it\n")
+        _, _, errs, _ = self.write("queued", [])
+        self.assertTrue(any("no front matter" in e for e in errs), errs)
+
+    def test_draft_brief_is_not_checked(self):
+        (self.d / "briefs/U1.md").write_text("notes so far\n")
+        _, _, errs, _ = self.write("draft", [])
+        self.assertEqual(errs, [])
+
+    def test_brief_branch_and_ticket_must_match_units(self):
+        (self.d / "briefs/U1.md").write_text(brief(ticket="T9", branch="other"))
+        _, _, errs, _ = self.write("running", [])
+        self.assertTrue(any("ticket 'T9'" in e for e in errs), errs)
+        self.assertTrue(any("branch 'other'" in e for e in errs), errs)
+
+    def test_dependency_must_be_landed_before_queued(self):
+        (self.d / "briefs/U2.md").write_text(brief(unit="U2", branch="t2", depends="[U1]"))
+        (self.d / "units.tsv").write_text(U + "U1\tT1\trunning\tt1\tw1\topus\tbriefs/U1.md\nU2\tT1\tqueued\t\t\t\tbriefs/U2.md\n")
+        (self.d / "ledger.tsv").write_text(L)
+        _, _, errs, _ = check(self.d, self.repo)
+        self.assertTrue(any("dependency U1 is running" in e for e in errs), errs)
+        (self.d / "briefs/U2.md").write_text(brief(unit="U2", branch="t2", depends="\n  - U7"))
+        _, _, errs, _ = check(self.d, self.repo)
+        self.assertTrue(any("unknown unit 'U7'" in e for e in errs), errs)
 
 
 if __name__ == "__main__":

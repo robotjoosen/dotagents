@@ -15,6 +15,8 @@ LEDGER_COLS = ["unit", "sha", "verdict", "verifier_model", "evidence"]
 STATES = ["draft", "queued", "running", "needs-verify", "verified", "landed", "failed", "abandoned"]
 VERDICTS = {"pass", "fail", "landed", "failed", "abandoned"}
 SHA_RE = re.compile(r"^[0-9a-f]{7,64}$")
+BRIEF_KEYS = ["unit", "ticket", "branch", "depends_on", "budget"]
+BRIEF_SECTIONS = ["Goal", "Acceptance", "Not doing", "Scope", "Context", "Verify", "If blocked", "Rules", "Report"]
 
 
 def read_tsv(path, cols, errs):
@@ -35,6 +37,59 @@ def read_tsv(path, cols, errs):
             continue
         out.append((n, dict(zip(cols, (c.strip() for c in row)))))
     return out
+
+
+def parse_brief(text):
+    """Front matter (flat keys; depends_on as [a, b] or a '- a' list) and the body under each ## heading."""
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        return None, {}
+    meta, key = {}, None
+    for line in m.group(1).splitlines():
+        item = re.match(r"^\s*-\s*(.+)$", line)
+        if item and key:
+            meta[key].append(item.group(1).strip())
+            continue
+        kv = re.match(r"^([a-z_]+):\s*(.*)$", line)
+        if kv:
+            key, val = kv.group(1), kv.group(2).strip()
+            if val.startswith("["):
+                val = [v.strip() for v in val.strip("[]").split(",") if v.strip()]
+            elif val == "":
+                val = []
+            meta[key] = val
+    sections = {}
+    for block in re.split(r"(?m)^## ", "\n" + m.group(2))[1:]:
+        title, _, body = block.partition("\n")
+        sections[title.strip()] = body.strip()
+    return meta, sections
+
+
+def check_brief(where, u, state, path, units_by_id, errs):
+    meta, sections = parse_brief(path.read_text())
+    if meta is None:
+        errs.append(f"{where}: brief {u['brief']} has no front matter")
+        return
+    for k in BRIEF_KEYS:
+        if k not in meta or (k != "depends_on" and not meta[k]):
+            errs.append(f"{where}: brief front matter needs '{k}'")
+    if meta.get("unit") not in (None, [], u["id"]):
+        errs.append(f"{where}: brief says unit '{meta['unit']}'")
+    if meta.get("ticket") not in (None, [], u["ticket"]):
+        errs.append(f"{where}: brief says ticket '{meta['ticket']}', units.tsv says '{u['ticket']}'")
+    if u["branch"] and meta.get("branch") and meta["branch"] != u["branch"]:
+        errs.append(f"{where}: brief branch '{meta['branch']}' differs from units.tsv '{u['branch']}'")
+    for s in BRIEF_SECTIONS:
+        if not sections.get(s):
+            errs.append(f"{where}: brief section '## {s}' is missing or empty")
+    deps = meta.get("depends_on") or []
+    for dep in deps if isinstance(deps, list) else [deps]:
+        if dep == "none":
+            continue
+        if dep not in units_by_id:
+            errs.append(f"{where}: depends on unknown unit '{dep}'")
+        elif units_by_id[dep] != "landed":
+            errs.append(f"{where}: {state} but dependency {dep} is {units_by_id[dep]}, not landed")
 
 
 def head(repo, branch):
@@ -68,6 +123,7 @@ def check(state_dir, repo=None):
             errs.append(f"ledger.tsv:{n}: empty evidence")
         rows_by.setdefault(r["unit"], []).append(r)
 
+    units_by_id = {u["id"]: u["state"] for _, u in units}
     for n, u in units:
         uid, st = u["id"], u["state"]
         where = f"units.tsv:{n} ({uid})"
@@ -77,8 +133,11 @@ def check(state_dir, repo=None):
         at = STATES.index(st)
         if not u["ticket"] or not (d / "tickets" / f"{u['ticket']}.md").exists():
             errs.append(f"{where}: ticket file 'tickets/{u['ticket']}.md' not found")
-        if st in STATES[1:6] and (not u["brief"] or not (d / u["brief"]).exists()):
-            errs.append(f"{where}: {st} needs a brief file, got '{u['brief']}'")
+        if st in STATES[1:6]:
+            if not u["brief"] or not (d / u["brief"]).exists():
+                errs.append(f"{where}: {st} needs a brief file, got '{u['brief']}'")
+            else:
+                check_brief(where, u, st, d / u["brief"], units_by_id, errs)
         if st in STATES[2:6]:
             for col in ("branch", "worker", "model"):
                 if not u[col]:

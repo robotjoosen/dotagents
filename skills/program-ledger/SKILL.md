@@ -29,7 +29,7 @@ A unit moves only along these arrows, and only when the condition holds:
 
 | Move | Condition |
 | --- | --- |
-| draft → queued | The brief fills every field; its ticket is ready to be picked up; every unit in its DEPENDS ON is landed. |
+| draft → queued | The brief fills every key and section; its ticket is ready to be picked up; every unit in its `depends_on` is landed. The check script verifies the brief. |
 | queued → running | Worker spawned; `branch`, `worker`, `model` filled. |
 | running → needs-verify | The worker reported and its work is committed. |
 | needs-verify → verified | The newest ledger row for the id is `pass`, at the branch's current head SHA, by a `verifier_model` other than `model`. |
@@ -38,7 +38,7 @@ A unit moves only along these arrows, and only when the condition holds:
 | verified → landed | Merged, and a `landed` row records the merge SHA. |
 | any open state → failed, abandoned | Two failed retries, or a replan drops it. Say why in the ledger. |
 
-A worker reporting "done" moves nothing past `needs-verify`. Verdict rules belong to the `verify-by-interview` skill.
+A worker reporting "done" moves nothing past `needs-verify`.
 
 ## ledger.tsv
 
