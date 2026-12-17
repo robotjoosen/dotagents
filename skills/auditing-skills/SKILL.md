@@ -31,7 +31,7 @@ A skill is a standalone component: an agent loads it by its description alone, w
 | --- | --- | --- |
 | Description triggers | Starts with "Use when", third person, names situations, symptoms, and words an agent would search for | Major |
 | Description stays a trigger | It does not summarize the workflow or content. An agent that reads a summary follows the summary and skips the body. | Major |
-| Standalone | No reference to an agent, a person, another skill, or a project's private files (state directories, ticket trackers). Content it needs from elsewhere is written into it. | Major |
+| Standalone | No reference to an agent, a person, or a project's private files (state directories, ticket trackers). A rule another owned skill holds is named by that skill, not copied. | Major |
 | Name | Lowercase letters, digits, hyphens; matches the folder; says what you do (`auditing-skills`, not `skill-utils`) | Minor |
 | One job | Covers one task or one body of reference. Two unrelated triggers in one description means two skills. | Major |
 | Body earns its tokens | Under about 500 words in SKILL.md, or long reference moved to `references/` and loaded on demand | Minor |
@@ -45,7 +45,7 @@ A skill is a standalone component: an agent loads it by its description alone, w
 ## Checklist across skills
 
 - **Overlap.** Two descriptions that match the same task make the choice random. Merge them, or sharpen both triggers so each names what the other does not.
-- **Contradiction.** The same rule must say the same thing everywhere it appears. Because skills are standalone, some rules are deliberately duplicated; list each duplicate so a change is applied to all copies.
+- **Duplicates.** Each rule lives in one skill, the one whose job it is. Remove every other copy and name the owning skill where the rule is needed. A copy that says something different is a contradiction: settle the wording in the owner first.
 - **Gaps.** A task the set's owner does often, or a capability found in step 5, that no description would trigger on. Propose a new skill for each.
 
 ## Improving

@@ -18,6 +18,7 @@ A change to a skill is kept only when runs with the new version beat runs with t
 | Result | Verdict | Do |
 | --- | --- | --- |
 | New passes more criteria in total, and no criterion that old passed in every run now fails | Improvement | Keep the change |
+| The change only removes text (a duplicate rule or a shortening), and new passes every criterion that old passed, on every model | Cut holds | Keep the change |
 | Old already passes the criteria the change targets | Not needed | Revert the change |
 | Fewer passes, a criterion that passed with old on a model now fails with new on that model, or a targeted criterion passes in fewer than 2 of 3 new runs | Not an improvement | Rewrite the change and benchmark again, or revert |
 
@@ -29,7 +30,7 @@ Task T1: <user request>
 | C1 <observable pass condition>    |   ✗    |   ✗    |   ✗    |   ✓    |   ✓    |   ✓    |
 | C2 <regression check>             |   ✓    |   ✓    |   ✓    |   ✓    |   ✓    |   ✓    |
 Cost: <avg runtime / tool calls per arm>
-Verdict: Improvement | Not needed | Not an improvement
+Verdict: Improvement | Cut holds | Not needed | Not an improvement
 ```
 
 ## Rules
