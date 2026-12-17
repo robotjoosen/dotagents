@@ -37,3 +37,17 @@ A reviewer who cannot answer a question from the code asks the author.
 - After two failed rounds on one design, reopen the design before opening a third fix ticket. If a verifier keeps finding new routes outside the ticket, the design is the problem.
 - When a verifier passes a worker's undeclared design decision, record the decision in the verdict evidence.
 - Findings use one scale: Blocker, Major, Minor, Nit. An open Blocker or Major fails the verdict.
+
+## Verifier brief
+
+When another agent verifies, fill every slot; write "none" rather than drop one.
+
+```text
+TICKET      the desired outcome and the acceptance criteria, verbatim
+SHA         the head SHA to verify
+CLAIMS      each claim in the worker's report, as a check to re-prove
+CHECKS      exact commands, one or more per criterion; the run against the real artifact
+QUESTIONS   one interview question per acceptance criterion
+MODEL       the verifier's model, different from the worker's
+REPORT      verdict, SHA, per-criterion evidence, findings by rank
+```
