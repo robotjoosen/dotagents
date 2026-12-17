@@ -25,7 +25,7 @@ An API is only specified when a contract document exists, and the contract is on
 ## Stubs of an unlanded API
 
 - Building on a stub is a recorded decision per ticket, not a default. Small stubs (one page versus many) are cheap. Stubs that carry a whole contract (partial updates, concurrency control) make the fake the oracle.
-- The decision also creates the re-verify ticket that runs the e2e unstubbed after the dependency lands, with an owner and a `DEPENDS ON`. It is not left as a follow-up.
+- The decision also creates the re-verify ticket that runs the e2e unstubbed after the dependency lands, with an owner and a `depends_on`. It is not left as a follow-up.
 - A stub is as strict as the real contract from its first commit: it rejects what the real server rejects (missing targets, forbidden operations, wrong content types). The stub has its own tests.
 - The builder lists every difference between the stub and the real API in its report.
 - Those differences (missing headers, unsupported methods or content types, paging limits) are contract gaps. Record them against the contract or as open questions, and mark the spec unverified against the real stack until the re-verify ticket passes.
