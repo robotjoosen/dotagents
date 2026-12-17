@@ -1,6 +1,6 @@
 ---
 name: docs-levels
-description: Structure for a docs/ directory scaled to project size - documentation levels 1 to 3, promotion and demotion between levels, the five areas (context, domain, governance, standards, specs), front matter, folder indexes, references, hierarchy of authority, writing rules, and the open-question format. Use when creating, maintaining, restructuring, or consulting docs/, or when deciding how much documentation a project needs.
+description: Use when creating, restructuring, or adding to a docs/ directory, deciding how much documentation a project needs, promoting or demoting its documentation level, or writing an ADR, spec, glossary entry, or open question in docs/.
 ---
 
 # Docs levels and structure
@@ -33,6 +33,7 @@ Rules for levels:
 - If `level:` is missing, assume 2, say so in your reply, and ask the human to set it.
 - The level can be changed only by a human ruling. Recommend a change when you see the signals: more contributors, external consumers of an API, compliance or audit needs, or repeated drift findings (raise); documents nobody reads or updates (lower).
 - Record the current level and the ruling that set it in `docs/README.md` (level 1) or in an ADR (level 2 and up).
+- An existing `GLOSSARY.md` at the repo root or ADRs in `docs/adr/` are the project's paths: keep them instead of `docs/domain/` and `docs/governance/decisions/`, and record the deviation in `docs/README.md`.
 
 ### Promotion
 

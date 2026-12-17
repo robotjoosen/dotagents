@@ -1,6 +1,6 @@
 ---
 name: docs-audit
-description: Drift audit for a docs/ directory - structure, references, consistency, authority, freshness, testability, and coverage checks, the docs-versus-code comparison table, and how to rank and fix findings. Use when auditing documentation, checking docs against code, or closing a body of work.
+description: Use when auditing a docs/ directory, checking documentation against the code, finding stale specs, broken references, or unfollowed decisions, or when a body of work closes.
 ---
 
 # Docs audit

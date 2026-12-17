@@ -45,4 +45,4 @@ When the design uses services or microservices, address the relevant groups, and
 | Testing | Consumer-driven contract test, Consumer-side contract test, Service component test |
 | UI | Server-side page fragment composition, Client-side UI composition |
 
-Each pattern adopted brings a cost the design must pay for (a message broker, a tracing stack, a contract test pipeline). Include that cost in the options comparison. In sovereign contexts, each such dependency (broker, registry, tracing backend, gateway) also gets a sovereignty rating against the EU Cloud Sovereignty Framework objectives.
+Each pattern adopted brings a cost the design must pay for (a message broker, a tracing stack, a contract test pipeline). Include that cost in the options comparison.

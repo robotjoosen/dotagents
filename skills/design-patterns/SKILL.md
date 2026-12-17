@@ -14,7 +14,7 @@ The entries are short paraphrases of refactoring.guru (https://refactoring.guru/
 1. Name the force: what keeps changing, what is duplicated, what is hard to test or extend. If you cannot name one, use no pattern.
 2. Find candidates in the table below, then read their entries in `references/`.
 3. Check the language idiom line. Many patterns are a function, a closure, an interface, or a module in Go, Python, PHP, and TypeScript, not a class hierarchy.
-4. Prefer refactoring toward the pattern when the force actually appears, over building it in up front. Speculative Generality is a smell (see the `refactoring` skill).
+4. Prefer refactoring toward the pattern when the force actually appears, over building it in up front. Building a pattern for a force that has not appeared yet is the Speculative Generality smell.
 5. Follow a design that already names a pattern. If another fits better, say so in the report instead of swapping.
 
 ## Where to look

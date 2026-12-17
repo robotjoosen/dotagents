@@ -1,6 +1,6 @@
 ---
 name: edge-case-probes
-description: Standing probes for finding the bug the author did not think of - hostile inputs, boundaries, error paths, idempotency, storage round trips, partial updates, privacy, mutants, real-stack checks, and test-suite comparison. Use when writing tests, hunting edge cases, reviewing a diff, writing a verifier brief, or verifying a ticket.
+description: "Use when hunting for bugs the author did not think of: writing tests for a change, reviewing a diff for edge cases, checking that tests would catch a regression, or chasing a flaky test."
 ---
 
 # Edge-case probes

@@ -1,6 +1,6 @@
 ---
 name: ticket-hardening
-description: Ticket format, worker brief format, and hardening rules for turning a briefing into product-level tickets that a worker can build without guessing. Use when writing, decomposing, hardening, or reviewing tickets, or when writing a worker brief from a ticket.
+description: Use when writing, splitting, reviewing, or hardening tickets before work starts, when a ticket has gaps, open questions, or untestable acceptance criteria, or when turning a ticket into a brief for a worker agent.
 ---
 
 # Ticket hardening

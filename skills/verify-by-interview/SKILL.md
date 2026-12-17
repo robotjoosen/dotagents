@@ -1,6 +1,6 @@
 ---
 name: verify-by-interview
-description: Verifying a finished ticket or change through a short explanation plus interview-style questions derived from the acceptance criteria, with verdict rules (head SHA, evidence, cross-model, fix tickets). Use when verifying a worker's result, reviewing a change for a verdict, or writing a verifier brief.
+description: "Use when deciding whether a finished ticket, change, or worker's result passes: giving a pass or fail verdict, re-verifying after a new commit, or writing the brief a verifier follows."
 ---
 
 # Verify by interview
