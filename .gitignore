@@ -1,0 +1,30 @@
+# Installed skills (from .skill-lock.json), not mine. Regenerate after installing:
+# jq -r '.skills|keys[]|"skills/"+.+"/"' .skill-lock.json
+skills/animate/
+skills/animate-expo/
+skills/animation-performance/
+skills/animation-vocabulary/
+skills/apple-design/
+skills/ask-sonner/
+skills/break-ui/
+skills/domain-modeling/
+skills/emil-design-eng/
+skills/find-animation-opportunities/
+skills/find-skills/
+skills/grill-me/
+skills/grill-with-docs/
+skills/grilling/
+skills/improve-animations/
+skills/microsoft-foundry/
+skills/mobile-native/
+skills/nw-sa-critique-dimensions/
+skills/orca-cli/
+skills/orca-computer-use/
+skills/orchestration/
+skills/pick-ui-library/
+skills/prototype/
+skills/reverse-engineer-anything/
+skills/review-animations/
+skills/setup-matt-pocock-skills/
+skills/wayfinder/
+skills/write-swift/
