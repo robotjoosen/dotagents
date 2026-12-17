@@ -25,6 +25,7 @@ Check each that applies to the change:
 
 - Mutate in a throwaway worktree or copy, never in the working tree: rename a field, flip a status, drop a required property, invert a condition. Confirm a test fails.
 - A surviving mutant is a finding and a candidate for a new test.
+- Before reporting one, name an input on which the mutant's output differs from the original. If there is none, the mutant is equivalent: list it as `equivalent`, not as a gap.
 - A mutation list written before the code reflects the bugs the author thought of. Add your own probes. Surviving ones become the next ticket's required mutants.
 - A mutant that only an e2e test kills is not protected while e2e is skipped in CI.
 
@@ -32,7 +33,7 @@ Check each that applies to the change:
 
 A worker's report is a claim, not evidence. Re-prove runtime behavior on the real stack:
 
-- Run the real container. Use raw sockets, parallel requests, and fuzzed inputs.
+- Run what ships: the real container if the project has one, else the real process, CLI, or module. Use raw sockets, parallel requests, and fuzzed inputs where its interface allows.
 - Reproduce the original failure on the fixed build.
 - A fake is only as strict as the real contract. Check the difference and report it.
 
