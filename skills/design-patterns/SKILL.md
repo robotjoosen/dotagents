@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: Use when a design problem may call for a pattern, when implementing or reviewing a named pattern (factory, strategy, observer, adapter, decorator, and others), or when deciding whether a pattern is over-engineering.
+description: Use when a code-level design problem may call for a Gang of Four pattern (a switch on type that grows with every new case, construction logic copied across callers, a library interface that does not fit yours, objects that must react when another changes), when implementing or reviewing a named pattern (factory, builder, singleton, strategy, observer, adapter, decorator, visitor, and others), or when deciding whether a pattern is over-engineering. Not for service-level or distributed-system patterns.
 ---
 
 # Design patterns
@@ -14,8 +14,9 @@ The entries are short paraphrases of refactoring.guru (https://refactoring.guru/
 1. Name the force: what keeps changing, what is duplicated, what is hard to test or extend. If you cannot name one, use no pattern.
 2. Find candidates in the table below, then read their entries in `references/`.
 3. Check the language idiom line. Many patterns are a function, a closure, an interface, or a module in Go, Python, PHP, and TypeScript, not a class hierarchy.
-4. Prefer refactoring toward the pattern when the force actually appears, over building it in up front. Building a pattern for a force that has not appeared yet is the Speculative Generality smell.
+4. Do not build a pattern for a force that is not in the code today; that is the Speculative Generality smell. These are not forces: "we may add another one later", "it is more extensible", "it is best practice", an interface with one implementation and no test double. Write the direct code and refactor toward the pattern when the second variant arrives.
 5. Follow a design that already names a pattern. If another fits better, say so in the report instead of swapping.
+6. Report the force (or "none"), the pattern used (or "none"), and the simpler option you chose or rejected.
 
 ## Where to look
 
