@@ -222,6 +222,34 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-11T12:33:39.564Z",
       "updatedAt": "2026-11-11T12:33:39.564Z"
+    },
+    "orca-cli": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/stablyai/orca.git",
+      "installedAt": "2026-12-17T00:00:00.000Z",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    "orca-computer-use": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/stablyai/orca.git",
+      "installedAt": "2026-12-17T00:00:00.000Z",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    "orchestration": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/stablyai/orca.git",
+      "installedAt": "2026-12-17T00:00:00.000Z",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
+    },
+    "reverse-engineer-anything": {
+      "source": "morluto/rea",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/morluto/rea.git",
+      "installedAt": "2026-12-17T00:00:00.000Z",
+      "updatedAt": "2026-12-17T00:00:00.000Z"
     }
   },
   "dismissed": {
