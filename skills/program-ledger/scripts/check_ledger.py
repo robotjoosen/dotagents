@@ -10,9 +10,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-UNIT_COLS = ["id", "state", "branch", "worker", "model", "ticket", "brief"]
-LEDGER_COLS = ["ticket", "sha", "verdict", "verifier_model", "evidence"]
-STATES = ["draft", "hardened", "queued", "running", "needs-verify", "verified", "landed", "failed", "abandoned"]
+UNIT_COLS = ["id", "ticket", "state", "branch", "worker", "model", "brief"]
+LEDGER_COLS = ["unit", "sha", "verdict", "verifier_model", "evidence"]
+STATES = ["draft", "queued", "running", "needs-verify", "verified", "landed", "failed", "abandoned"]
 VERDICTS = {"pass", "fail", "landed", "failed", "abandoned"}
 SHA_RE = re.compile(r"^[0-9a-f]{7,64}$")
 
@@ -58,15 +58,15 @@ def check(state_dir, repo=None):
 
     rows_by = {}
     for n, r in ledger:
-        if r["ticket"] not in ids:
-            errs.append(f"ledger.tsv:{n}: unknown ticket {r['ticket']}")
+        if r["unit"] not in ids:
+            errs.append(f"ledger.tsv:{n}: unknown unit {r['unit']}")
         if r["verdict"] not in VERDICTS:
             errs.append(f"ledger.tsv:{n}: verdict '{r['verdict']}' not one of {', '.join(sorted(VERDICTS))}")
         if r["verdict"] in ("pass", "fail", "landed") and not SHA_RE.match(r["sha"]):
             errs.append(f"ledger.tsv:{n}: sha '{r['sha']}' is not a commit SHA")
         if not r["evidence"]:
             errs.append(f"ledger.tsv:{n}: empty evidence")
-        rows_by.setdefault(r["ticket"], []).append(r)
+        rows_by.setdefault(r["unit"], []).append(r)
 
     for n, u in units:
         uid, st = u["id"], u["state"]
@@ -75,11 +75,11 @@ def check(state_dir, repo=None):
             errs.append(f"{where}: state '{st}' not one of {', '.join(STATES)}")
             continue
         at = STATES.index(st)
-        if not u["ticket"] or not (d / u["ticket"]).exists():
-            errs.append(f"{where}: ticket file '{u['ticket']}' not found")
-        if st in STATES[2:7] and (not u["brief"] or not (d / u["brief"]).exists()):
+        if not u["ticket"] or not (d / "tickets" / f"{u['ticket']}.md").exists():
+            errs.append(f"{where}: ticket file 'tickets/{u['ticket']}.md' not found")
+        if st in STATES[1:6] and (not u["brief"] or not (d / u["brief"]).exists()):
             errs.append(f"{where}: {st} needs a brief file, got '{u['brief']}'")
-        if st in STATES[3:7]:
+        if st in STATES[2:6]:
             for col in ("branch", "worker", "model"):
                 if not u[col]:
                     errs.append(f"{where}: {st} needs '{col}' filled")
