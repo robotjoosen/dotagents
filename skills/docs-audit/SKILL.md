@@ -7,7 +7,15 @@ description: Use when auditing a docs/ directory, checking documentation against
 
 Look for drift. Run on request and when a body of work closes. At level 3, run it quarterly and after any change of stack, tracker, or roles.
 
-Read the documentation level first, from `level: 1 | 2 | 3` in the front matter of `docs/README.md` (assume 2 if missing, and say so). Level 1 is `docs/README.md` with fixed sections; level 2 adds area folders with front matter and an `index.md` per folder; level 3 adds status and owner, ADRs for every decision, and full specs. Check what the level asks for, in this order:
+Read the documentation level first, from `level: 1 | 2 | 3` in the front matter of `docs/README.md` (assume 2 if missing, and say so). Level 1 is `docs/README.md` with fixed sections; level 2 adds area folders with front matter and an `index.md` per folder; level 3 adds status and owner, ADRs for every decision, and full specs. Check what the level asks for, and no more. A check above the project's level is not a finding:
+
+| Level | Checks to run |
+| --- | --- |
+| 1 | Dead links, glossary use, vision still true |
+| 2 | Level 1, plus Structure, References, duplicated facts, and spec drift |
+| 3 | Every check below, including Authority, Coverage, and the mechanical checks in CI |
+
+The checks, in this order:
 
 - **Structure.** Every document is in the right area, has front matter, and is in its folder's index. No orphans, no empty folders. The structure matches the level's promotable shape: at level 1, only the fixed headings; at higher levels, area folders under `docs/` (context, domain, governance, standards, specs).
 - **References.** Every referenced path exists. References point only toward higher authority, with no peer references and no cycles. Facts are not stated in two places.
