@@ -4,13 +4,14 @@
 
 **Skills, in order:**
 
-1. `ticket-writing`: one ticket per work package or fix request, otherwise per outcome. Each threat in the input becomes a criterion.
-2. `ticket-hardening` on every ticket. A `blocked` ticket goes to `gates.md` with the default; the other tickets go on.
+1. `spec-writing` per feature the work touches: the spec and its contracts, before any ticket.
+2. `ticket-writing`: one ticket per work package or fix request, otherwise per outcome. Each threat in the input becomes a criterion.
+3. `ticket-hardening` on every ticket. A `blocked` ticket goes to `gates.md` with the default; the other tickets go on.
 
-**Output:** tickets with `status: ready`.
+**Output:** specs and contracts in `docs/specs/`; tickets with `status: ready`.
 
 **Done when:**
 
-- Every ticket has `status: ready`.
+- Every ticket has `status: ready` and links its spec, and its contract when it creates or changes an API.
 - Every ticket links the ADR or work package it serves, when one exists.
 - `depends_on` follows the work package order.

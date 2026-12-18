@@ -4,7 +4,7 @@
 
 The `program-ledger` skill runs this phase: briefs, workers, unit states and the drain. Do not duplicate it here. Workers load these skills as the brief requires:
 
-- `test-strategy`, always. When the ticket creates or changes an HTTP or event API, the contract comes before the code.
+- `test-strategy`, always.
 - `language-standards`, always.
 - `design-patterns` and `refactoring`, when the worker meets the problem they describe.
 

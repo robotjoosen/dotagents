@@ -2,13 +2,7 @@
 
 An API is only specified when a contract document exists, and the contract is only real when a test uses it.
 
-## The contract comes first
-
-- For an HTTP or event API, the contract is an OpenAPI or AsyncAPI document in `docs/specs/contracts/`. It is written or updated before implementation starts.
-- The contract covers every path, method, parameter, status code (including errors), header, and schema.
-- A new contract uses the latest spec version the project's validator supports: OpenAPI 3.2 (3.2.1, September 2026) or AsyncAPI 3.1 (January 2026), else OpenAPI 3.1. Check these are still current at https://spec.openapis.org/oas/latest.html and https://www.asyncapi.com/docs/reference/specification/latest.
-- Specs and tickets reference the contract. They do not restate it.
-- A ticket whose API has no contract is not hardened.
+The contract itself is written before the code, per the `spec-writing` skill. This file covers the test that uses it and the stubs built from it.
 
 ## The contract test
 
@@ -29,8 +23,7 @@ An API is only specified when a contract document exists, and the contract is on
 
 | Activity | What to do |
 | --- | --- |
-| Designing | Design the seam and list what the contract must cover |
-| Hardening a ticket | Write or update the contract and link it in the spec; put the contract test in the acceptance criteria; block the ticket until both exist |
+| Hardening a ticket | Check the contract exists and is linked; put the contract test in the acceptance criteria; block the ticket until both exist |
 | Building | Implement against the contract and write the contract test |
 | Testing | Mutate the contract and responses to prove the test fails |
 | Reviewing or verifying | Check the contract exists, covers what the code serves, and the test fails under mutation |

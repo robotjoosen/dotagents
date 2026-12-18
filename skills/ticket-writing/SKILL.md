@@ -64,7 +64,7 @@ Scenario: A duplicate name is rejected
 
 - Read the relevant parts of the codebase before writing `## Spec`. Answer what the code can answer.
 - Every acceptance criterion is testable: a test, a command, a rendered output, or a measurable artifact.
-- For a ticket that creates or changes an API, the contract comes first: the OpenAPI or AsyncAPI document is written and linked in `## Spec`. The acceptance criteria include a functional contract test that loads that document and validates real requests and responses, including errors.
+- Link the feature spec and, for a ticket that creates or changes an API, its contract in `## Spec`. Both are written first, per `spec-writing`; a missing one is a gap. The acceptance criteria include a functional contract test that loads that document and validates real requests and responses, including errors.
 - For anything that stores data, `## Spec` states the storage round trip: every accepted value saves, reloads and still validates.
 - For privacy or security outcomes ("no personal data in logs", "no bypass"), specify default-deny and an allow-list, not a deny-list of known routes. A deny-list defends known routes while the surface is open-ended.
 - For a UI that edits through partial updates (PATCH), add scenarios for elements the form cannot show: a row that looks empty but holds hidden fields must survive an untouched save.

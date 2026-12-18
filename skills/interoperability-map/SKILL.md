@@ -37,7 +37,7 @@ One row per exchange:
 ## Rules
 
 - List every exchange, including manual ones. A spreadsheet mailed every Monday is an integration.
-- Every API, event, or file exchange has a contract. Writing and testing it belongs to the `test-strategy` skill.
+- Every API, event, or file exchange has a contract. Writing it belongs to the `spec-writing` skill, testing it to `test-strategy`.
 - One system reading or writing another system's database is a finding: it couples both to one schema with no contract.
 - An exchange with no owner at either end is a finding.
 - Raise a row's target degree only when a named business need asks for it. Degree 4 everywhere is cost without use.
