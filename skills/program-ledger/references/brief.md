@@ -29,12 +29,15 @@ The paths it may write; everything else is read-only. No new dependencies unless
 ## Context
 Pointers to files and docs, the facts the worker would otherwise rediscover, and the full
 report of each unit in depends_on. Check each claim against the repo before writing it.
+The paths of the sources the ticket links (spec with its AC ids, contract, ADR, work
+package): they are the guide, not a suggestion.
 
 ## Verify
 Exact commands that prove Acceptance, plus known gotchas.
 
 ## If blocked
-When a claim in Context is false or Acceptance cannot be met inside Scope: commit what you
+When a claim in Context is false, a linked source is wrong or silent, or Acceptance cannot
+be met inside Scope: commit what you
 have, stop, and report blocked with what you found. Do not build the missing piece or widen Scope.
 
 ## Rules

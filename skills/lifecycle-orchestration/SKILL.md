@@ -80,7 +80,6 @@ After a passed gate, go to the next phase in the table, except:
 | Verify | two failed rounds on one design | Architect, `reopened` |
 | Release | the outcome measure is missed | Discover, `reopened` |
 | Release | the design proves wrong in production | Architect, `reopened` |
-| Close | the sessions showed no repeated agent mistakes | stop; Improve is `skipped` |
 | Improve | always | stop |
 
 Reopening a phase: set it to `reopened` with the cause, run it from the step that changes, commit the changed sources, then mark the tickets that link them stale as in [Sources of truth](#sources-of-truth) and re-check the gates of every later phase.

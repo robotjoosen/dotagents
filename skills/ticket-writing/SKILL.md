@@ -69,6 +69,7 @@ Scenario: A duplicate name is rejected
 - For privacy or security outcomes ("no personal data in logs", "no bypass"), specify default-deny and an allow-list, not a deny-list of known routes. A deny-list defends known routes while the surface is open-ended.
 - For a UI that edits through partial updates (PATCH), add scenarios for elements the form cannot show: a row that looks empty but holds hidden fields must survive an untouched save.
 - Link the project's spec documents (vision, domain, standards) in `## Spec` instead of restating them.
+- Link, by its stable id, every source the ticket serves: the spec's `AC` ids, the ADR number, and the work package, when one exists. A decision no source makes is an open question, not a criterion.
 
 ## Splitting a ticket
 
