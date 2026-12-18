@@ -27,7 +27,7 @@ A view answers one stakeholder's question. A diagram drawn for no one is cost wi
 | Who calls whom, synchronously or not, in what order? | Dynamic view | C4 dynamic or sequence diagram |
 | Where does it run: zones, regions, networks? | Deployment | C4 deployment |
 | Where are the trust boundaries and what crosses them? | Security view | Data flow diagram with trust boundaries |
-| Which technologies are used, and are they allowed? | Technology portfolio | Table against the stack record and the technology catalog the docs point to |
+| Which technologies are used, and where is each in its lifecycle? | Technology portfolio | Table against the stack record and the technology catalog the docs point to |
 | Which systems outside ours exchange data with us? | Interoperability | The interoperability map in the docs |
 | What changes between today and the target? | Transition | Before and after of the same view, with the difference marked |
 
