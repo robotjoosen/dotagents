@@ -11,7 +11,7 @@ A roadmap is a sequence of transition states. Each state ships, runs, and delive
 
 ## Process
 
-1. **Describe baseline and target** per building block: deployable units, data stores, integrations, platforms. Use the architecture views where they exist.
+1. **Describe baseline and target** per building block: deployable units, data stores, integrations, platforms. Read the baseline from the technology inventory, connections, and topology map in the docs, and the target from the technology preferences (the `preferred` product per block, with `contain` and `retire` as what leaves) and the target design and architecture diagrams in the docs. What the docs do not have is described from the running system and recorded as an open question.
 2. **Gap analysis.** A matrix with baseline building blocks as rows and target building blocks as columns, plus a row `new` and a column `eliminated`. Each baseline block is kept, changed into a target block, or eliminated. An eliminated block is either intended or an accidental omission: find out which. Each block in the `new` row is a gap to fill.
 3. **Implementation factors.** List what limits the plan: risks, dependencies, team capacity, contracts, freeze periods, data volumes. For each, write the deduction: what it means for the plan.
 4. **Work packages.** Group the gaps into work packages. Table: gap, solution, dependencies.

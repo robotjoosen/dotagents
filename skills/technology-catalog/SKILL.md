@@ -11,7 +11,9 @@ One catalog, shared by all projects, records facts about the technologies they u
 
 ## The catalog
 
-`catalog.tsv` in a repository shared across projects: tab-separated, one header row, one row per product version line. No tab or line break inside a field. Dates are `YYYY-MM-DD`; an end date given only as a month or quarter is that period's last day, and a start date given that way stays empty. An unknown value stays empty; it is never guessed, nor worked out from a policy.
+The shared catalog is https://github.com/robotjoosen/technology-catalog, unless the project's docs point to another. Read it from a clone at a known commit (`gh repo clone robotjoosen/technology-catalog`, then `git rev-parse HEAD`); its `docs/querying.md` has grep and awk recipes.
+
+`catalog.tsv`: tab-separated, one header row, one row per product version line. No tab or line break inside a field. Dates are `YYYY-MM-DD`; an end date given only as a month or quarter is that period's last day, and a start date given that way stays empty. An unknown value stays empty; it is never guessed, nor worked out from a policy.
 
 | Column | Content |
 | --- | --- |
@@ -62,7 +64,7 @@ Where the dates are known, the status follows from them on the day of reading: b
 
 - Take every fact from the publisher's own page (lifecycle page, release notes, licence file), never from memory or a search summary. A value that cannot be confirmed stays empty.
 - Write no preference into the catalog: no default, preferred, approved, or rejected, no ranking, and no reason column. A preference shared by all projects is a principle in the docs; a project's choice is a decision in its docs.
-- A row records a product; it does not endorse it. Every product researched for a project gets a row, whether it was chosen or not. A project proposes new rows and changed facts as a change to the shared catalog; it does not edit the catalog directly.
+- A row records a product; it does not endorse it. Every product researched for a project gets a row, whether it was chosen or not. A project proposes new rows and changed facts as a pull request to the catalog repository, never a direct push; run `python3 scripts/check.py catalog.tsv` there first, which also checks `blocks.tsv` and `relations.tsv`.
 - Adding a product adds its documented `requires` and `supports` relations, and its block to `blocks.tsv` if it is new.
 - A row whose status disagrees with its dates is a finding. A row or relation not checked for 12 months is stale: check it again before relying on it. A `requires` that no catalog row meets, or only rows that are `end-of-life` or `discontinued`, is a finding.
 - A project's stack record names, per building block, the catalog row it uses and the catalog commit it was read at, so a later change to that row shows.
@@ -70,7 +72,7 @@ Where the dates are known, the status follows from them on the day of reading: b
 
 ## Reviewing a project
 
-Read the building blocks from the project's lock files, manifests, container images, and infrastructure code, not from its documentation. Match each to its catalog row. Report:
+Run `python3 scripts/check.py catalog.tsv --report report.md` in the catalog clone for the catalog's own findings, or read its open issue labelled `maintenance`. Read the building blocks from the project's lock files, manifests, container images, and infrastructure code, not from its documentation. Match each to its catalog row. Report:
 
 | Building block | Product and version in use | Catalog status | `eol_date` | Finding |
 | --- | --- | --- | --- | --- |
