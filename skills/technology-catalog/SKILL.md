@@ -1,9 +1,9 @@
 ---
-name: technology-standards
+name: technology-catalog
 description: Use when keeping or checking the technology catalog shared across projects (the facts per product: lifecycle status, licence, hosting models, end-of-life dates), when a dependency nears end of life or changes licence, or when a project uses a technology the catalog has no row for.
 ---
 
-# Technology standards
+# Technology catalog
 
 Source: TOGAF Standard, 10th Edition (The Open Group, 2022): the Standards Information Base and building blocks. Check the current edition before you cite it.
 
