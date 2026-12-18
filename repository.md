@@ -11,6 +11,9 @@ Agent skills: the ones I wrote and the ones installed from other sources. The re
 | Path | What it is |
 |---|---|
 | `skills/` | One folder per skill. |
+| `install.sh` | Run from GitHub, not from a checkout: `gh api repos/robotjoosen/dotagents/contents/install.sh -H 'Accept: application/vnd.github.raw' \| sh`. Clones this repo to `~/.local/share/dotagents` (or pulls it), lists the agents installed here (from Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI and Cursor), asks which ones to install for, and links each of my skills into their skills folders. Safe to rerun. It skips a name that already exists there as a real folder. |
+| `uninstall.sh` | Run from GitHub the same way. Removes only the links into `~/.local/share/dotagents`, from the agents you pick. When no agent has any left, it deletes that clone, unless the clone has local changes. |
+| `agents.sh` | The list of supported agents and their skills folders, and the agent prompt. Both scripts source it from the clone. Add an agent here. |
 | `.skill-lock.json` | Local only, not in git. Lists the installed third-party skills, with their source repo and hash. |
 | `.gitignore` | Ignores the folder of every installed skill, so git tracks only my own skills. After installing a skill, regenerate this list with the command at the top of the file. |
 
