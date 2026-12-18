@@ -10,7 +10,7 @@
 4. `incident-response`, when the rollout or production breaks.
 5. `outcome-review`, once the outcome measure can be read. Until then, record the date it is due.
 
-**Output:** the rollout plan and the release record (released SHAs, when, by whom); the outcome review, or its due date; a post-incident review per incident; any production evidence that the design is wrong.
+**Output:** the rollout plan and observability design as documents in `docs/standards/`, not in the state folder; the release record (released SHAs, when, by whom) in the state folder; the outcome review, or its due date; a post-incident review per incident; any production evidence that the design is wrong.
 
 **Done when:**
 

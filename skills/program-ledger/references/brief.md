@@ -36,7 +36,7 @@ package): they are the guide, not a suggestion.
 Exact commands that prove Acceptance, plus known gotchas.
 
 ## If blocked
-When a claim in Context is false, a linked source is wrong or silent, or Acceptance cannot
+When a claim in Context is false, a linked source is wrong or silent, two sources disagree (even when one reading makes the tests pass), or Acceptance cannot
 be met inside Scope: commit what you
 have, stop, and report blocked with what you found. Do not build the missing piece or widen Scope.
 

@@ -27,13 +27,14 @@ In spec-driven development the spec is the source of truth. It is written before
 | Data | Tables or examples | Every accepted value saves, reloads, and still validates (storage round trip) |
 | State | Mermaid `stateDiagram-v2` | Every state and every transition, each labelled with its event and guard (`cancel [age < 24h]`); a request the state does not allow is named as rejected, with its status |
 | Non-functional criteria | Numbers | Latency, throughput, and capacity as a percentile and a limit (`p95 < 300 ms at 200 requests/s`) |
+| Settings | Table | Every value the feature reads from its environment (configuration variable, file path, working directory, schedule and its timezone, run-as user) has its value or default and who sets it |
 
 ## The contract comes first
 
 An API is only specified when its contract document exists.
 
 - For an HTTP or event API, the contract is written or updated before the tickets and the implementation.
-- It covers every path or channel, method, parameter, status code (including errors), header, and schema.
+- It covers every path or channel, method, parameter, status code (including errors), header, and schema the service answers, including unchanged paths and the generic not-found answer, not only the ones the work adds.
 - A new contract uses the latest spec version the project's validator supports: OpenAPI 3.2 (3.2.1, September 2026) or AsyncAPI 3.1 (January 2026), else OpenAPI 3.1. Check these are still current at https://spec.openapis.org/oas/latest.html and https://www.asyncapi.com/docs/reference/specification/latest.
 - Specs and tickets reference the contract. They do not restate payloads or schemas.
 - A ticket whose API has no contract is not ready.

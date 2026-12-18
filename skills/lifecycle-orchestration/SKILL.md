@@ -46,7 +46,7 @@ Load only the reference of the phase you run.
 2. **Find the phase.** A request one skill covers (write a ticket, review an ADR) is not a phase: run that skill alone, with no lifecycle state. Asked for one phase: run that phase. Otherwise read `lifecycle.md`; with none, start at the first phase whose input exists and whose output does not.
 3. **Check the input.** The reference names the files that must exist. For Define and later phases, sources of truth count only when accepted and committed. A missing file comes from the phase whose output it is: run that phase, or ask the human with a default if they asked for this phase only.
 4. **Run the phase skills.** Only the skills the reference lists, in its order. A skill that seems relevant but is not listed is not run: write it under `Deferred` with the reason, for the phase that lists it. A skill whose condition does not hold is skipped, with the reason under `Skipped`. Skills the reference marks as independent run in parallel, one subagent each, given the input paths and asked for its output path. A listed skill that does not exist yet is skipped with the reason "not built" unless the reference gives a manual step. A phase skill that says to ask the user and wait, or to propose where to write: park the question in `gates.md` with the skill's default and go on, and let `docs-levels` decide where its output goes.
-5. **Check the exit gate.** Every "Done when" check in the reference, against the files, not against a skill's report. A failed check reruns the skill that writes that output, at most twice; the third time is a gate for the human.
+5. **Check the exit gate.** Every "Done when" check in the reference, against the files, not against a skill's report. At a truth phase's gate, first run `docs-levels` on the sources it wrote, and record it under `Ran`. A failed check reruns the skill that writes that output, at most twice; the third time is a gate for the human.
 6. **Hand off.** Record the gate result and the output paths in `lifecycle.md`, then route as below, or stop if only one phase was asked.
 
 ## Sources of truth
@@ -63,6 +63,7 @@ Each source of truth has one owner phase. Only the owner writes or changes it.
 - Only the human accepts a source of truth. The phase commits its sources as `proposed` (where the docs level has a status), then parks one gate in `gates.md`: accept these paths, default "not accepted". A default never accepts, and neither does a review verdict, an agent's approval, or a source the agent marked accepted itself. When the human accepts, quote their words in the gate, set each status line to `accepted` where the level has one, and write the gate id under `Accepted:` in `lifecycle.md`. Until then the phase is `awaiting acceptance`: no phase that reads those sources starts, and other work goes on.
 - The state directory holds process state only: `lifecycle.md`, `gates.md` and the `program-ledger` files. No source of truth lives there.
 - Tickets link the sections they serve by their stable ids (ADR number, spec `AC` ids, work package). They do not restate them.
+- A gate default never fills a source of truth: the default unblocks the work, and the question still goes to the source's owner (see Routing).
 - A source changes only through its owner phase, never through a ticket or a worker. When an accepted source changes, every ticket that links it goes back to `draft` and Define reruns for those tickets; their verified units are verified again.
 
 ## Routing
@@ -76,8 +77,11 @@ After a passed gate, go to the next phase in the table, except:
 | Define | a ticket needs a decision no accepted source makes | the owner of that source, `reopened` |
 | Define | no ticket is `ready` | stop; Define resumes per ticket when its gate is answered |
 | Verify | a verdict failed on the code | Define, for the fix ticket |
+| Verify | units in `draft` wait on a unit it landed | Build, for those units |
 | Verify | a verdict failed because a source is wrong or silent | the owner of that source, `reopened` |
 | Verify | two failed rounds on one design | Architect, `reopened` |
+| Verify | passed, with fix requests | Define, for the fix tickets; Release goes on |
+| Define to Release | a gate default answered a question a source should answer, or a finding names a source's owner, with no failed verdict | the owner, `reopened`, before Close; the default stands until the owner decides |
 | Release | the outcome measure is missed | Discover, `reopened` |
 | Release | the design proves wrong in production | Architect, `reopened` |
 | Improve | always | stop |
