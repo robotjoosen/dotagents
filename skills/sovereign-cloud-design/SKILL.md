@@ -1,9 +1,9 @@
 ---
-name: sovereign-cloud-architect
+name: sovereign-cloud-design
 description: Use when designing or reviewing infrastructure that must stay inside a sovereign boundary or run on a sovereign or EU cloud provider, such as network zones, firewall rules, ingress, DNS, egress, key custody, backup, or disaster recovery, or when rating dependencies against the EU Cloud Sovereignty Framework.
 ---
 
-# Sovereign cloud architect
+# Sovereign cloud design
 
 Designs infrastructure for a platform that must stay inside a sovereign boundary: hosted on a Sovereign Cloud Solution, no hyperscaler by default. Inspired by the generic `cloud-architect` skill (discovery, design, security, cost, operate), but with no AWS, Azure or GCP defaults and with sovereignty as the first constraint.
 

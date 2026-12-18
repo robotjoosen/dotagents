@@ -1,9 +1,9 @@
 ---
-name: ticket-create
+name: ticket-writing
 description: Use when writing a new ticket, story, or issue, turning a request or briefing into tickets, or splitting one ticket into smaller tickets (not into briefs for workers).
 ---
 
-# Creating a ticket
+# Ticket writing
 
 A ticket is a product promise, not a task list. It describes the situation, the desired outcome, and the spec. It does not prescribe the solution. A reviewer who has not seen the original briefing must be able to read it.
 

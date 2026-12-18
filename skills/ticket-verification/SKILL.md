@@ -1,9 +1,9 @@
 ---
-name: verify-by-interview
+name: ticket-verification
 description: "Use when deciding whether a finished ticket, change, or worker's result passes: giving a pass or fail verdict, re-verifying after a new commit, or writing the brief a verifier follows."
 ---
 
-# Verify by interview
+# Ticket verification
 
 Verification is a conversation, not a checklist scan. Scale it to the ticket, but always include both parts.
 

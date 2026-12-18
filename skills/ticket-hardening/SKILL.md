@@ -7,13 +7,13 @@ description: "Use when reviewing an existing ticket or deciding whether it is re
 
 A ticket is ready to be picked up when it has no gaps, open questions, or conflicts. Hardening is the review that finds them and resolves, accepts, or escalates each one. A clear ticket is picked up as written; a ticket with any of them is hardened first.
 
-The ticket format and the spec rules belong to the `ticket-create` skill. Load it and check the ticket against both.
+The ticket format and the spec rules belong to the `ticket-writing` skill. Load it and check the ticket against both.
 
 ## Process
 
 1. **Review every ticket** before it is picked up. Do not skip the review because a ticket "seems clear"; skip only the hardening it shows is not needed.
 2. **Check the format.** Every front matter key and every section is filled. One you cannot fill is a gap.
-3. **Check the spec rules** of `ticket-create`, one by one: testable criteria, API contract and contract test, storage round trip, default-deny, hidden fields under PATCH, downstream requirements in the upstream ticket, recorded stub decisions with a re-verify ticket.
+3. **Check the spec rules** of `ticket-writing`, one by one: testable criteria, API contract and contract test, storage round trip, default-deny, hidden fields under PATCH, downstream requirements in the upstream ticket, recorded stub decisions with a re-verify ticket.
 4. **Answer from the code.** Read the relevant parts of the codebase. A question the code answers is not open.
 5. **Check for conflicts** with other tickets, the project's standing orders, and its documentation. If two contradict each other, stop and resolve before dispatch.
 6. **Act on every finding** in the ticket itself. A resolved finding is an edit to the section it concerns (Spec, Out of scope, `depends_on`). An accepted risk goes into `## Notes` as a risk; a question for the human goes into `## Notes` as an open question. The ticket has no review section.

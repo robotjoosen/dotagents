@@ -1,9 +1,9 @@
 ---
-name: cloud-platform-contexts
+name: cloud-platform-design
 description: Use when designing or reviewing architecture on AWS, Azure, Google Cloud, a sovereign cloud, hybrid, multi-cloud, or on-prem, when the platform choice itself is open, or when a design leans on a vendor service or a multi-cloud claim.
 ---
 
-# Cloud platform contexts
+# Cloud platform design
 
 Use the platform's own vocabulary and its well-architected guidance, and check current service names, limits, regions, and pricing before relying on them. They change. Cite what you read; mark the rest `(from memory, verify)`.
 

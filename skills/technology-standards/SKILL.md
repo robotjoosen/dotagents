@@ -41,7 +41,7 @@ One file in a repository shared across projects, one row per entry:
 - Deprecate an entry when its end of life is within 12 months, or when a better entry for the same building block becomes `active`.
 - Take end-of-life dates from the vendor's own lifecycle page, never from memory.
 - An entry past its review date is a finding, even if nothing else changed.
-- Which formatter, linter, and type checker a language uses belongs to the `language-standards` skill. Weighing a cloud platform belongs to the `cloud-platform-contexts` skill. This catalog records the outcome.
+- Which formatter, linter, and type checker a language uses belongs to the `language-standards` skill. Weighing a cloud platform belongs to the `cloud-platform-design` skill. This catalog records the outcome.
 
 ## Reviewing a project
 

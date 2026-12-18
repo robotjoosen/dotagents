@@ -1,9 +1,9 @@
 ---
-name: auditing-skills
+name: skill-audit
 description: Use when reviewing, auditing, cleaning up, or improving agent skills (SKILL.md files) - a skill that does not trigger, triggers on the wrong task, gets ignored or half-followed, overlaps another skill, has grown too long, may be behind the latest developments in agent skills and harnesses, or is about to be published after a change; also when looking for new skills worth adding.
 ---
 
-# Auditing skills
+# Skill audit
 
 A skill is a standalone component: an agent loads it by its description alone, with no other skill, agent, or project file guaranteed to be present. An audit checks that each skill is found when it should be, read when it is found, and followed when it is read.
 
@@ -32,7 +32,7 @@ A skill is a standalone component: an agent loads it by its description alone, w
 | Description triggers | Starts with "Use when", third person, names situations, symptoms, and words an agent would search for | Major |
 | Description stays a trigger | It does not summarize the workflow or content. An agent that reads a summary follows the summary and skips the body. | Major |
 | Standalone | No reference to an agent, a person, or a project's private files (state directories, ticket trackers). A rule another owned skill holds is named by that skill, not copied. | Major |
-| Name | Lowercase letters, digits, hyphens; matches the folder; says what you do (`auditing-skills`, not `skill-utils`) | Minor |
+| Name | Lowercase letters, digits, hyphens; matches the folder; follows the naming convention in `skills/naming-convention.md`: `<subject>-<activity-or-artifact>` (`skill-audit`, not `skill-utils` or `auditing-skills`) | Minor |
 | One job | Covers one task or one body of reference. Two unrelated triggers in one description means two skills. | Major |
 | Body earns its tokens | Under about 500 words in SKILL.md, or long reference moved to `references/` and loaded on demand | Minor |
 | Actionable | Steps, tables, or rules an agent can apply. No narrative of how it was written, no "consider" without a criterion. | Major |

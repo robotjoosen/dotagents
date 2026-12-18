@@ -7,7 +7,7 @@ description: Use when checking whether a built system as a whole still follows i
 
 Source: TOGAF Standard, 10th Edition (The Open Group, 2022), architecture compliance in Phase G (Implementation Governance). Check the current edition before you cite it.
 
-This review compares the whole system with its architecture. A pass or fail verdict on one change belongs to the `verify-by-interview` skill. Checking documents against code belongs to the `docs-audit` skill.
+This review compares the whole system with its architecture. A pass or fail verdict on one change belongs to the `ticket-verification` skill. Checking documents against code belongs to the `docs-audit` skill.
 
 ## Process
 

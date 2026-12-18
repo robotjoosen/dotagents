@@ -1,9 +1,9 @@
 ---
-name: benchmark-skill
+name: skill-benchmark
 description: Use when a skill (SKILL.md) was created or changed and needs evidence that the change is an improvement before it is kept, when comparing two versions of a skill, or when deciding whether a proposed skill edit should be applied or reverted.
 ---
 
-# Benchmark a skill change
+# Skill benchmark
 
 A change to a skill is kept only when runs with the new version beat runs with the old version on the same tasks. Reading a skill is not a benchmark; running it is.
 
