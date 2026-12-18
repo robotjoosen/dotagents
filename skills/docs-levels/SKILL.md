@@ -85,7 +85,7 @@ At level 2 and up, `docs/README.md` is the map: the level, the layout, and the r
 
 From level 2 up, `docs/` is an OKF bundle: apply the `okf-bundle` skill for the front matter, reserved names, index format, and its checker. `docs/index.md` is the bundle root. This project adds two rules on top:
 
-- Front matter holds these keys and no others (checker: `--keys type,title,description`, plus `status,owner` at level 3):
+- Front matter holds these keys and no others (checker: `--keys type,title,description,level` at level 2, `--keys type,title,description,level,status,owner` at level 3):
 
   ```text
   ---
@@ -94,6 +94,7 @@ From level 2 up, `docs/` is an OKF bundle: apply the `okf-bundle` skill for the 
   description: One sentence saying what the document is for
   status:      (level 3) draft | proposed | accepted | superseded | deprecated
   owner:       (level 3) who answers for it
+  level:       (docs/README.md only) 1 | 2 | 3
   ---
   ```
 
