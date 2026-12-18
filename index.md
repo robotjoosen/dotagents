@@ -11,4 +11,3 @@ okf_version: "0.2"
 ## Folders
 
 * [Skills](skills/) - One folder per skill, mine and installed ones, with the conventions for mine.
-* [Post-mortem](post-mortem/) - Output of the session-post-mortem skill, one folder per run.
