@@ -45,7 +45,7 @@ Compare these pairs and fix the stale side:
 | Standards version out of date | The recorded version of each external standard against its current release |
 | Definition of done not enforced | Each item in the definition of done against the CI config (for example e2e jobs) |
 
-At level 3, the mechanical checks (every path exists, no reference cycle, front matter and indexes complete, no reserved names, every criterion tagged) should run in CI as a required check. Propose the script and the CI step to the human; do not add them yourself, because they live outside `docs/`.
+From level 2, check front matter, indexes and reserved names with the `okf-bundle` skill's checker (`--keys` as `docs-levels` sets them). At level 3, the mechanical checks (every path exists, no reference cycle, front matter and indexes complete, no reserved names, every criterion tagged) should run in CI as a required check. Propose the script and the CI step to the human; do not add them yourself, because they live outside `docs/`.
 
 ## Findings
 

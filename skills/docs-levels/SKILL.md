@@ -77,29 +77,29 @@ Each area has a directory under `docs/` at level 2 and up; at level 1 the areas 
 | Standards | `docs/standards/` | Engineering, API, naming, testing, security, and documentation conventions, each naming the check that enforces it | How do we build things here? |
 | Specs | `docs/specs/` | One folder per feature (`spec.md`, `scenarios.feature`), plus API contracts in `contracts/` | What exactly should be true? |
 
-At level 2 and up, `docs/README.md` is the map: the level, the layout, and the reading order for agents. Each folder's `index.md` lists its documents.
+At level 2 and up, `docs/README.md` is the map: the level, the layout, and the reading order for agents. Each folder's `index.md` lists its documents (see Front matter and folder index).
 
 ## Documents
 
-### Front matter
+### Front matter and folder index
 
-From level 2 up, every `.md` file in `docs/` starts with front matter holding these keys and no others:
+From level 2 up, `docs/` is an OKF bundle: apply the `okf-bundle` skill for the front matter, reserved names, index format, and its checker. `docs/index.md` is the bundle root. This project adds two rules on top:
 
-```text
----
-type:        what kind of document it is (see below)
-title:       Short, specific title
-description: One sentence saying what the document is for
-status:      (level 3) draft | proposed | accepted | superseded | deprecated
-owner:       (level 3) who answers for it
----
-```
+- Front matter holds these keys and no others (checker: `--keys type,title,description`, plus `status,owner` at level 3):
+
+  ```text
+  ---
+  type:        what kind of document it is (see below)
+  title:       Short, specific title
+  description: One sentence saying what the document is for
+  status:      (level 3) draft | proposed | accepted | superseded | deprecated
+  owner:       (level 3) who answers for it
+  ---
+  ```
+
+- Every folder has an `index.md`. A new document is added to its folder's index in the same change.
 
 Use a short `type` per kind of document, and reuse it: `Vision`, `Glossary`, `Domain Model`, `Decision`, `Standard`, `Feature Spec`, `Contract`, `Policy`, `Ownership`, `Open Questions`, `Reference`. A new type gets a short name, recorded in `docs/README.md`. Dates are not kept in front matter: they go stale, and git history has them.
-
-### Folder index
-
-At level 2 and up every folder has an `index.md` with no front matter, listing each document as `* [Title](file.md) - description`. `index.md` is a reserved name, so no document uses it. A new document is added to its folder's index in the same change.
 
 ### References
 
