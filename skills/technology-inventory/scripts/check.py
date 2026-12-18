@@ -69,6 +69,8 @@ def validate(inv, conns, prefs):
     for n, r in enumerate(conns, 2):
         errs += [f"connections.tsv:{n}: {k} {r[k]!r} is not a system in inventory.tsv"
                  for k in ("from", "to") if r[k] not in systems]
+        if not r["evidence"]:
+            errs.append(f"connections.tsv:{n}: empty evidence")
         if bad_date(r["checked"]):
             errs.append(f"connections.tsv:{n}: checked {r['checked']!r} is not YYYY-MM-DD")
     for n, r in enumerate(prefs, 2):
@@ -106,20 +108,33 @@ def findings(inv, prefs, catalog, today):
     return out
 
 
-def node_id(name):
-    slug = re.sub(r"\W+", "_", name).strip("_")
-    return slug if slug and slug.lower() != "end" and not slug[0].isdigit() else f"s_{slug}"
+def node_ids(systems):
+    """A valid, unique Mermaid id per system name: a slug, numbered when two names slug alike."""
+    ids, used = {}, set()
+    for s in systems:
+        slug = re.sub(r"\W+", "_", s).strip("_")
+        base = slug if slug and slug.lower() != "end" and not slug[0].isdigit() else f"s_{slug}"
+        nid, k = base, 2
+        while nid in used:
+            nid, k = f"{base}_{k}", k + 1
+        ids[s] = nid
+        used.add(nid)
+    return ids
 
 
 def mermaid(inv, conns):
+    """Nodes from the inventory; a connection to a system not in it is left out (validate reports it)."""
     products = {}
     for r in inv:
         products.setdefault(r["system"], []).append(f"{r['product']} {r['version']}".strip())
+    ids = node_ids(products)
     esc = lambda s: s.replace('"', "#quot;")
     lines = ["flowchart LR"]
-    lines += [f'    {node_id(s)}["{esc(s)}<br/>{esc("<br/>".join(p))}"]' for s, p in products.items()]
-    lines += [f"    {node_id(r['from'])} -->|\"{esc(r['via'])}\"| {node_id(r['to'])}" if r["via"]
-              else f"    {node_id(r['from'])} --> {node_id(r['to'])}" for r in conns]
+    lines += [f'    {ids[s]}["{esc(s)}<br/>{esc("<br/>".join(p))}"]' for s, p in products.items()]
+    for r in conns:
+        if r["from"] in ids and r["to"] in ids:
+            label = f'|"{esc(r["via"])}"|' if r["via"] else ""
+            lines.append(f"    {ids[r['from']]} -->{label} {ids[r['to']]}")
     return "\n".join(lines)
 
 
@@ -164,6 +179,8 @@ def selftest():
         assert any("ghost" in x for x in errs), errs
         assert any("banned" in x for x in errs), errs
         assert len(errs) == 2, errs
+        noev = [{"from": "shop", "to": "billing api", "via": "x", "evidence": "", "checked": "2026-12-01"}]
+        assert any("empty evidence" in x for x in validate(inv, noev, [])), "empty connection evidence not reported"
         f = findings(inv, prefs, catalog, dt.date(2026, 12, 18))
         assert any("Laravel 9" in x and "no catalog row" in x for x in f), f
         assert any("PostgreSQL 13" in x and "end-of-life" in x for x in f), f
@@ -172,12 +189,18 @@ def selftest():
         assert any("Redis 8" in x and "not in use" in x for x in f), f
         assert any("web framework" in x and "no preferred" in x for x in f), f
         assert not any("PostgreSQL 17" in x for x in f), f
-        m = mermaid(inv, [r for r in conns if r["to"] != "ghost"])
+        m = mermaid(inv, conns)
+        assert "ghost" not in m, m
         assert m.startswith("flowchart LR"), m
         assert 'billing_api["billing api' in m, m
         assert 'shop -->|"HTTPS"| billing_api' in m, m
         m2 = mermaid(inv, [{"from": "shop", "to": "billing api", "via": "HTTP (REST)"}])
         assert 'shop -->|"HTTP (REST)"| billing_api' in m2, m2
+        twins = [dict(inv[0], system="billing api"), dict(inv[0], system="billing-api")]
+        m3 = mermaid(twins, [{"from": "billing api", "to": "billing-api", "via": ""}])
+        ids = [l.split("[")[0].strip() for l in m3.splitlines() if "[" in l]
+        assert len(set(ids)) == 2, m3
+        assert f"{ids[0]} --> {ids[1]}" in m3, m3
         # missing column is an error, not a crash
         bad = Path(d) / "bad.tsv"
         write(bad, ["system", "product"], [["a", "b"]])
