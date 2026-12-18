@@ -10,7 +10,7 @@ In spec-driven development the spec is the source of truth. It is written before
 ## Process
 
 1. **Read first.** The domain glossary, accepted decisions, standards, the existing specs and contracts, and the code the feature touches. The spec uses glossary terms only. A question the code or docs answer is not open.
-2. **Write the parts below** in `docs/specs/<feature>/`, with contracts in `docs/specs/contracts/`. Layout, front matter, criterion ids, and scenario tags follow `docs-levels` when the project uses it.
+2. **Write the parts below** in `docs/specs/<feature>/`, with contracts in `docs/specs/contracts/`. Layout, front matter, criterion ids, and scenario tags follow the conventions `docs/README.md` sets.
 3. **Validate.** Run the project's contract validator or linter on every contract, and check every criterion has a scenario.
 4. **Record what you cannot decide** as an open question, with the options and the default you would take. Do not guess it into the spec.
 5. **Change the spec first.** A behavior change starts as a spec change. When code and spec disagree, decide which is wrong and fix the spec before the code.
@@ -41,7 +41,7 @@ An API is only specified when its contract document exists.
 
 ## From spec to tests
 
-Every criterion maps to a scenario, and every scenario to a test with the same name. Every contract gets a contract test that loads the contract file. Which approach and stage each test uses belongs to `test-strategy`.
+Every criterion maps to a scenario, and every scenario to a test with the same name. Every contract gets a contract test that loads the contract file. Which approach and stage each test uses is out of scope.
 
 ## Reply
 

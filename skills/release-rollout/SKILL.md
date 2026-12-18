@@ -21,10 +21,10 @@ A rollout moves a verified change to users in stages, each with a threshold that
    | Blue-green | Two full environments and a switch; a fast, whole rollback |
    | All at once | Low risk, fast rollback, and nothing a canary would show |
 
-3. **Write the stages:** a table of stage, audience or share, minimum duration or sample, the signals and the thresholds that must hold (the SLOs from `observability-design`), who decides to widen, and the rollback action.
+3. **Write the stages:** a table of stage, audience or share, minimum duration or sample, the signals and the thresholds that must hold (the service's SLOs from the docs), who decides to widen, and the rollback action.
 4. **Write the rollback** per stage: the exact command or flag change, how long it takes, and what it does not undo. A part with no rollback gets a roll-forward plan, and the human approves it before the rollout starts.
 5. **Pre-flight:** the SHAs match the verified ones, the expand step of any data migration is done, alerts are on, the person on call knows, and anyone who must hear about it has been told.
-6. **Run.** Widen only when a stage's thresholds hold for its whole duration. On a breach, roll back first and investigate after; when users were affected, follow `incident-response`.
+6. **Run.** Widen only when a stage's thresholds hold for its whole duration. On a breach, roll back first and investigate after; when users were affected, handle it as an incident.
 7. **Close.** Record what was released, when, and by whom. A flag left in place gets an owner and a removal date.
 
 ## Rules
@@ -33,7 +33,7 @@ A rollout moves a verified change to users in stages, each with a threshold that
 - Thresholds are written before the rollout starts. "Looks fine" is not a threshold.
 - Separate deploying from releasing where you can: ship dark behind a flag, then expose.
 - A schema change ships in expand-then-contract steps: the expand step before the code that needs it, the contract step after every reader has moved.
-- Which tests run at the canary stage belongs to `test-strategy`.
+- Which tests run at the canary stage is out of scope.
 - Respect freeze periods. A rollout that would cross one waits.
 
 ## Output

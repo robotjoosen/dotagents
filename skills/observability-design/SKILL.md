@@ -34,7 +34,7 @@ Observability is designed with the change, not added after an outage. Measure wh
 - A scheduled job has an alert for not having run, not only for having failed.
 - Telemetry carries no secrets and no personal data beyond an allow-list of fields, and its retention follows the data classification.
 - Keep label cardinality bounded: no user id or request id as a metric label.
-- Which tests run in production belongs to `test-strategy`.
+- Which tests run in production is out of scope.
 
 ## Output
 

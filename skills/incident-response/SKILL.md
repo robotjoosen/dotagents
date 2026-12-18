@@ -43,7 +43,7 @@ Write it within five working days.
 
 - Blameless: describe systems, signals, and decisions, not people.
 - A rollback, failover, or data repair in production changes shared state. An agent does it only with the human's go-ahead, or by a runbook the human approved for exactly this.
-- A detection gap becomes an action for `observability-design`; a flawed design or source becomes a finding for its owner.
+- A detection gap becomes an action to add the missing signal or alert; a flawed design or source becomes a finding for its owner.
 - An action with no owner or date is not an action.
 
 ## Output

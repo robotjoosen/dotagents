@@ -9,18 +9,18 @@ A change is tested when every behavior it adds or changes has a check that would
 
 ## Process
 
-1. **Find the spec.** The spec is the oracle the tests check against. Search `docs/specs/` for the feature's `spec.md` (its scenarios are inside it or in `scenarios.feature`) and its contracts in `docs/specs/contracts/`, and follow the ticket's `## Spec` links. Expected behavior comes only from the spec, never from the code under test. A behavior with no spec, an API with no contract, or a case the spec leaves undecided (a boundary, a status) is a spec gap: write it with `spec-writing` or record an open question, and plan no test for it until it is decided.
+1. **Find the spec.** The spec is the oracle the tests check against. Search `docs/specs/` for the feature's `spec.md` (its scenarios are inside it or in `scenarios.feature`) and its contracts in `docs/specs/contracts/`, and follow the ticket's `## Spec` links. Expected behavior comes only from the spec, never from the code under test. A behavior with no spec, an API with no contract, or a case the spec leaves undecided (a boundary, a status) is a spec gap: add it to the spec or record an open question, and plan no test for it until it is decided.
 2. **List the behaviors.** One line per acceptance criterion and scenario, per contract operation and status, and per risk the change adds (new input parser, new trust boundary, performance criterion, risky rollout).
 3. **Pick approaches.** Per behavior, take the approach from `references/approaches.md` that can fail for the real reason, at the earliest stage that can see it. The stages: pre-production, deploy, release, post-release. A failure only real traffic, real data, or real infrastructure shows (config, capacity, leaks, user behavior) needs a deploy, release, or post-release check, not a unit test.
 4. **Apply the triggers.** They are not optional:
-   - An HTTP or event API is created or changed: a contract test against the contract from `spec-writing`, see `references/contract-testing.md`.
+   - An HTTP or event API is created or changed: a contract test against the contract in `docs/specs/contracts/`, see `references/contract-testing.md`.
    - Building on a stub of an unlanded API: the stub rules in `references/contract-testing.md`.
    - A latency, throughput, or capacity criterion: `references/load-testing.md`.
    - A bug fix: a regression test that fails before the fix.
    - Code that reads untrusted input: a fuzz or property-based test.
    - A release users will see: canary or feature flag, with monitoring on the signals the change affects.
 5. **Choose real or fake per dependency.** Use the real thing where it can run in the test (database, queue, own services in containers). Fake only what cannot run or is not yours: third-party APIs, the clock, randomness. A fake is as strict as the real thing and has its own tests.
-6. **Prove each test.** Run it against the code without the change, or a mutant, and see it fail. `test-probes` owns probing for missed cases and mutants.
+6. **Prove each test.** Run it against the code without the change, or a mutant, and see it fail. Probing for missed cases and mutants is out of scope.
 7. **Write the plan** in the template below.
 
 ## Excuses

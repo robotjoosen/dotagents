@@ -14,7 +14,7 @@ A view answers one stakeholder's question. A diagram drawn for no one is cost wi
 1. **List stakeholders and concerns.** One row per stakeholder: who they are, the question they need answered, and the decision they make with the answer. Write the concern as a question.
 2. **Pick one view per concern** from the table below. Several concerns may share a view; a concern with no view is a gap.
 3. **Check what exists.** Mark each view `exists`, `stale` (contradicts the code, the ADRs, or another view), or `missing`.
-4. **Draw or fix** the missing and stale views. Where views live and how much documentation the project carries belongs to the `docs-levels` skill.
+4. **Draw or fix** the missing and stale views. Views live where `docs/README.md` puts them.
 
 ## Viewpoints
 
@@ -27,8 +27,8 @@ A view answers one stakeholder's question. A diagram drawn for no one is cost wi
 | Who calls whom, synchronously or not, in what order? | Dynamic view | C4 dynamic or sequence diagram |
 | Where does it run: zones, regions, networks? | Deployment | C4 deployment |
 | Where are the trust boundaries and what crosses them? | Security view | Data flow diagram with trust boundaries |
-| Which technologies are used, and are they allowed? | Technology portfolio | Table against the `technology-standards` catalog |
-| Which systems outside ours exchange data with us? | Interoperability | The map from the `interoperability-map` skill |
+| Which technologies are used, and are they allowed? | Technology portfolio | Table against the stack record and the technology catalog the docs point to |
+| Which systems outside ours exchange data with us? | Interoperability | The interoperability map in the docs |
 | What changes between today and the target? | Transition | Before and after of the same view, with the difference marked |
 
 ## Rules

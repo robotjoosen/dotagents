@@ -7,7 +7,7 @@ description: Use when reviewing an architecture design, solution design, or ADR 
 
 Adapted from the architecture critique dimensions of the nWave project (https://github.com/nwave-ai/nwave).
 
-This review judges a design before it is built. Checking a built system against its accepted architecture belongs to the `architecture-compliance-review` skill. Service boundaries and granularity belong to the `architecture-granularity` skill, and platform choice to the `cloud-platform-design` skill: apply those for their questions and record what they find here.
+This review judges a design before it is built. Checking a built system against its accepted architecture is out of scope. Read the decisions the docs already hold on service boundaries and platform; a question the design raises that no decision answers is a finding.
 
 ## Dimensions
 

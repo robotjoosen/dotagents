@@ -37,7 +37,7 @@ One row per exchange:
 ## Rules
 
 - List every exchange, including manual ones. A spreadsheet mailed every Monday is an integration.
-- Every API, event, or file exchange has a contract. Writing it belongs to the `spec-writing` skill, testing it to `test-strategy`.
+- Every API, event, or file exchange has a contract. It lives in the docs with the specs; a missing one is a gap.
 - One system reading or writing another system's database is a finding: it couples both to one schema with no contract.
 - An exchange with no owner at either end is a finding.
 - Raise a row's target degree only when a named business need asks for it. Degree 4 everywhere is cost without use.
@@ -48,5 +48,5 @@ One row per exchange:
 ## Output
 
 1. The map table.
-2. One diagram of it, drawn as described in the `architecture-views` skill.
+2. One diagram of it, drawn in the notation of the other views in the docs.
 3. Findings, and the target changes per row with the business need behind each.

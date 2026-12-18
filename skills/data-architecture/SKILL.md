@@ -38,8 +38,8 @@ Every data entity has one owner, one classification, one retention rule, and a k
 - Retention without a reason is a finding. Keeping data "just in case" is not a reason.
 - Personal data has a deletion path that reaches every copy, so a request for erasure (GDPR Article 17) can be carried out.
 - Personal data in a test or development environment, unmasked, is a finding.
-- Classification drives where data may live. Residency and sovereignty design belongs to the `sovereign-cloud-design` skill.
-- Exchanges of data with other systems are listed in the map of the `interoperability-map` skill, with the classification from this catalog.
+- Classification drives where data may live. Read residency and sovereignty requirements from the docs; a missing one is an open question.
+- Exchanges of data with other systems are listed in the interoperability map in the docs, with the classification from this catalog.
 
 ## Output
 

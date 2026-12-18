@@ -36,13 +36,13 @@ One file in a repository shared across projects, one row per entry:
 
 ## Rules
 
-- Choosing: the `active` entry for the building block is the default. Choosing anything else records the reason and adds the product as `trial`. Choosing a whole stack, or comparing the `active` entry against alternatives, belongs to the `stack-selection` skill. A technology in a project that is missing from the catalog is a finding.
+- Choosing: the `active` entry for the building block is the default. Choosing anything else records the reason and adds the product as `trial`. Choosing a whole stack, or comparing the `active` entry against alternatives, is out of scope; the catalog records the outcome. A technology in a project that is missing from the catalog is a finding.
 - Promote `trial` to `active` only on evidence from a project that shipped it to production.
 - Deprecate an entry when its end of life is within 12 months, or when a better entry for the same building block becomes `active`.
 - Take end-of-life dates from the vendor's own lifecycle page, never from memory.
 - An entry past its review date is a finding, even if nothing else changed.
-- A project keeps its own record of the entries it uses, in its docs where `docs-levels` puts standards: building block, product and version, the catalog status, and the catalog commit it was read at. The shared catalog stays the source of the status; the record is what the project accepted.
-- Which formatter, linter, and type checker a language uses belongs to the `language-standards` skill. Weighing a cloud platform belongs to the `cloud-platform-design` skill. This catalog records the outcome.
+- A project keeps its own record of the entries it uses, in its docs, with its standards: building block, product and version, the catalog status, and the catalog commit it was read at. The shared catalog stays the source of the status; the record is what the project accepted.
+- Which formatter, linter, and type checker a language uses, and which cloud platform a project runs on, are decided elsewhere. This catalog records the outcome.
 
 ## Reviewing a project
 

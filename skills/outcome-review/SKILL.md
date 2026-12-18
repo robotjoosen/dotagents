@@ -13,7 +13,7 @@ Shipping is an output. The outcome is the change in behavior or cost the work wa
 
 1. **Take the measure as it was set before building:** the metric, where it is read, the baseline, the target, and the date to read it. If the measure was changed after release, record the change and judge against the original.
 2. **Read the value** from the source the measure names, over the window it names. Record the query or command, when it ran, and the value.
-3. **Read the guardrails:** the numbers that must not get worse, such as error rate, latency, support volume, or cost. When the measure names none, use the ones `observability-design` defined for the service.
+3. **Read the guardrails:** the numbers that must not get worse, such as error rate, latency, support volume, or cost. When the measure names none, use the SLOs the docs define for the service.
 4. **Check what else could explain the change:** other releases in the window, outages, seasonality, a change in traffic mix, and a change in how the metric is computed. Where a control exists (a group with the feature off), compare against it, not against the past.
 5. **Give the verdict** below.
 6. **Name the decision and its owner:** keep, iterate, or roll back. For `not met`, name the assumption that failed, from the assumptions listed in discovery: value, usability, feasibility, or viability.

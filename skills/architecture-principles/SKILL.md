@@ -38,7 +38,7 @@ Every principle has four parts:
 - Give each principle a stable identifier, and cite it in the ADRs and reviews it decides.
 - A decision that breaks a principle says so in its ADR: which principle, why, and whether it is an exception with an end date or a reason to change the principle.
 - Review the set once a year, and whenever several ADRs break the same principle.
-- Where the principles are stored, and how much documentation a project carries, belongs to the `docs-levels` skill.
+- Store the principles where `docs/README.md` puts standards.
 
 ## Output
 

@@ -17,7 +17,7 @@ A roadmap is a sequence of transition states. Each state ships, runs, and delive
 4. **Work packages.** Group the gaps into work packages. Table: gap, solution, dependencies.
 5. **Transition states.** Cut the work packages into states. Table: building blocks as rows, states as columns, each cell the block's state in that step (`baseline`, `both`, `target`, `gone`).
 6. **Order** by value and risk: dependencies first, then high value with low risk, then high value with high risk. Low value with high risk is challenged or dropped.
-7. **Hand off.** Each work package becomes one or more tickets, written as described in the `ticket-writing` skill.
+7. **Hand off.** Each work package becomes one or more tickets.
 
 ## Rules
 

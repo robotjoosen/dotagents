@@ -2,7 +2,7 @@
 
 An API is only specified when a contract document exists, and the contract is only real when a test uses it.
 
-The contract itself is written before the code, per the `spec-writing` skill. This file covers the test that uses it and the stubs built from it.
+The contract itself is written before the code, in `docs/specs/contracts/`. This file covers the test that uses it and the stubs built from it.
 
 ## The contract test
 
