@@ -10,6 +10,7 @@ Usage:
 import argparse
 import datetime as dt
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -83,19 +84,21 @@ def validate(inv, conns, prefs):
 
 
 def findings(inv, prefs, catalog, today):
-    rows = {r["product"]: r for r in catalog}
+    rows = {(r["building_block"], r["product"]): r for r in catalog}
     standing = {r["product"]: r["standing"] for r in prefs}
     preferred = {r["building_block"] for r in prefs if r["standing"] == "preferred"}
     in_use = {r["product"] for r in inv}
     out = []
     for r in inv:
         where = f"{r['system']}: {r['product']}"
-        row = rows.get(r["product"])
+        row = rows.get((r["building_block"], r["product"]))
         if not row:
             out.append(f"{where}: no catalog row")
         elif row["status"] in ENDED:
             out.append(f"{where}: {row['status']}")
-        elif row["eol_date"] and not bad_date(row["eol_date"]) and \
+        elif row["eol_date"] and bad_date(row["eol_date"]):
+            out.append(f"{where}: catalog eol_date {row['eol_date']!r} is not YYYY-MM-DD")
+        elif row["eol_date"] and \
                 dt.date.fromisoformat(row["eol_date"]) <= today + dt.timedelta(days=EOL_WARN_DAYS):
             out.append(f"{where}: end of life {row['eol_date']}")
         if standing.get(r["product"]) in ("contain", "retire"):
@@ -128,9 +131,9 @@ def mermaid(inv, conns):
     for r in inv:
         products.setdefault(r["system"], []).append(f"{r['product']} {r['version']}".strip())
     ids = node_ids(products)
-    esc = lambda s: s.replace('"', "#quot;")
+    esc = lambda s: s.replace("&", "#amp;").replace('"', "#quot;").replace("<", "#lt;").replace(">", "#gt;")
     lines = ["flowchart LR"]
-    lines += [f'    {ids[s]}["{esc(s)}<br/>{esc("<br/>".join(p))}"]' for s, p in products.items()]
+    lines += [f'    {ids[s]}["{esc(s)}<br/>{"<br/>".join(map(esc, p))}"]' for s, p in products.items()]
     for r in conns:
         if r["from"] in ids and r["to"] in ids:
             label = f'|"{esc(r["via"])}"|' if r["via"] else ""
@@ -210,6 +213,21 @@ def selftest():
         write(lvl1 / "inventory.tsv", INVENTORY, [])
         assert find(lvl1, "inventory.tsv") == lvl1 / "inventory.tsv"
         assert find(lvl1, "preferences.tsv") is None
+        # catalog rows match on block and product; a bad catalog date is reported, not ignored
+        odd = [{"building_block": "cache", "product": "PHP 8.3", "status": "supported", "eol_date": ""},
+               {"building_block": "relational database", "product": "PostgreSQL 17", "status": "supported", "eol_date": "Q4 2027"}]
+        f2 = findings(inv, [], odd, dt.date(2026, 12, 18))
+        assert any("PHP 8.3" in x and "no catalog row" in x for x in f2), f2
+        assert any("PostgreSQL 17" in x and "'Q4 2027' is not YYYY-MM-DD" in x for x in f2), f2
+        # HTML in a label is escaped
+        m4 = mermaid([dict(inv[0], system="a<b>", product="x & y")], [])
+        assert "<b>" not in m4 and "#lt;b#gt;" in m4 and "#amp;" in m4, m4
+        # a missing docs folder or catalog file is an error, not exit 0 or a traceback
+        run = lambda *args: subprocess.run([sys.executable, __file__, *args], capture_output=True, text=True)
+        r1 = run(str(Path(d) / "nope"))
+        assert r1.returncode == 1 and "error:" in r1.stdout, (r1.returncode, r1.stdout)
+        r2 = run(str(docs), "--catalog", str(Path(d) / "nope"))
+        assert r2.returncode == 1 and "Traceback" not in r2.stderr and "error:" in r2.stdout, (r2.returncode, r2.stdout, r2.stderr)
     print("selftest ok")
 
 
@@ -225,6 +243,9 @@ def main():
         return selftest()
     if not a.docs:
         ap.error("DOCS is required")
+    if not a.docs.is_dir():
+        print(f"error: {a.docs} is not a folder")
+        return 1
     data, errs = {}, []
     for name, cols in (("inventory.tsv", INVENTORY), ("connections.tsv", CONNECTIONS), ("preferences.tsv", PREFERENCES)):
         path = find(a.docs, name)
@@ -239,7 +260,8 @@ def main():
     for e in errs:
         print(f"error: {e}")
     if a.catalog:
-        catalog, e = read_tsv(a.catalog / "catalog.tsv", CATALOG)
+        cat = a.catalog / "catalog.tsv"
+        catalog, e = read_tsv(cat, CATALOG) if cat.is_file() else ([], [f"{cat} not found"])
         for x in e:
             print(f"error: catalog {x}")
         errs += e

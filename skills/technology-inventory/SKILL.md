@@ -52,13 +52,13 @@ Tab-separated, in the project's docs: one header row, no tab or line break in a 
 A question about what runs or what connects is answered from the evidence and the existing files, in the reply; files are written or changed only when the request is to record, update, or check the inventory or the preferences.
 
 1. Read `docs/README.md` for the level and layout, then the existing inventory, connections, preferences, principles, and decisions.
-2. Clone the catalog and record its commit: `gh repo clone robotjoosen/technology-catalog`, then `git rev-parse HEAD`.
+2. Clone the catalog next to the project (`gh repo clone robotjoosen/technology-catalog ../technology-catalog`) and record its commit (`git -C ../technology-catalog rev-parse HEAD`).
 3. Read what runs from the evidence: lock files, manifests, container images, infrastructure code, and connection settings (URLs, queues, connection strings). Write one inventory row per product per system and one connections row per connection. A product with no catalog row keeps its name as the publisher gives it and is proposed to the catalog as a pull request.
 4. Write the preferences from the decisions and principles in the docs. A standing with no decision behind it is an open question, not a row. Only a human sets or changes a standing, and a change is a decision recorded the way the docs record decisions.
-5. Check, list the findings, and draw the map:
+5. Check, list the findings, and draw the map, from the project root, with `check.py` from this skill's `scripts` folder:
 
    ```sh
-   python3 scripts/check.py docs --catalog ../technology-catalog --mermaid
+   python3 <skill>/scripts/check.py docs --catalog ../technology-catalog --mermaid
    ```
 
    Paste the Mermaid output into `docs/context/topology.md`. `python3 scripts/check.py --selftest` tests the script.
