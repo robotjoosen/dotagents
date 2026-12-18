@@ -1,6 +1,6 @@
 #!/bin/sh
 # Remove the links install.sh made from the agents you pick.
-# Run: gh api repos/robotjoosen/dotagents/contents/uninstall.sh -H 'Accept: application/vnd.github.raw' | sh
+# Run: curl -fsSL https://raw.githubusercontent.com/robotjoosen/dotagents/main/uninstall.sh | sh
 # Only links into ~/.local/share/dotagents are removed. When no agent has any left,
 # that clone is deleted too, unless it has local changes.
 set -eu

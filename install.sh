@@ -1,12 +1,12 @@
 #!/bin/sh
 # Install my skills from GitHub into the agents you pick.
-# Run: gh api repos/robotjoosen/dotagents/contents/install.sh -H 'Accept: application/vnd.github.raw' | sh
+# Run: curl -fsSL https://raw.githubusercontent.com/robotjoosen/dotagents/main/install.sh | sh
 # Clones the repo to ~/.local/share/dotagents (or updates it), then links each of my
 # skills into the chosen agents' skills folders. Safe to rerun.
 set -eu
 
 repo="$HOME/.local/share/dotagents"
-url=git@github.com:robotjoosen/dotagents.git
+url=https://github.com/robotjoosen/dotagents.git
 
 if [ -d "$repo/.git" ]; then
   git -C "$repo" pull --ff-only --quiet
