@@ -5,7 +5,7 @@ description: Use when the request names a lifecycle phase or several of them (di
 
 # Lifecycle orchestration
 
-The orchestrator routes, gates and hands off. It never does a phase skill's work and never restates its rules: it loads the skill and lets it run. The phases, in order:
+The orchestrator owns the order of the phases and every route between them. A phase reference knows only its input, its skills and its output: it never names another phase. The orchestrator never does a phase skill's work and never restates its rules: it loads the skill and lets it run. The phases, in order:
 
 | # | Phase | Reference |
 | --- | --- | --- |
@@ -34,19 +34,32 @@ Load only the reference of the phase you run.
    Handoff: docs/governance/decisions/0003-split-billing.md
    ```
 
-2. **Find the phase.** A request one skill covers (write a ticket, review an ADR) is not a phase: run that skill alone, with no lifecycle state. Asked for one phase: run that phase. Otherwise read `lifecycle.md`; with none, start at the first phase whose entry the work does not yet meet. Work with a clear problem, no design question, and a small change goes straight to Define: mark Architect and Plan `skipped` with the reason.
-3. **Check the entry.** The reference names what must exist. Missing input means the earlier phase is not done: run it, or ask the human with a default if they asked for this phase only.
+2. **Find the phase.** A request one skill covers (write a ticket, review an ADR) is not a phase: run that skill alone, with no lifecycle state. Asked for one phase: run that phase. Otherwise read `lifecycle.md`; with none, start at the first phase whose input exists and whose output does not.
+3. **Check the input.** The reference names the files that must exist. A missing file comes from the phase whose output it is: run that phase, or ask the human with a default if they asked for this phase only.
 4. **Run the phase skills.** In the reference's order. A skill whose condition does not hold is skipped, with the reason under `Skipped`. Skills the reference marks as independent run in parallel, one subagent each, given the input paths and asked for its output path. A listed skill that does not exist yet is skipped with the reason "not built" unless the reference gives a manual step.
-5. **Check the exit gate.** Every check in the reference, against the files, not against a skill's report. A failed check goes back to the skill or phase the reference names, at most twice; the third time is a gate for the human.
-6. **Hand off.** Record the gate result and the handoff paths in `lifecycle.md`, then continue with the next phase or stop if only one phase was asked.
+5. **Check the exit gate.** Every "Done when" check in the reference, against the files, not against a skill's report. A failed check reruns the skill that writes that output, at most twice; the third time is a gate for the human.
+6. **Hand off.** Record the gate result and the output paths in `lifecycle.md`, then route as below, or stop if only one phase was asked.
 
 ## Where outputs go
 
 Into `docs/` where the `docs-levels` skill puts them: ADRs in the decisions folder, unanswered questions in the open questions. Tickets go where `ticket-writing` puts them. An output with no place in `docs-levels` at the project's level goes to `phases/<phase>/<skill>.md` in the state directory.
 
-## Going back
+## Routing
 
-A later phase can reopen an earlier one: a failed design in Verify, a missed outcome in Release. Set the earlier phase to `reopened` with the cause, run it from the step that changes, and re-check the gates of every phase after it that read its output.
+After a passed gate, go to the next phase in the table, except:
+
+| After | When | Go to |
+| --- | --- | --- |
+| Discover | the work has no design question (no new system, boundary, platform, data ownership or integration) | Define; mark Architect and Plan `skipped` with the reason |
+| Plan | the review verdict is `revise` | Architect, `reopened` |
+| Verify | a verdict failed | Define, for the fix ticket |
+| Verify | two failed rounds on one design | Architect, `reopened` |
+| Release | the outcome measure is missed | Discover, `reopened` |
+| Release | the design proves wrong in production | Architect, `reopened` |
+| Close | the sessions showed no repeated agent mistakes | stop; Improve is `skipped` |
+| Improve | always | stop |
+
+Reopening a phase: set it to `reopened` with the cause, run it from the step that changes, and re-check the gates of every later phase whose input was its output.
 
 ## Report
 

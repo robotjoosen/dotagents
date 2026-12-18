@@ -1,13 +1,13 @@
-# 9 Improve: make the skills better
+# Improve: make the skills better
 
-**Entry:** sessions from this lifecycle, or repeated corrections.
+**Input:** the agent sessions of this work, or repeated corrections.
 
 **Skills, in order:**
 
-1. `session-post-mortem` on the sessions of this lifecycle.
+1. `session-post-mortem` on those sessions.
 2. `skill-audit` on the skills the post-mortem names.
 3. `skill-benchmark` on every proposed change. Only owned skills.
 
-**Exit gate:** every change is kept or reverted on a benchmark verdict.
+**Output:** kept skill changes, committed; reverted ones with their verdict.
 
-**Handoff:** the kept changes, committed.
+**Done when:** every change is kept or reverted on a benchmark verdict.

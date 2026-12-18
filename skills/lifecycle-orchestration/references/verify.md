@@ -1,21 +1,17 @@
-# 6 Verify: prove it works
+# Verify: prove it works
 
-**Entry:** units in `needs-verify`.
+**Input:** units in `needs-verify`, with their branches and head SHAs.
 
 **Skills:**
 
 1. `edge-case-probes` per unit, as evidence for the verdict.
-2. `load-testing`: not built. When a ticket has a latency or capacity criterion, run a load test against it and record the command and numbers as evidence.
+2. `test-strategy` per unit with a latency or capacity criterion: run its load test and record the command and numbers as evidence.
 3. `ticket-verification` per unit, on a different model than the worker. Record the verdict through `program-ledger`.
-4. `architecture-compliance-review` once all tickets in scope are verified, when the work follows ADRs from this lifecycle or reaches a milestone.
+4. `architecture-compliance-review` once all tickets in scope are verified, when accepted ADRs apply to the work or it reaches a milestone.
 
-**Exit gate:**
+**Output:** a verdict per unit at its head SHA; a fix request per failed verdict; the compliance report.
 
-- Every unit in scope is `verified` at its current head SHA.
-- The compliance review has no area below its required level without a fix ticket, exception or new ADR.
+**Done when:**
 
-**Back to:** Define for each fix ticket. Architect after two failed rounds on one design.
-
-**Handoff:** verified SHAs, the compliance report.
-
-**Next:** Release.
+- Every unit in scope is `verified` at its current head SHA, or has a fix request.
+- The compliance review has no area below its required level without a fix request, exception or new ADR.
