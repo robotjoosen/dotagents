@@ -11,7 +11,7 @@ One catalog, shared by all projects, records facts about the technologies they u
 
 ## The catalog
 
-`catalog.tsv` in a repository shared across projects: tab-separated, one header row, one row per product version line. No tab or line break inside a field. Dates are `YYYY-MM-DD`. An unknown value stays empty; it is never guessed.
+`catalog.tsv` in a repository shared across projects: tab-separated, one header row, one row per product version line. No tab or line break inside a field. Dates are `YYYY-MM-DD`; an end date given only as a month or quarter is that period's last day, and a start date given that way stays empty. An unknown value stays empty; it is never guessed, nor worked out from a policy.
 
 | Column | Content |
 | --- | --- |
