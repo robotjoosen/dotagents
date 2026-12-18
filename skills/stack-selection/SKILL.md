@@ -11,7 +11,13 @@ The stack is the foundation the project builds on: one product per building bloc
 
 ## Input
 
-The accepted discovery output: problem statement, outcome and its measure, constraints, and out of scope. Read the data classification from `data-architecture` and the principles from `architecture-principles` when they exist. Without a problem statement and constraints, stop and say so: criteria cannot be set without them.
+The accepted discovery output: problem statement, outcome and its measure, constraints, and out of scope. Read the data classification from `data-architecture` and the principles from `architecture-principles` when they exist. Without a problem statement and constraints, criteria cannot be set: interview the human for them first.
+
+- One question per message. Wait for the answer before asking the next.
+- Each question offers 2 to 4 suggested answers, each with what it would mean for the stack, and marks the one you expect. The human picks one or answers in their own words.
+- Topics, in order, skipping what is already known: who uses it and how many; where it runs and who hosts it; the data, its volume and sensitivity; what it connects to; offline or real-time needs; the languages the team knows and how much it will operate; budget; what it must not do or become. A follow-up raised by an answer comes before the next topic.
+- No product is named in a question or a suggestion.
+- When the criteria can be set, restate the requirements as a short list and ask the human to confirm it before step 1.
 
 ## Process
 
