@@ -11,6 +11,7 @@
 5. `stack-selection`, when a language, framework, database, or SaaS, PaaS, or self-hosted service is not chosen yet. Reads the data classification from step 2 and the platform from step 4.
 6. `sovereign-cloud-design`, when step 4, step 5 or a constraint requires a sovereign boundary. Reads the data classification from step 2.
 7. `architecture-granularity`, when service boundaries are new or change. Writes the ADR draft.
+8. `decision-report`, when a customer or stakeholder outside the team signs off the choices.
 
 **Output:** ADR drafts, principles, the data catalog, the threat list, the stack record.
 

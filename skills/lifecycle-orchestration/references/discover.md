@@ -7,6 +7,7 @@
 1. `deep-dive`, only when the subject itself is unfamiliar to the team.
 2. `product-discovery`. Always, unless the input already holds a problem statement with evidence and a measurable outcome.
 3. `capability-mapping`, only when the work changes which applications support the organisation (replace, consolidate, retire, invest).
+4. `decision-report`, when a customer or stakeholder outside the team signs off the output.
 
 **Output:** the problem statement, the desired outcome and its measure, out of scope; the capability map when made.
 
