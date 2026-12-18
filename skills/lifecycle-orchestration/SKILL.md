@@ -34,11 +34,12 @@ Load only the reference of the phase you run.
 
    ```markdown
    ## 2 Architect
-   Status: done          # not started | running | done | skipped | reopened
+   Status: done          # not started | running | awaiting acceptance | done | skipped | reopened
    Ran: architecture-principles, architecture-granularity
    Skipped: sovereign-cloud-design (no sovereign requirement)
    Deferred: interoperability-map (not in this phase's reference; two exchanges found)
    Gate: passed, docs/governance/decisions/0003-split-billing.md accepted
+   Accepted: G4 "accept 0003" (the human's words; gate ids follow program-ledger, G<n>)
    Handoff: docs/governance/decisions/0003-split-billing.md
    ```
 
@@ -58,7 +59,8 @@ Each source of truth has one owner phase. Only the owner writes or changes it.
 | Architect | principles, ADR drafts, data catalog, threat list |
 | Plan | accepted ADRs, integration map, technology standards, views, roadmap states and work packages, specs and contracts |
 
-- A truth phase's gate passes only when its sources are committed in `docs/` where `docs-levels` puts them, and accepted the way `docs-levels` records it at the project's level: an ADR's status line, `status: accepted` in front matter from level 3, a numbered decision line at level 1. Below level 3 a committed document with no status counts as accepted. A source with no place at the project's level goes in the `docs-levels` area whose question it answers. Run `docs-levels` for this at each truth gate, not at Close.
+- A truth phase's gate passes only when its sources are committed in `docs/` where `docs-levels` puts them, and accepted by the human. A source with no place at the project's level goes in the `docs-levels` area whose question it answers. Run `docs-levels` for this at each truth gate, not at Close.
+- Only the human accepts a source of truth. The phase commits its sources as `proposed` (where the docs level has a status), then parks one gate in `gates.md`: accept these paths, default "not accepted". A default never accepts, and neither does a review verdict, an agent's approval, or a source the agent marked accepted itself. When the human accepts, quote their words in the gate, set each status line to `accepted` where the level has one, and write the gate id under `Accepted:` in `lifecycle.md`. Until then the phase is `awaiting acceptance`: no phase that reads those sources starts, and other work goes on.
 - The state directory holds process state only: `lifecycle.md`, `gates.md` and the `program-ledger` files. No source of truth lives there.
 - Tickets link the sections they serve by their stable ids (ADR number, spec `AC` ids, work package). They do not restate them.
 - A source changes only through its owner phase, never through a ticket or a worker. When an accepted source changes, every ticket that links it goes back to `draft` and Define reruns for those tickets; their verified units are verified again.
@@ -72,6 +74,7 @@ After a passed gate, go to the next phase in the table, except:
 | Discover | the work has no design question (no new system, boundary, platform, data ownership or integration) | Define; mark Architect and Plan `skipped` with the reason |
 | Plan | the review verdict is `revise` | Architect, `reopened` |
 | Define | a ticket needs a decision no accepted source makes | the owner of that source, `reopened` |
+| Define | no ticket is `ready` | stop; Define resumes per ticket when its gate is answered |
 | Verify | a verdict failed on the code | Define, for the fix ticket |
 | Verify | a verdict failed because a source is wrong or silent | the owner of that source, `reopened` |
 | Verify | two failed rounds on one design | Architect, `reopened` |

@@ -16,7 +16,7 @@
 **Done when:**
 
 - The review verdict is `approve` or `approve with conditions`, and every condition is a work package or a ticket to write.
-- The ADRs are accepted, by the human when the docs level asks for it.
+- The human has accepted the ADRs.
 - Every exchange has a contract owner.
 - Each roadmap state can ship and roll back on its own.
 - Every feature the work touches has a spec, and every API it creates or changes has a contract that passes its validator.
