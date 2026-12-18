@@ -7,7 +7,7 @@ description: Use when keeping or checking the technology catalog shared across p
 
 Source: TOGAF Standard, 10th Edition (The Open Group, 2022): the Standards Information Base and building blocks. Check the current edition before you cite it.
 
-One catalog, shared by all projects, records facts about the technologies they use or consider: which building block each product fills and where its version line is in its lifecycle. It holds no opinion. No product is preferred, allowed, or banned here; which product a project uses, and why, is a decision in that project's docs.
+One catalog, shared by all projects, records facts about the technologies they use or consider: which building block each product fills, where its version line is in its lifecycle, which blocks depend on which, and which products are documented to work together. It holds no opinion. No product is preferred, allowed, or banned here; which product a project uses, and why, is a decision in that project's docs.
 
 ## The catalog
 
@@ -30,6 +30,20 @@ One catalog, shared by all projects, records facts about the technologies they u
 | `source` | Link to the publisher's lifecycle or release page |
 | `checked` | Date the row was last checked against its source |
 
+## Blocks and relations
+
+`blocks.tsv` lists every building block and the blocks it depends on, product-neutral: columns `building_block` and `depends_on` (comma-separated, empty if none). A dependency is structural: an ORM depends on a language and a relational database because it cannot be chosen without them. Every block in `catalog.tsv` is listed here, and the graph has no cycle. It sets the order in which a stack is decided.
+
+`relations.tsv` records compatibility between products, one row per relation: `from` (a catalog `product`, exactly), `relation`, `to` (a product name without version, matching all its version lines), `constraint` (versions of `to`, such as `>=8.2` or `>=8.2, <9`; empty for any), `source`, `checked`.
+
+| Relation | Fact |
+| --- | --- |
+| `requires` | `from` cannot run without `to` |
+| `supports` | The publisher documents `from` working with `to` |
+| `replaces` | The publisher names `from` as the successor of `to` |
+
+Only relations the publisher documents are recorded. A combination with no row is unknown, not incompatible.
+
 ## Status
 
 The status is where the version line is in the lifecycle its publisher announces: a fact with a source, not a recommendation.
@@ -49,9 +63,10 @@ Where the dates are known, the status follows from them on the day of reading: b
 - Take every fact from the publisher's own page (lifecycle page, release notes, licence file), never from memory or a search summary. A value that cannot be confirmed stays empty.
 - Write no preference into the catalog: no default, preferred, approved, or rejected, no ranking, and no reason column. A preference shared by all projects is a principle in the docs; a project's choice is a decision in its docs.
 - A row records a product; it does not endorse it. Every product researched for a project gets a row, whether it was chosen or not. A project proposes new rows and changed facts as a change to the shared catalog; it does not edit the catalog directly.
-- A row whose status disagrees with its dates is a finding. A row not checked for 12 months is stale: check it again before relying on it.
+- Adding a product adds its documented `requires` and `supports` relations, and its block to `blocks.tsv` if it is new.
+- A row whose status disagrees with its dates is a finding. A row or relation not checked for 12 months is stale: check it again before relying on it. A `requires` that no catalog row meets, or only rows that are `end-of-life` or `discontinued`, is a finding.
 - A project's stack record names, per building block, the catalog row it uses and the catalog commit it was read at, so a later change to that row shows.
-- Invalid: a tab or line break in a field, a status not in the table, a date not in `YYYY-MM-DD`, or a row without `source` and `checked`.
+- Invalid: a tab or line break in a field, a status or relation not in its table, a date not in `YYYY-MM-DD`, a row without `source` and `checked`, a block or product that does not exist, or a cycle between blocks.
 
 ## Reviewing a project
 
@@ -60,4 +75,4 @@ Read the building blocks from the project's lock files, manifests, container ima
 | Building block | Product and version in use | Catalog status | `eol_date` | Finding |
 | --- | --- | --- | --- | --- |
 
-Findings are facts: no catalog row; status `end-of-life` or `discontinued`; `eol_date` within 12 months; `preview` in production; the licence changed after the catalog commit the stack record was read at; the row is stale. Whether to act on a finding is the project's decision, recorded in its docs.
+Findings are facts: no catalog row; a product whose `requires` is not met by the version in use; status `end-of-life` or `discontinued`; `eol_date` within 12 months; `preview` in production; the licence changed after the catalog commit the stack record was read at; the row is stale. Whether to act on a finding is the project's decision, recorded in its docs.
