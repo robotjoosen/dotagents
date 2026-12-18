@@ -19,7 +19,7 @@ A change is tested when every behavior it adds or changes has a check that would
    - Code that reads untrusted input: a fuzz or property-based test.
    - A release users will see: canary or feature flag, with monitoring on the signals the change affects.
 4. **Choose real or fake per dependency.** Use the real thing where it can run in the test (database, queue, own services in containers). Fake only what cannot run or is not yours: third-party APIs, the clock, randomness. A fake is as strict as the real thing and has its own tests.
-5. **Prove each test.** Run it against the code without the change, or a mutant, and see it fail. `edge-case-probes` owns probing for missed cases and mutants.
+5. **Prove each test.** Run it against the code without the change, or a mutant, and see it fail. `test-probes` owns probing for missed cases and mutants.
 6. **Write the plan** in the template below.
 
 ## Excuses

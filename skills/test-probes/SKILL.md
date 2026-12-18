@@ -1,9 +1,9 @@
 ---
-name: edge-case-probes
-description: "Use when hunting for bugs the author did not think of: writing tests for a change, reviewing a diff for edge cases, mutation testing, checking that tests would catch a regression, verifying a fix against the real running stack, or chasing a flaky test."
+name: test-probes
+description: "Use when hunting for bugs the author did not think of in a change that is already written: reviewing a diff for edge cases, mutation testing, checking that existing tests would catch a regression, re-proving a fix against the real running stack, or chasing a flaky test."
 ---
 
-# Edge-case probes
+# Test probes
 
 The author's tests cover the bugs the author thought of. These probes cover the rest.
 

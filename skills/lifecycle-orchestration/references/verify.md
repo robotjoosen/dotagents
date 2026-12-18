@@ -4,7 +4,7 @@
 
 **Skills:**
 
-1. `edge-case-probes` per unit, as evidence for the verdict.
+1. `test-probes` per unit, as evidence for the verdict.
 2. `test-strategy` per unit with a latency or capacity criterion: run its load test and record the command and numbers as evidence.
 3. `ticket-verification` per unit, on a different model than the worker. Record the verdict through `program-ledger`.
 4. `architecture-compliance-review` once all tickets in scope are verified, when accepted ADRs apply to the work or it reaches a milestone.
