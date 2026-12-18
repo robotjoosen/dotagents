@@ -55,7 +55,7 @@ Each source of truth has one owner phase. Only the owner writes or changes it.
 
 | Owner | Sources of truth |
 | --- | --- |
-| Discover | problem statement, outcome and its measure, out of scope; capability map |
+| Discover | problem statement, outcome and its measure, out of scope; capability map; technology inventory, topology map and preferences |
 | Architect | principles, ADR drafts, data catalog, threat list |
 | Plan | accepted ADRs, integration map, technology standards, views, roadmap states and work packages, specs and contracts |
 
