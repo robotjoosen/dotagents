@@ -118,7 +118,7 @@ def mermaid(inv, conns):
     esc = lambda s: s.replace('"', "#quot;")
     lines = ["flowchart LR"]
     lines += [f'    {node_id(s)}["{esc(s)}<br/>{esc("<br/>".join(p))}"]' for s, p in products.items()]
-    lines += [f"    {node_id(r['from'])} -->|{esc(r['via'])}| {node_id(r['to'])}" if r["via"]
+    lines += [f"    {node_id(r['from'])} -->|\"{esc(r['via'])}\"| {node_id(r['to'])}" if r["via"]
               else f"    {node_id(r['from'])} --> {node_id(r['to'])}" for r in conns]
     return "\n".join(lines)
 
@@ -175,7 +175,9 @@ def selftest():
         m = mermaid(inv, [r for r in conns if r["to"] != "ghost"])
         assert m.startswith("flowchart LR"), m
         assert 'billing_api["billing api' in m, m
-        assert "shop -->|HTTPS| billing_api" in m, m
+        assert 'shop -->|"HTTPS"| billing_api' in m, m
+        m2 = mermaid(inv, [{"from": "shop", "to": "billing api", "via": "HTTP (REST)"}])
+        assert 'shop -->|"HTTP (REST)"| billing_api' in m2, m2
         # missing column is an error, not a crash
         bad = Path(d) / "bad.tsv"
         write(bad, ["system", "product"], [["a", "b"]])
