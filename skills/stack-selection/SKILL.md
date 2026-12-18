@@ -1,0 +1,54 @@
+---
+name: stack-selection
+description: Use when a project needs its language, framework, database, SaaS, PaaS, or self-hosted services chosen, usually after discovery and before building; when asked which technology, vendor, or hosting model fits a set of requirements; or when a stack was picked by habit or popularity and needs to be justified against alternatives.
+---
+
+# Stack selection
+
+Sources: TOGAF Standard, 10th Edition (The Open Group, 2022), for building blocks; ISO/IEC 25010:2023, for quality characteristics as criteria; Daniel Kahneman, *Thinking, Fast and Slow* (2011), for anchoring and the availability bias that research must work against.
+
+The stack is the foundation the project builds on: one product per building block, each chosen by research against the project's own requirements, with every alternative that was weighed and the reason it does not fit. A pick from memory or habit is not a selection.
+
+## Input
+
+The accepted discovery output: problem statement, outcome and its measure, constraints, and out of scope. Read the data classification from `data-architecture` and the principles from `architecture-principles` when they exist. Without a problem statement and constraints, stop and say so: criteria cannot be set without them.
+
+## Process
+
+1. **List the building blocks.** Product-neutral capabilities the project needs, such as "language", "web framework", "relational database", "identity provider", "job queue", "hosting". Each one traces to a line of the discovery output. A block nothing asks for is not on the list.
+2. **Set the criteria before naming any product.** Per block, from the constraints, the outcome, the data classification, and the principles: which are must-haves (pass or fail) and which are weighted (high, medium, low). Always weigh team capacity to operate it, cost at the expected scale, and how you would leave. Write the criteria down and do not change them after seeing candidates; a criterion found wrong later is fixed and every candidate rescored.
+3. **Choose the hosting model per block:** SaaS, PaaS, or self-hosted, scored against the same criteria. The principles decide when they speak to it; otherwise data classification and sovereignty, the team's capacity to operate it, cost at scale, and exit cost. Sovereignty requirements go to `sovereign-cloud-design`, the choice of cloud platform to `cloud-platform-design`.
+4. **Build the long list from research, not memory.** 5 to 8 candidates per block, from at least three kinds of source: the `technology-standards` catalog (its `active` entry is always on the list), vendor-neutral landscapes or radars for the block (CNCF landscape, ThoughtWorks Technology Radar, a maintained comparison), production experience reports (migrations, postmortems), and the constraints themselves (for example only EU providers). Include at least one candidate of another hosting model or licence model than the expected winner. Record the search queries and sources.
+5. **Gather evidence per candidate from primary sources:** vendor documentation for limits, regions, pricing, and end of life; the repository for release cadence, maintainers, and open issues; the licence and its history (relicensing, single-vendor control); known incidents. Each fact carries its source and the date checked. A fact without a source is marked `(unverified)` and scores nothing.
+6. **Screen, then score.** Drop each candidate that fails a must-have, naming the criterion and the evidence. Score the rest against the weighted criteria. Switching cost from what the project or the organization already runs is one criterion, so the catalog default competes on evidence like the others.
+7. **Check for bias before recommending.** When the top pick is also the most familiar or most popular option, name the evidence that puts it above the runner-up; if there is none, say the result is a tie. When every candidate on the shortlist comes from one source or one vendor, the long list was too narrow: widen it.
+8. **Hand the shortlist to the human:** two or three candidates per block, the recommendation, and the default if no answer comes. Only the human accepts a selection; a default never does.
+
+Research only the blocks that need it. A block whose catalog entry is `active`, within its review date, and passes every must-have takes that entry after step 6 is done for it alone; record that the long list was not built and why.
+
+## Output
+
+1. The building blocks, each with the discovery line it traces to.
+2. The criteria per block: must-haves and weights.
+3. The hosting model per block, with the reason.
+4. Per block, the research table, with every candidate on the long list:
+
+   | Candidate | Hosting | Status | Reason | Evidence (source, date checked) |
+   | --- | --- | --- | --- | --- |
+   | | | `recommended`, `runner-up`, `rejected`, or `screened out` | The score, or the must-have it fails | |
+
+5. The search queries and sources used, per block.
+6. The stack record, in the format `technology-standards` keeps for a project, marked `proposed` until the human accepts it.
+7. One ADR draft per block that was researched, its alternatives copied from the research table with their reasons.
+8. A `trial` catalog entry for each selected product the catalog does not have.
+9. Hand-offs: formatter, linter, and type checker to `language-standards`; platform and landing zone to `cloud-platform-design`.
+
+Write these where `docs-levels` puts decisions and standards.
+
+## Rules
+
+- No product is named before the criteria are written.
+- Every rejected candidate names the criterion it fails or scores low on, with evidence. "Less popular" or "not what we use" is not a reason.
+- Take versions, end-of-life dates, pricing, regions, and licences from the vendor's own pages, never from memory, and date each one.
+- A selection that breaks a principle or a catalog status is an exception in the format `docs-levels` defines.
+- Scaffolding the repository is not part of this skill.

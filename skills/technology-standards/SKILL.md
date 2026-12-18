@@ -36,7 +36,7 @@ One file in a repository shared across projects, one row per entry:
 
 ## Rules
 
-- Choosing: take the `active` entry for the building block. Choosing anything else records the reason and adds the product as `trial`. A technology in a project that is missing from the catalog is a finding.
+- Choosing: the `active` entry for the building block is the default. Choosing anything else records the reason and adds the product as `trial`. Choosing a whole stack, or comparing the `active` entry against alternatives, belongs to the `stack-selection` skill. A technology in a project that is missing from the catalog is a finding.
 - Promote `trial` to `active` only on evidence from a project that shipped it to production.
 - Deprecate an entry when its end of life is within 12 months, or when a better entry for the same building block becomes `active`.
 - Take end-of-life dates from the vendor's own lifecycle page, never from memory.
