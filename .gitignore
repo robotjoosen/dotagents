@@ -28,3 +28,6 @@ skills/review-animations/
 skills/setup-matt-pocock-skills/
 skills/wayfinder/
 skills/write-swift/
+
+# Post-mortem runs quote past sessions; keep them local. The index and run-layout.md stay tracked.
+post-mortem/*/
