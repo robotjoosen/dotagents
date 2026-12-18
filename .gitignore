@@ -1,4 +1,6 @@
-# Installed skills (from .skill-lock.json), not mine. Regenerate after installing:
+# The installer's lock file and its installed skills: local only, not mine.
+.skill-lock.json
+# Installed skills (from .skill-lock.json). Regenerate after installing:
 # jq -r '.skills|keys[]|"skills/"+.+"/"' .skill-lock.json
 skills/animate/
 skills/animate-expo/
@@ -29,5 +31,3 @@ skills/setup-matt-pocock-skills/
 skills/wayfinder/
 skills/write-swift/
 
-# Post-mortem runs quote past sessions; keep them local. The index and run-layout.md stay tracked.
-post-mortem/*/
