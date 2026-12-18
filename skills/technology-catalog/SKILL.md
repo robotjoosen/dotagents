@@ -34,7 +34,7 @@ One catalog, shared by all projects, records facts about the technologies they u
 
 `blocks.tsv` lists every building block and the blocks it depends on, product-neutral: columns `building_block` and `depends_on` (comma-separated, empty if none). A dependency is structural: an ORM depends on a language and a relational database because it cannot be chosen without them. Every block in `catalog.tsv` is listed here, and the graph has no cycle. It sets the order in which a stack is decided.
 
-`relations.tsv` records compatibility between products, one row per relation: `from` (a catalog `product`, exactly), `relation`, `to` (a product name without version, matching all its version lines), `constraint` (versions of `to`, such as `>=8.2` or `>=8.2, <9`; empty for any), `source`, `checked`.
+`relations.tsv` records compatibility between products, one row per relation: `from` (a catalog `product`, exactly), `relation`, `to` (a product name without version, matching all its version lines), `constraint` (versions of `to`: comma is and, `|` is or, such as `>=8.2, <9` or `>=20.19, <21 | >=22.12`; empty for any), `source`, `checked`.
 
 | Relation | Fact |
 | --- | --- |
