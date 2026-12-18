@@ -30,13 +30,14 @@ Load only the reference of the phase you run.
    Status: done          # not started | running | done | skipped | reopened
    Ran: architecture-principles, architecture-granularity
    Skipped: sovereign-cloud-design (no sovereign requirement)
+   Deferred: interoperability-map (not in this phase's reference; two exchanges found)
    Gate: passed, docs/governance/decisions/0003-split-billing.md accepted
    Handoff: docs/governance/decisions/0003-split-billing.md
    ```
 
 2. **Find the phase.** A request one skill covers (write a ticket, review an ADR) is not a phase: run that skill alone, with no lifecycle state. Asked for one phase: run that phase. Otherwise read `lifecycle.md`; with none, start at the first phase whose input exists and whose output does not.
 3. **Check the input.** The reference names the files that must exist. A missing file comes from the phase whose output it is: run that phase, or ask the human with a default if they asked for this phase only.
-4. **Run the phase skills.** In the reference's order. A skill whose condition does not hold is skipped, with the reason under `Skipped`. Skills the reference marks as independent run in parallel, one subagent each, given the input paths and asked for its output path. A listed skill that does not exist yet is skipped with the reason "not built" unless the reference gives a manual step.
+4. **Run the phase skills.** Only the skills the reference lists, in its order. A skill that seems relevant but is not listed is not run: write it under `Deferred` with the reason, for the phase that lists it. A skill whose condition does not hold is skipped, with the reason under `Skipped`. Skills the reference marks as independent run in parallel, one subagent each, given the input paths and asked for its output path. A listed skill that does not exist yet is skipped with the reason "not built" unless the reference gives a manual step.
 5. **Check the exit gate.** Every "Done when" check in the reference, against the files, not against a skill's report. A failed check reruns the skill that writes that output, at most twice; the third time is a gate for the human.
 6. **Hand off.** Record the gate result and the output paths in `lifecycle.md`, then route as below, or stop if only one phase was asked.
 
