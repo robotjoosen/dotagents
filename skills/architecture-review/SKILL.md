@@ -13,17 +13,17 @@ This review judges a design before it is built. Checking a built system against 
 
 | Dimension | Finding | Cleared by | Severity |
 | --- | --- | --- | --- |
-| Choice bias | Technology chosen by preference: no comparison against the requirements, "best practice" as the only reason | A comparison of options against the stated requirements | High |
-| | Complexity the team or load does not need: microservices for a team of three, a streaming platform for a hundred requests a day, a service mesh for a handful of services | A named requirement the simpler option cannot meet | Critical |
-| | Immature technology in production: a recent first release, few maintainers, no long-term support | Maturity checked and an exit plan written | High |
-| Decision records | ADR without context: problem, constraints, quality attributes | Context section | High |
-| | Fewer than two alternatives, or alternatives without a reason for rejection | Each alternative judged against the requirements | High |
-| | No consequences, or only the positive ones | Positive and negative consequences | Medium |
-| Completeness | A quality attribute the requirements need is not addressed: performance, scalability, security, maintainability, reliability, observability | A design section for it, or `not applicable` with a concrete reason | Critical |
-| | A performance target with no strategy (caching, indexing, rate limits, a CDN) | The strategy, with the target it meets | Critical |
-| Feasibility | The design needs skills the team lacks | A learning plan, or a simpler design | High |
-| | No cost estimate, or one over budget | An estimate within budget | High |
-| | Parts cannot be tested in isolation | Ports and adapters, or another seam per external dependency | Critical |
+| Choice bias | Technology chosen by preference: no comparison against the requirements, "best practice" as the only reason | A comparison of options against the stated requirements | Major |
+| | Complexity the team or load does not need: microservices for a team of three, a streaming platform for a hundred requests a day, a service mesh for a handful of services | A named requirement the simpler option cannot meet | Blocker |
+| | Immature technology in production: a recent first release, few maintainers, no long-term support | Maturity checked and an exit plan written | Major |
+| Decision records | ADR without context: problem, constraints, quality attributes | Context section | Major |
+| | Fewer than two alternatives, or alternatives without a reason for rejection | Each alternative judged against the requirements | Major |
+| | No consequences, or only the positive ones | Positive and negative consequences | Minor |
+| Completeness | A quality attribute the requirements need is not addressed: performance, scalability, security, maintainability, reliability, observability | A design section for it, or `not applicable` with a concrete reason | Blocker |
+| | A performance target with no strategy (caching, indexing, rate limits, a CDN) | The strategy, with the target it meets | Blocker |
+| Feasibility | The design needs skills the team lacks | A learning plan, or a simpler design | Major |
+| | No cost estimate, or one over budget | An estimate within budget | Major |
+| | Parts cannot be tested in isolation | Ports and adapters, or another seam per external dependency | Blocker |
 | Priorities | Answered below | | |
 
 Check quality attributes only where the requirements call for them. A full checklist applied to every design produces noise.
@@ -35,11 +35,11 @@ Check quality attributes only where the requirements call for them. A full check
 3. Is effort proportional to impact? Most of the design aimed at a minor constraint is inverted.
 4. Are the key decisions backed by data?
 
-Answer each: yes, no, or not shown. "No" on question 1 is Critical: the design solves the wrong problem.
+Answer each: yes, no, or not shown. "No" on question 1 is a Blocker: the design solves the wrong problem.
 
 ## Output
 
-1. Verdict: `approve`, `approve with conditions`, or `revise`. Any Critical finding means `revise`.
+1. Verdict: `approve`, `approve with conditions`, or `revise`. Any Blocker means `revise`. Severities use the one scale of Blocker, Major, Minor and Nit.
 2. Findings, highest severity first: dimension, finding, location (file, section, or ADR number), severity, and the fix.
 3. Answers to the four priority questions, with the evidence.
 4. Strengths: decisions that are well made, with their location.

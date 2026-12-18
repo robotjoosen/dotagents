@@ -52,4 +52,4 @@ When the answers must come from users or stakeholders who are not in the convers
 6. Assumptions ranked by risk, each with a way to test it.
 7. Open questions.
 
-The problem statement and the desired outcome are the input for the `ticket-writing` skill.
+The problem statement and the desired outcome are the input for the design when the work raises a design question (a new system, boundary, platform, data ownership or integration), and for the `ticket-writing` skill when it does not.

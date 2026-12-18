@@ -16,7 +16,7 @@ This review compares the whole system with its architecture. A pass or fail verd
 3. **Spec to system.** For each item in the specification, find the evidence in code, configuration, or infrastructure, with file and line. A team's account is a claim, not evidence.
 4. **System to spec.** List what is built and significant: deployable units, data stores, integrations, external services, security boundaries. Find the specification item that covers each one.
 5. **Rate each area** (a unit, an integration, a concern such as security) with the levels below.
-6. **Decide each non-conformance:** a fix ticket, an exception with reason, owner, and expiry date, or an architecture change recorded as a new ADR that supersedes the old one. Every non-conformance gets one of the three.
+6. **Decide each non-conformance:** a fix ticket, an exception in the format of `docs-levels`, or an architecture change recorded as a new ADR that supersedes the old one. Every non-conformance gets one of the three.
 
 ## Compliance levels
 

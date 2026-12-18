@@ -6,7 +6,7 @@
 
 1. `architecture-principles`, when the project has no principles or they no longer settle decisions.
 2. `data-architecture`, when the work creates, copies or moves data, or touches personal data.
-3. `threat-modeling`: not built. When the work adds a trust boundary or handles personal data, list assets, trust boundaries and abuse cases in `docs/`, with the risks per `docs-levels`.
+3. `threat-modeling`, when the work adds or changes a trust boundary or an entry point, or handles personal data. Reads the data classification from step 2.
 4. `cloud-platform-design`, when the platform or a vendor service is a choice.
 5. `sovereign-cloud-design`, when step 4 or a constraint requires a sovereign boundary. Reads the data classification from step 2.
 6. `architecture-granularity`, when service boundaries are new or change. Writes the ADR draft.

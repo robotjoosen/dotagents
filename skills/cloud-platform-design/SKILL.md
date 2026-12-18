@@ -24,3 +24,10 @@ Use the platform's own vocabulary and its well-architected guidance, and check c
 - A multi-cloud design needs a stated reason (regulation, resilience, bargaining, locality). "Avoid lock-in" alone is not enough.
 - When the platform is unspecified, design the logical architecture first, then map it per platform.
 - Where the platform is AWS, Azure, or Google Cloud and sovereignty matters, evaluate the provider's current sovereign or EU-specific offering as a distinct option, and verify its claims from provider documentation, not from marketing.
+
+## Output
+
+1. The requirements that drive the choice, with the quality targets.
+2. The options compared against them: per platform or per service, what it gives, what it costs, and how you would leave.
+3. One ADR draft per real choice (platform or managed service), with the alternatives and the exit path.
+4. Unverified claims, each marked `(from memory, verify)`.

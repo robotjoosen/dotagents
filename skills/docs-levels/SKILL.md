@@ -151,3 +151,17 @@ Anything you cannot determine becomes an open question in `docs/governance/open-
 ```
 
 Priority is high when agents would likely break an invariant or a convention without the answer (domain rules, architecture boundaries, security); low for nice-to-have documentation. A resolved, deferred, or wontfix entry gets a `Resolution:` line with a one-line reason and the date.
+
+### Exceptions
+
+A decision that knowingly breaks a principle, an accepted ADR, a technology standard, or a threat mitigation is recorded as an exception, in `docs/governance/exceptions.md` (at level 1, a numbered line in `## Decisions`). Exceptions expire: an open exception past its expiry is a finding.
+
+```text
+## EX-001 <short title>
+- Breaks:     the principle id, ADR number, standard entry, or threat id
+- Reason:     why the rule cannot hold here
+- Owner:      who answers for it
+- Expires:    a date; "never" is not an expiry
+- Exit:       what ends it (a ticket, a migration, a changed rule)
+- Status:     open | closed
+```

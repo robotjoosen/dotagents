@@ -2,12 +2,18 @@
 
 **Input:** units `verified` at their head SHAs; the outcome measure.
 
-None of the phase skills exist yet (`release-deploy`, `data-migrations`, `observability`, `incident-response`, `outcome-review`). Until they do:
+**Skills, in order:**
 
-1. Park a gate for the human: release the verified SHAs, with the default "do not release". Releasing changes shared state; never do it without the answer.
-2. Record what was released, when, and by whom in `lifecycle.md`.
-3. When the outcome measure can be read, read it and record the value, and whether it was met.
+1. When the release changes a schema or stored data: plan it in expand, migrate and contract steps, each its own release, compatible with the old and new code that run during the rollout.
+2. `observability-design`, when the release adds or changes a service, endpoint, job or integration.
+3. `release-rollout`: the rollout plan, then the rollout. Releasing changes shared state: park a gate for the human to approve the plan, default "do not release", and never start without the answer.
+4. `incident-response`, when the rollout or production breaks.
+5. `outcome-review`, once the outcome measure can be read. Until then, record the date it is due.
 
-**Output:** released SHAs; the outcome value and whether it was met, when known; any production evidence that the design is wrong.
+**Output:** the rollout plan and the release record (released SHAs, when, by whom); the outcome review, or its due date; a post-incident review per incident; any production evidence that the design is wrong.
 
-**Done when:** the release is recorded, or the human chose not to release.
+**Done when:**
+
+- The release is recorded, or the human chose not to release.
+- Every incident has a review whose actions are tickets or findings for a source's owner.
+- The outcome is reviewed, or its review date is recorded.

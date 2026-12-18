@@ -41,6 +41,7 @@ One file in a repository shared across projects, one row per entry:
 - Deprecate an entry when its end of life is within 12 months, or when a better entry for the same building block becomes `active`.
 - Take end-of-life dates from the vendor's own lifecycle page, never from memory.
 - An entry past its review date is a finding, even if nothing else changed.
+- A project keeps its own record of the entries it uses, in its docs where `docs-levels` puts standards: building block, product and version, the catalog status, and the catalog commit it was read at. The shared catalog stays the source of the status; the record is what the project accepted.
 - Which formatter, linter, and type checker a language uses belongs to the `language-standards` skill. Weighing a cloud platform belongs to the `cloud-platform-design` skill. This catalog records the outcome.
 
 ## Reviewing a project
