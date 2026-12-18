@@ -49,6 +49,8 @@ Tab-separated, in the project's docs: one header row, no tab or line break in a 
 
 ## Process
 
+A question about what runs or what connects is answered from the evidence and the existing files, in the reply; files are written or changed only when the request is to record, update, or check the inventory or the preferences.
+
 1. Read `docs/README.md` for the level and layout, then the existing inventory, connections, preferences, principles, and decisions.
 2. Clone the catalog and record its commit: `gh repo clone robotjoosen/technology-catalog`, then `git rev-parse HEAD`.
 3. Read what runs from the evidence: lock files, manifests, container images, infrastructure code, and connection settings (URLs, queues, connection strings). Write one inventory row per product per system and one connections row per connection. A product with no catalog row keeps its name as the publisher gives it and is proposed to the catalog as a pull request.
@@ -83,7 +85,7 @@ The check lists these; each one the docs do not already answer becomes an open q
 
 1. `inventory.tsv`, `connections.tsv`, `preferences.tsv`, and `topology.md`, in the docs.
 2. The findings, as open questions in the docs.
-3. The gap between baseline and target, per building block:
+3. The gap between baseline and target, per building block, in `docs/context/topology.md` below the map:
 
    | Building block | In use (system: product version) | Preferred | Gap |
    | --- | --- | --- | --- |
