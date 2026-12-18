@@ -24,7 +24,8 @@ In spec-driven development the spec is the source of truth. It is written before
 | Scenarios | Gherkin | Every criterion has a scenario; every error and boundary has one too, not only the happy path |
 | API contract | OpenAPI (HTTP) or AsyncAPI (events) | See below |
 | Multi-step API workflows | Arazzo | Each step names a contract operation |
-| Data and state | Tables or a state diagram | Every accepted value saves, reloads, and still validates (storage round trip) |
+| Data | Tables or examples | Every accepted value saves, reloads, and still validates (storage round trip) |
+| State | Mermaid `stateDiagram-v2` | Every state and every transition, each labelled with its event and guard (`cancel [age < 24h]`); a request the state does not allow is named as rejected, with its status |
 | Non-functional criteria | Numbers | Latency, throughput, and capacity as a percentile and a limit (`p95 < 300 ms at 200 requests/s`) |
 
 ## The contract comes first
