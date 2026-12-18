@@ -5,7 +5,7 @@ description: Use when reviewing an architecture design, solution design, or ADR 
 
 # Architecture review
 
-Adapted from the architecture critique dimensions of the nWave project (https://github.com/nwave-ai/nwave, `nw-sa-critique-dimensions`, as installed on 2026-11-09).
+Adapted from the architecture critique dimensions of the nWave project (https://github.com/nwave-ai/nwave).
 
 This review judges a design before it is built. Checking a built system against its accepted architecture belongs to the `architecture-compliance-review` skill. Service boundaries and granularity belong to the `architecture-granularity` skill, and platform choice to the `cloud-platform-design` skill: apply those for their questions and record what they find here.
 
