@@ -1,9 +1,4 @@
----
-name: api-contract-testing
-description: Use when a ticket or change creates or changes an HTTP or event API, when writing or reviewing an OpenAPI or AsyncAPI document or its tests, or when building on a stub of an API that has not landed yet.
----
-
-# API contract testing
+# Contract testing
 
 An API is only specified when a contract document exists, and the contract is only real when a test uses it.
 
