@@ -1,4 +1,4 @@
-# Plan: map, review and route
+# Plan: specify, review and accept
 
 **Input:** at least one ADR draft; principles and the data catalog when they exist.
 
@@ -9,8 +9,9 @@
 3. `architecture-views`, for the views the reviewers and builders need.
 4. `architecture-review` on the ADR drafts. Run it as a subagent on a different model than the one that wrote the design: a self-review gives no verdict.
 5. `transition-roadmap`, when the change replaces or migrates something running. Needs an `approve` or `approve with conditions` verdict from step 4.
+6. `spec-writing` per feature the work touches, after the verdict from step 4: the spec with `AC` ids, and the contract for every API the work creates or changes.
 
-**Output:** the review verdict, accepted ADRs, work packages in order, the interoperability map.
+**Output:** the review verdict, accepted ADRs, work packages in order, the interoperability map, specs and contracts in `docs/specs/`.
 
 **Done when:**
 
@@ -18,3 +19,5 @@
 - The ADRs are accepted, by the human when the docs level asks for it.
 - Every exchange has a contract owner.
 - Each roadmap state can ship and roll back on its own.
+- Every feature the work touches has a spec, and every API it creates or changes has a contract that passes its validator.
+- All of it is committed in `docs/` and accepted.

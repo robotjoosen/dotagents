@@ -1,13 +1,12 @@
 # Close: keep docs true
 
-**Input:** the accepted ADRs and decisions of this work; the code as released or stopped.
+**Input:** `docs/` as committed by the truth phases; the code as released or stopped.
 
 **Skills, in order:**
 
-1. `docs-levels`: move accepted ADRs and decisions into `docs/` at the project's level.
-2. `docs-audit` on `docs/` against the code.
-3. `okf-bundle`, when the docs folder is an OKF bundle.
+1. `docs-audit` on `docs/` against the code.
+2. `okf-bundle`, when the docs folder is an OKF bundle.
 
-**Output:** the audit report.
+**Output:** the audit report. A finding in a source of truth goes to that source's owner phase.
 
 **Done when:** the audit has no finding without a fix or an open question.

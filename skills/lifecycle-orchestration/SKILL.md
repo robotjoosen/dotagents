@@ -5,6 +5,13 @@ description: Use when the request names a lifecycle phase or several of them (di
 
 # Lifecycle orchestration
 
+The phases form four layers, and work flows one way through them:
+
+1. **Set the truth.** Discover, Architect and Plan write the sources of truth: documents in `docs/`, committed and accepted at each phase's gate.
+2. **Derive the work.** Define reads accepted sources only and cuts them into tickets that link them. It decides nothing new.
+3. **Build against the truth.** Build follows a ticket's links as its guide; Verify checks against the same links.
+4. **Feed back.** Release, Close and Improve find what is wrong and send it to the phase that owns it.
+
 The orchestrator owns the order of the phases and every route between them. A phase reference knows only its input, its skills and its output: it never names another phase. The orchestrator never does a phase skill's work and never restates its rules: it loads the skill and lets it run. The phases, in order:
 
 | # | Phase | Reference |
@@ -36,14 +43,25 @@ Load only the reference of the phase you run.
    ```
 
 2. **Find the phase.** A request one skill covers (write a ticket, review an ADR) is not a phase: run that skill alone, with no lifecycle state. Asked for one phase: run that phase. Otherwise read `lifecycle.md`; with none, start at the first phase whose input exists and whose output does not.
-3. **Check the input.** The reference names the files that must exist. A missing file comes from the phase whose output it is: run that phase, or ask the human with a default if they asked for this phase only.
+3. **Check the input.** The reference names the files that must exist. For Define and later phases, sources of truth count only when accepted and committed. A missing file comes from the phase whose output it is: run that phase, or ask the human with a default if they asked for this phase only.
 4. **Run the phase skills.** Only the skills the reference lists, in its order. A skill that seems relevant but is not listed is not run: write it under `Deferred` with the reason, for the phase that lists it. A skill whose condition does not hold is skipped, with the reason under `Skipped`. Skills the reference marks as independent run in parallel, one subagent each, given the input paths and asked for its output path. A listed skill that does not exist yet is skipped with the reason "not built" unless the reference gives a manual step.
 5. **Check the exit gate.** Every "Done when" check in the reference, against the files, not against a skill's report. A failed check reruns the skill that writes that output, at most twice; the third time is a gate for the human.
 6. **Hand off.** Record the gate result and the output paths in `lifecycle.md`, then route as below, or stop if only one phase was asked.
 
-## Where outputs go
+## Sources of truth
 
-Into `docs/` where the `docs-levels` skill puts them: ADRs in the decisions folder, unanswered questions in the open questions. Tickets go where `ticket-writing` puts them. An output with no place in `docs-levels` at the project's level goes to `phases/<phase>/<skill>.md` in the state directory.
+Each source of truth has one owner phase. Only the owner writes or changes it.
+
+| Owner | Sources of truth |
+| --- | --- |
+| Discover | problem statement, outcome and its measure, out of scope; capability map |
+| Architect | principles, ADR drafts, data catalog, threat list |
+| Plan | accepted ADRs, integration map, technology standards, views, roadmap states and work packages, specs and contracts |
+
+- A truth phase's gate passes only when its sources are committed in `docs/` where `docs-levels` puts them, and accepted the way `docs-levels` records it at the project's level: an ADR's status line, `status: accepted` in front matter from level 3, a numbered decision line at level 1. Below level 3 a committed document with no status counts as accepted. A source with no place at the project's level goes in the `docs-levels` area whose question it answers. Run `docs-levels` for this at each truth gate, not at Close.
+- The state directory holds process state only: `lifecycle.md`, `gates.md` and the `program-ledger` files. No source of truth lives there.
+- Tickets link the sections they serve by their stable ids (ADR number, spec `AC` ids, work package). They do not restate them.
+- A source changes only through its owner phase, never through a ticket or a worker. When an accepted source changes, every ticket that links it goes back to `draft` and Define reruns for those tickets; their verified units are verified again.
 
 ## Routing
 
@@ -53,14 +71,16 @@ After a passed gate, go to the next phase in the table, except:
 | --- | --- | --- |
 | Discover | the work has no design question (no new system, boundary, platform, data ownership or integration) | Define; mark Architect and Plan `skipped` with the reason |
 | Plan | the review verdict is `revise` | Architect, `reopened` |
-| Verify | a verdict failed | Define, for the fix ticket |
+| Define | a ticket needs a decision no accepted source makes | the owner of that source, `reopened` |
+| Verify | a verdict failed on the code | Define, for the fix ticket |
+| Verify | a verdict failed because a source is wrong or silent | the owner of that source, `reopened` |
 | Verify | two failed rounds on one design | Architect, `reopened` |
 | Release | the outcome measure is missed | Discover, `reopened` |
 | Release | the design proves wrong in production | Architect, `reopened` |
 | Close | the sessions showed no repeated agent mistakes | stop; Improve is `skipped` |
 | Improve | always | stop |
 
-Reopening a phase: set it to `reopened` with the cause, run it from the step that changes, and re-check the gates of every later phase whose input was its output.
+Reopening a phase: set it to `reopened` with the cause, run it from the step that changes, commit the changed sources, then mark the tickets that link them stale as in [Sources of truth](#sources-of-truth) and re-check the gates of every later phase.
 
 ## Report
 

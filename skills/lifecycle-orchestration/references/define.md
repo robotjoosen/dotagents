@@ -1,17 +1,19 @@
 # Define: turn the work into tickets
 
-**Input:** a problem statement with a measured outcome. When they exist: accepted ADRs, work packages, a threat list, fix requests from failed verdicts.
+**Input:** accepted, committed sources of truth: the problem statement and outcome; when they exist, accepted ADRs, work packages, specs and contracts, the threat list. Fix requests from failed verdicts.
+
+Define cuts the sources into tickets. It makes no decision of its own: a ticket that needs a decision no source makes is a gap for the source's owner, not a criterion to invent.
 
 **Skills, in order:**
 
-1. `spec-writing` per feature the work touches: the spec and its contracts, before any ticket.
-2. `ticket-writing`: one ticket per work package or fix request, otherwise per outcome. Each threat in the input becomes a criterion.
-3. `ticket-hardening` on every ticket. A `blocked` ticket goes to `gates.md` with the default; the other tickets go on.
+1. `ticket-writing`: one ticket per work package or fix request, otherwise per outcome. `## Spec` links the spec `AC` ids, the contract, and the ADR or work package the ticket serves, instead of restating them. Each threat in the input becomes a criterion.
+2. `ticket-hardening` on every ticket. A finding that a source is wrong or silent is not fixed in the ticket: it goes to `gates.md` with the source's path, and the ticket stays `blocked`. The other tickets go on.
 
-**Output:** specs and contracts in `docs/specs/`; tickets with `status: ready`.
+**Output:** tickets with `status: ready`.
 
 **Done when:**
 
-- Every ticket has `status: ready` and links its spec, and its contract when it creates or changes an API.
+- Every ticket has `status: ready` and links its spec `AC` ids, and its contract when it creates or changes an API.
+- Every link resolves to an accepted, committed document in `docs/`.
 - Every ticket links the ADR or work package it serves, when one exists.
 - `depends_on` follows the work package order.

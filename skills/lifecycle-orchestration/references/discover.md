@@ -16,3 +16,4 @@
 - The desired outcome has a measure.
 - Out of scope is written down.
 - Every open question is in the open questions or `gates.md`.
+- The problem statement, outcome and out of scope are committed in `docs/` and accepted.
