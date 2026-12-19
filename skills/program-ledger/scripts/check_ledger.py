@@ -15,7 +15,9 @@ LEDGER_COLS = ["unit", "sha", "verdict", "verifier_model", "evidence"]
 STATES = ["draft", "queued", "running", "needs-verify", "verified", "landed", "failed", "abandoned"]
 VERDICTS = {"pass", "fail", "landed", "failed", "abandoned"}
 SHA_RE = re.compile(r"^[0-9a-f]{7,64}$")
-BRIEF_KEYS = ["unit", "ticket", "branch", "depends_on", "budget"]
+# a default never accepts a source or starts a release
+BLOCKING_DEFAULTS = {"accept": "not accepted", "release": "do not release"}
+BRIEF_KEYS =["unit", "ticket", "branch", "depends_on", "budget"]
 BRIEF_SECTIONS = ["Goal", "Acceptance", "Not doing", "Scope", "Context", "Verify", "If blocked", "Rules", "Report"]
 
 
@@ -178,6 +180,14 @@ def check(state_dir, repo=None):
             m = re.search(r"(?m)^Default:\s*(.*)$", block)
             if m and re.match(r"(?i)(none|n/a|-|tbd|ask)\b|$", m.group(1).strip()):
                 errs.append(f"gates.md: '{title}' Default must name the option you will take, got '{m.group(1).strip()}'")
+            k = re.search(r"(?m)^Kind:\s*(\S*)", block)
+            kind = k.group(1).lower() if k else None
+            if kind is None and re.search(r"(?i)\b(accept|release)", title):
+                errs.append(f"gates.md: '{title}' names accept or release but has no Kind: line (accept, release or question)")
+            elif kind is not None and kind not in BLOCKING_DEFAULTS and kind != "question":
+                errs.append(f"gates.md: '{title}' Kind must be accept, release or question, got '{kind}'")
+            elif kind in BLOCKING_DEFAULTS and m and not re.sub(r"^[a-z]\)?,\s*", "", m.group(1).strip().lower()).startswith(BLOCKING_DEFAULTS[kind]):
+                errs.append(f"gates.md: '{title}' Kind {kind} must default to '{BLOCKING_DEFAULTS[kind]}', got '{m.group(1).strip()}'")
     so = d / "standing-orders.md"
     if not so.exists():
         errs.append("standing-orders.md: missing")

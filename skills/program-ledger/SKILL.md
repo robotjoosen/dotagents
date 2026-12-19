@@ -49,12 +49,13 @@ Header `unit sha verdict verifier_model evidence`. `verdict` is `pass`, `fail`, 
 ```markdown
 ## G3: Keep the v1 endpoint during the migration?
 Options: a) keep for one release b) remove now
+Kind: question
 Default: a, taken if there is no answer
 Blocks: T7, T9
 Status: open
 ```
 
-Every gate names a default you will take, even for a product call: "none" or "ask the human" is not a default, it turns the gate into a wait. Answered gates keep the human's words: `Status: answered "remove it"`. Route work around open gates; never wait on one.
+Every gate names a default you will take, even for a product call: "none" or "ask the human" is not a default, it turns the gate into a wait. `Kind:` is `accept` for accepting a source, with the default `not accepted`; `release` for a release, with the default `do not release`; otherwise `question`. A default never accepts or releases. A gate whose title says accept or release needs a `Kind:` line. Answered gates keep the human's words: `Status: answered "remove it"`. Route work around open gates; never wait on one.
 
 ## Drain
 

@@ -84,6 +84,26 @@ class CheckLedger(unittest.TestCase):
         _, _, errs, _ = self.write("draft", [])
         self.assertTrue(any("Default must name" in e for e in errs), errs)
 
+    def gate_errs(self, title, kind, default):
+        k = f"Kind: {kind}\n" if kind else ""
+        (self.d / "gates.md").write_text(f"## G1: {title}\nOptions: a) yes b) no\n{k}Default: {default}\nStatus: open\n")
+        return self.write("draft", [])[2]
+
+    def test_accept_and_release_gates_need_blocking_defaults(self):
+        self.assertTrue(any("must default to 'not accepted'" in e for e in self.gate_errs("Accept ADR 0003?", "accept", "a, accept")))
+        self.assertEqual(self.gate_errs("Accept ADR 0003?", "accept", "not accepted, taken if there is no answer"), [])
+        self.assertTrue(any("must default to 'do not release'" in e for e in self.gate_errs("Release batch B3?", "release", "a, release all")))
+        self.assertEqual(self.gate_errs("Release batch B3?", "release", "do not release"), [])
+        self.assertEqual(self.gate_errs("Release batch B3?", "release", "b, do not release, taken if there is no answer"), [])
+        self.assertTrue(any("must default" in e for e in self.gate_errs("Release batch B3?", "release", "a, release all")))
+
+    def test_kind_required_when_title_names_accept_or_release(self):
+        self.assertTrue(any("no Kind: line" in e for e in self.gate_errs("Accept the specs?", None, "a")))
+        self.assertTrue(any("no Kind: line" in e for e in self.gate_errs("Keep v1 for one release?", None, "a")))
+        self.assertEqual(self.gate_errs("Keep v1 for one release?", "question", "a"), [])
+        self.assertEqual(self.gate_errs("Keep the v1 endpoint?", None, "a"), [])
+        self.assertTrue(any("Kind must be" in e for e in self.gate_errs("Ship it?", "approve", "a")))
+
     def test_same_model_pass_gives_no_move_to_verified_hint(self):
         _, _, errs, warns = self.write("needs-verify", [("U1", self.sha, "pass", "opus", "ok")])
         self.assertFalse(any("move it to verified" in w for w in warns), warns)
