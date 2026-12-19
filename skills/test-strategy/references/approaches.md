@@ -15,7 +15,7 @@ Testing does not stop at merge. Each stage catches failures the earlier ones can
 | Fuzz | Parsers, decoders, anything that reads untrusted input | Run in CI with a time budget; keep the crashing inputs as a corpus |
 | Formal verification | Concurrency protocols, consensus, money movement, where a bug is very costly | Model the design (TLA+, Alloy), not the code; only where the cost is justified |
 | Static analysis and lint | Every change | Run in CI and block the merge; never silence a rule without a reason in the code |
-| Mutation | Checking that the tests catch a regression | Out of scope here |
+| Mutation | Checking that the tests catch a regression | Not planned per change unless the testing standard requires it |
 | Coverage | Finding untested code | A gap finder, not a target: covered lines can still have no assertion |
 | Benchmark | A hot path or an explicit performance criterion | Compare against the previous SHA on the same machine; several runs |
 | Acceptance | The ticket's acceptance criteria | Each criterion maps to a named test or command |

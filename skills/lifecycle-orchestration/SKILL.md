@@ -57,7 +57,7 @@ Each source of truth has one owner phase. Only the owner writes or changes it.
 | --- | --- |
 | Discover | problem statement, outcome and its measure, out of scope; capability map; technology inventory, topology map and preferences |
 | Architect | principles, ADR drafts, data catalog, threat list |
-| Plan | accepted ADRs, integration map, technology standards, views, roadmap states and work packages, specs and contracts |
+| Plan | accepted ADRs, integration map, technology standards, testing standard, views, roadmap states and work packages, specs and contracts |
 
 - A truth phase's gate passes only when its sources are committed in `docs/` where `docs-levels` puts them, and accepted by the human. A source with no place at the project's level goes in the `docs-levels` area whose question it answers. Run `docs-levels` for this at each truth gate, not at Close.
 - Only the human accepts a source of truth. The phase commits its sources as `proposed` (where the docs level has a status), then parks one gate in `gates.md`: accept these paths, default "not accepted". A default never accepts, and neither does a review verdict, an agent's approval, or a source the agent marked accepted itself. When the human accepts, quote their words in the gate, set each status line to `accepted` where the level has one, and write the gate id under `Accepted:` in `lifecycle.md`. Until then the phase is `awaiting acceptance`: no phase that reads those sources starts, and other work goes on.

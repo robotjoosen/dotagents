@@ -4,7 +4,7 @@
 
 The `program-ledger` skill runs this phase: briefs, workers, unit states and the drain. Do not duplicate it here. Workers load these skills as the brief requires:
 
-- `test-strategy`, always.
+- `test-strategy`, always, to plan the tests within the testing standard. A worker never changes the standard.
 - `language-standards`, always.
 - `design-patterns` and `refactoring`, when the worker meets the problem they describe.
 
