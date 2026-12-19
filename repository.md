@@ -16,7 +16,7 @@ Agent skills: the ones I wrote and the ones installed from other sources. The re
 | `uninstall.sh` | Run from GitHub the same way. Removes only the links into `~/.local/share/dotagents`, from the agents you pick. When no agent has any left, it deletes that clone, unless the clone has local changes. |
 | `agents.sh` | The list of supported agents and their skills folders, and the agent prompt. Both scripts source it from the clone. Add an agent here. |
 | `.skill-lock.json` | Local only, not in git. Lists the installed third-party skills, with their source repo and hash. |
-| `.gitignore` | Ignores the folder of every installed skill, so git tracks only my own skills. After installing a skill, regenerate this list with the command at the top of the file. |
+| `.gitignore` | An include list: ignores everything, then un-ignores my own files and skills, so installed skills stay out of git with no upkeep. When you add a skill of your own, add a `!/skills/<name>/` line. |
 
 ## What the bundle leaves out
 
