@@ -1,6 +1,6 @@
 ---
 name: program-ledger
-description: "Use when coordinating several tickets or worker agents whose state must survive the session: writing worker briefs, moving work between states, recording verdicts, or resuming a stalled program."
+description: "Use when tracking tickets or worker agents whose state must survive the session: worker briefs, moving work between states, recording verdicts, parking questions, resuming. Not for a one-off fan-out."
 ---
 
 # Program ledger
