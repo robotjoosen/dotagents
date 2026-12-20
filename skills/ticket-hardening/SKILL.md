@@ -1,6 +1,6 @@
 ---
 name: ticket-hardening
-description: "Use when reviewing an existing ticket or deciding whether it is ready to be picked up: a ticket with gaps, open questions, conflicts with other tickets or the project docs, or untestable acceptance criteria."
+description: "Use when reviewing an existing ticket or deciding whether it is ready to be picked up: gaps, open questions, conflicts with other tickets or project docs, or untestable acceptance criteria."
 ---
 
 # Ticket hardening

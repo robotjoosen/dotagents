@@ -45,11 +45,9 @@ def check(skill_dir, siblings, forbid):
         errs.append(f"name {name!r} does not match folder {skill_dir.name!r}")
     if not desc:
         errs.append("description missing")
-    elif len(desc) > 1024:
-        errs.append(f"description is {len(desc)} chars (max 1024)")
     else:
-        if len(desc) > 500:
-            warns.append(f"description is {len(desc)} chars (aim under 500)")
+        if len(desc) > 200:
+            errs.append(f"description is {len(desc)} chars (max 200)")
         if not desc.lower().startswith("use when"):
             warns.append("description does not start with 'Use when'")
         if re.search(r"\b(I|I'm|my|you can)\b", desc):

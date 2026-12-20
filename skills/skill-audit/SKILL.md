@@ -1,6 +1,6 @@
 ---
 name: skill-audit
-description: Use when reviewing, auditing, cleaning up, or improving agent skills (SKILL.md files) - a skill that does not trigger, triggers on the wrong task, gets ignored or half-followed, overlaps another skill, has grown too long, may be behind the latest developments in agent skills and harnesses, or is about to be published after a change; also when looking for new skills worth adding.
+description: "Use when auditing or improving agent skills (SKILL.md): one that does not trigger, triggers wrongly, is ignored, overlaps, or is too long or outdated; before publishing; or finding new skills."
 ---
 
 # Skill audit
@@ -30,6 +30,7 @@ A skill is a standalone component: an agent loads it by its description alone, w
 | Check | Passes when | Rank if not |
 | --- | --- | --- |
 | Description triggers | Starts with "Use when", third person, names situations, symptoms, and words an agent would search for | Major |
+| Description is short | At most 200 characters. Name the strongest triggers; drop examples and lists that repeat the body. | Major |
 | Description stays a trigger | It does not summarize the workflow or content. An agent that reads a summary follows the summary and skips the body. | Major |
 | Standalone | No reference to an agent, a person, or a project's private files (state directories, ticket trackers). A rule another owned skill holds is named by that skill, not copied. | Major |
 | Name | Lowercase letters, digits, hyphens; matches the folder; follows the naming convention in `skills/naming-convention.md`: `<subject>-<activity-or-artifact>` (`skill-audit`, not `skill-utils` or `auditing-skills`) | Minor |

@@ -1,6 +1,6 @@
 ---
 name: deep-dive
-description: Use when the user wants to understand one subject in depth - "dig into X", "deep dive on X", "help me really understand X", "teach me X from the ground up", "explain X and where to read more" - or asks for a mindmap or concept map, the original sources, or a reading path on a topic.
+description: 'Use when the user wants to understand one subject in depth ("dig into X", "deep dive on X", "teach me X"), or asks for a mindmap, concept map, original sources, or a reading path on a topic.'
 ---
 
 # Deep dive

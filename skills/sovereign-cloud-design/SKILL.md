@@ -1,6 +1,6 @@
 ---
 name: sovereign-cloud-design
-description: Use when designing or reviewing infrastructure that must stay inside a sovereign boundary or run on a sovereign or EU cloud provider, such as network zones, firewall rules, ingress, DNS, egress, key custody, backup, or disaster recovery, or when rating dependencies against the EU Cloud Sovereignty Framework.
+description: Use when designing or reviewing infrastructure that must stay inside a sovereign boundary or run on an EU or sovereign cloud, or when rating dependencies against the EU Cloud Sovereignty Framework.
 ---
 
 # Sovereign cloud design

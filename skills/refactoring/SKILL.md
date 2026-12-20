@@ -1,6 +1,6 @@
 ---
 name: refactoring
-description: Use when writing, changing, or reviewing code and a smell shows up (long method, large class, duplicate code, switch statements, feature envy, shotgun surgery), when asked to refactor or clean up code, or when choosing which refactoring technique fits a problem.
+description: Use when a code smell shows up (long method, large class, duplicate code, feature envy, shotgun surgery), when asked to refactor or clean up code, or choosing which refactoring technique fits.
 ---
 
 # Refactoring

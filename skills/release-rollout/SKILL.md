@@ -1,6 +1,6 @@
 ---
 name: release-rollout
-description: Use when planning or running how a verified change reaches production users: a staged or canary rollout, feature flags, blue-green or dark launch, a rollback plan or release checklist, or deciding whether to widen, pause or roll back a rollout in progress.
+description: "Use when planning or running how a verified change reaches production: canary or staged rollout, feature flags, blue-green, a rollback plan, or deciding to widen, pause, or roll back a rollout."
 ---
 
 # Release rollout

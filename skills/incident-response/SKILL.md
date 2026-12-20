@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Use when production is broken or degraded, users are affected, an alert fires that needs action, a rollout must be rolled back, data may be lost, corrupted or leaked, or after an incident when a blameless post-incident review and follow-up actions are needed.
+description: Use when production is broken or degraded, an alert needs action, a rollout must be rolled back, data may be lost or leaked, or a blameless post-incident review and follow-ups are needed.
 ---
 
 # Incident response

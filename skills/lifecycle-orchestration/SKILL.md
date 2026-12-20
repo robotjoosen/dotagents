@@ -1,6 +1,6 @@
 ---
 name: lifecycle-orchestration
-description: Use when the request names a lifecycle phase or several of them (discover, architect, plan, define, build, verify, release, close, improve), such as "run the architect phase" or "take this from idea to release", when asked which phase a project is in or what comes next after a phase, or when a phase must be gated before the next one starts. Not for a request that one skill covers, such as writing one ticket, one ADR, or one review: load that skill instead.
+description: Use when a request names one or more lifecycle phases (discover, architect, plan, build, verify, release, ...), asks which phase comes next, or a phase must be gated. Not for a single-skill task.
 ---
 
 # Lifecycle orchestration

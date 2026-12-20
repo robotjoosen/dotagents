@@ -1,6 +1,6 @@
 ---
 name: technology-catalog
-description: Use when keeping or checking the technology catalog shared across projects (the facts per product: lifecycle status, licence, hosting models, end-of-life dates), when a dependency nears end of life or changes licence, or when a project uses a technology the catalog has no row for.
+description: Use when keeping or checking the shared technology catalog (lifecycle status, licence, hosting, end-of-life dates), when a dependency nears end of life or changes licence, or a technology lacks a row.
 ---
 
 # Technology catalog

@@ -1,6 +1,6 @@
 ---
 name: program-ledger
-description: "Use when coordinating several tickets or worker agents whose progress must survive the context window or the session: setting up a program's state directory, splitting a ticket into briefs for workers or writing one brief, moving a unit of work to its next state, recording a verdict or a landing, checking what is in flight without resuming an agent, parking a question for a human, or resuming a stalled or handed-off program."
+description: "Use when coordinating several tickets or worker agents whose state must survive the session: writing worker briefs, moving work between states, recording verdicts, or resuming a stalled program."
 ---
 
 # Program ledger

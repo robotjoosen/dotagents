@@ -1,6 +1,6 @@
 ---
 name: session-post-mortem
-description: Use when asked for a post-mortem, retrospective, or lessons learned across past agent sessions, when the same mistakes or corrections keep recurring, or when deciding which skills to create or improve based on how work actually went.
+description: Use when asked for a post-mortem, retrospective, or lessons learned across past agent sessions, when the same mistakes keep recurring, or deciding which skills to create or improve.
 ---
 
 # Session post-mortem

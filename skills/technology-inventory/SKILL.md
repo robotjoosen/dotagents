@@ -1,6 +1,6 @@
 ---
 name: technology-inventory
-description: Use when recording which technologies a project or estate runs today and where, drawing its technology topology, setting its preferred, allowed, contained or retired technology per building block, or preparing the baseline and target of a migration from what actually runs.
+description: Use when recording which technologies a project or estate runs and where, drawing its technology topology, setting preferred or retired technology per block, or baselining a migration.
 ---
 
 # Technology inventory

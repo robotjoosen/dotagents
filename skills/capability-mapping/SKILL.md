@@ -1,6 +1,6 @@
 ---
 name: capability-mapping
-description: Use when mapping what an organisation does in business terms, aligning an application portfolio or IT investment with the business, deciding where to invest, consolidate, replace, or outsource, scoping a transformation, or explaining an application landscape to business stakeholders.
+description: Use when mapping what an organisation does in business terms, aligning applications or IT investment with the business, deciding where to invest or consolidate, or scoping a transformation.
 ---
 
 # Capability mapping

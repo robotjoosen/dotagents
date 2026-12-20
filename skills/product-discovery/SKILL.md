@@ -1,6 +1,6 @@
 ---
 name: product-discovery
-description: Use when a request starts from an idea, a feature wish, or a vague need and the problem behind it is not yet clear, before any ticket or design; when asked to find out what users or a client actually need, who has a stake in it, or how success would be measured; or when preparing interviews with users or stakeholders.
+description: Use when a request starts from an idea, feature wish, or vague need and the problem behind it is unclear, before any ticket or design, or when preparing user or stakeholder interviews.
 ---
 
 # Product discovery
