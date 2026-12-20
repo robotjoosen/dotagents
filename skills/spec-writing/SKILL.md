@@ -1,6 +1,6 @@
 ---
 name: spec-writing
-description: "Use when writing or changing a feature spec before tickets or code: acceptance criteria, Gherkin scenarios, HTTP or event API design, or an OpenAPI, AsyncAPI, or Arazzo document."
+description: "Use when writing or changing a feature spec before tickets or code: acceptance criteria, Gherkin scenarios, HTTP or event API design, or writing an OpenAPI, AsyncAPI, or Arazzo document (no tests)."
 ---
 
 # Spec writing
