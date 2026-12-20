@@ -33,7 +33,7 @@ A skill is a standalone component: an agent loads it by its description alone, w
 | Description is short | At most 200 characters. Name the strongest triggers; drop examples and lists that repeat the body. | Major |
 | Description stays a trigger | It does not summarize the workflow or content. An agent that reads a summary follows the summary and skips the body. | Major |
 | Standalone | No reference to an agent, a person, or a project's private files (state directories, ticket trackers). A rule another owned skill holds is named by that skill, not copied. | Major |
-| Name | Lowercase letters, digits, hyphens; matches the folder; follows the naming convention in `skills/naming-convention.md`: `<subject>-<activity-or-artifact>` (`skill-audit`, not `skill-utils` or `auditing-skills`) | Minor |
+| Name | Lowercase letters, digits, hyphens; matches the folder; `<subject>-<activity-or-artifact>`, two or three words: subject first and singular (`docs` excepted), last word a noun naming the activity or the artifact, not a bare verb, topic, or role (`skill-audit`, not `skill-utils`, `auditing-skills`, or `sovereign-cloud-architect`) | Minor |
 | One job | Covers one task or one body of reference. Two unrelated triggers in one description means two skills. | Major |
 | Body earns its tokens | Under about 500 words in SKILL.md, or long reference moved to `references/` and loaded on demand | Minor |
 | Actionable | Steps, tables, or rules an agent can apply. No narrative of how it was written, no "consider" without a criterion. | Major |
