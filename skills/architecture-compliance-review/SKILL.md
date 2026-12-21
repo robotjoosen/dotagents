@@ -1,6 +1,6 @@
 ---
 name: architecture-compliance-review
-description: "Use when checking whether a built system still follows its accepted architecture (ADRs, principles, standards, contracts): at a milestone, before release or handover, or when drift is suspected."
+description: "Use when checking whether a built system as a whole still follows its accepted architecture (ADRs, principles, standards, contracts): at a milestone, before release or handover, or on drift."
 ---
 
 # Architecture compliance review
