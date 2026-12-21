@@ -12,12 +12,12 @@ The ticket format and the spec rules belong to the `ticket-writing` skill. Load 
 ## Process
 
 1. **Review every ticket** before it is picked up. Do not skip the review because a ticket "seems clear"; skip only the hardening it shows is not needed.
-2. **Check the format.** Every front matter key and every section is filled. One you cannot fill is a gap.
-3. **Check the spec rules** of `ticket-writing`, one by one: testable criteria, API contract and contract test, storage round trip, default-deny, hidden fields under PATCH, downstream requirements in the upstream ticket, recorded stub decisions with a re-verify ticket.
+2. **Run the format check** from `ticket-writing`: `python3 <ticket-writing skill>/scripts/check_tickets.py tickets --unchanged docs`. Every error is a gap.
+3. **Check the spec rules** of `ticket-writing` the script cannot judge, one by one: testable criteria, API contract and contract test, storage round trip, default-deny, hidden fields under PATCH, downstream requirements in the upstream ticket, recorded stub decisions with a re-verify ticket.
 4. **Answer from the code.** Read the relevant parts of the codebase. A question the code answers is not open.
 5. **Check for conflicts** with other tickets, the project's standing orders, and its documentation. If two contradict each other, stop and resolve before dispatch.
-6. **Act on every finding** in the ticket itself. A resolved finding is an edit to the section it concerns (Spec, Out of scope, `depends_on`). An accepted risk goes into `## Notes` as a risk; a question for the human goes into `## Notes` as an open question. The ticket has no review section.
-7. **Set `status`** in the front matter.
+6. **Act on every finding** in the ticket itself. Hardening edits tickets only, never a source they link (specs, contracts, decisions, anything in `docs/`): a source that is wrong or silent is a question for its owner, parked as a gate in `## Notes`, and the ticket is `blocked`. A resolved finding is an edit to the section it concerns (Spec, Out of scope, `depends_on`). An accepted risk goes into `## Notes` as a risk; a question for the human goes into `## Notes` as an open question. The ticket has no review section.
+7. **Set `status`** in the front matter, then run the check again: it must pass. `--unchanged docs` fails when anything under `docs/` differs from the last commit; when it was already changed before you started, say so instead of restoring someone else's work.
 
 | Finding | `status` |
 | --- | --- |

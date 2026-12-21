@@ -20,6 +20,6 @@
 - The human has accepted the ADRs.
 - Every exchange has a contract owner.
 - Each roadmap state can ship and roll back on its own.
-- Every feature the work touches has a spec, and every API it creates or changes has a contract that passes its validator.
+- Every feature the work touches has a spec, and every API it creates or changes has a contract. `check_spec.py` from `spec-writing` passes on `docs/` with the project's contract validator; when a requirement catalog exists, `check_requirements.py --traced` from `requirement-catalog` passes too; when a glossary exists, `check_glossary.py` from `domain-glossary` passes.
 - A testing standard exists and covers every kind of dependency, API, and criterion the work brings.
 - All of it is committed in `docs/` and accepted.

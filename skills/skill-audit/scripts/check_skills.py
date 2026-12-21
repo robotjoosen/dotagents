@@ -11,6 +11,7 @@ from pathlib import Path
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 PATH_RE = re.compile(r"`((?:references|scripts|assets)/[^`\s]+)`")
 ANCHOR_RE = re.compile(r"\]\(#([^)]+)\)")
+STEP_SKILL_RE = re.compile(r"^\s*\d+\. `([a-z0-9]+(?:-[a-z0-9]+)+)`", re.M)  # "1. `skill-name`, when ..."
 
 
 def frontmatter(text):
@@ -62,6 +63,12 @@ def check(skill_dir, siblings, forbid):
     for a in ANCHOR_RE.findall(body):
         if a not in headings:
             errs.append(f"anchor #{a} has no matching heading")
+    refs_dir = skill_dir / "references"
+    docs = [("SKILL.md", body)] + [(f"references/{r.name}", r.read_text()) for r in sorted(refs_dir.glob("*.md"))] if refs_dir.is_dir() else [("SKILL.md", body)]
+    for where, doc in docs:
+        for step in STEP_SKILL_RE.findall(doc):
+            if step not in siblings:
+                errs.append(f"{where}: step names skill `{step}`, which does not exist")
     for other in siblings - {skill_dir.name}:
         if re.search(rf"`{re.escape(other)}`", body):
             warns.append(f"refers to another skill: {other}")
