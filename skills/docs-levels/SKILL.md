@@ -75,7 +75,7 @@ Each area has a directory under `docs/` at level 2 and up; at level 1 the areas 
 | Domain | `docs/domain/` | Domain model, ubiquitous language (`GLOSSARY.md`), bounded contexts, key flows, invariants | What are the things, and what rules do they obey? |
 | Governance | `docs/governance/` | Decision records (ADRs), ownership, definition of done, escalation rules, risks, open questions, change process | Who decides, how, and what has been decided? |
 | Standards | `docs/standards/` | Engineering, API, naming, testing, security, and documentation conventions, each naming the check that enforces it | How do we build things here? |
-| Specs | `docs/specs/` | One folder per feature (`spec.md`, `scenarios.feature`), plus API contracts in `contracts/` | What exactly should be true? |
+| Specs | `docs/specs/` | One folder per feature (`spec.md`, `scenarios.feature`), plus API contracts in `contracts/`, the requirement catalog `requirements.md`, and decision tables in `rules/` | What exactly should be true? |
 
 At level 2 and up, `docs/README.md` is the map: the level, the layout, and the reading order for agents. Each folder's `index.md` lists its documents (see Front matter and folder index).
 
@@ -131,7 +131,7 @@ A spec that contradicts the domain model is a spec bug. A domain model that cont
 - Every acceptance criterion is numbered (`AC1`), independently testable, and observable. "It works" is not a criterion. Every criterion is covered by at least one scenario tagged `@AC1`, and every scenario has at least one tag. Scenario names are unique within a feature, so tests can carry the same name.
 - Payloads live in `docs/specs/contracts/`. Specs reference them; they do not restate them.
 - Every standard names the check that enforces it, or says it has none yet.
-- Use the vocabulary in `docs/domain/GLOSSARY.md` and nothing else. A new term is added to the glossary in the same change that introduces it.
+- Use the vocabulary in `docs/domain/GLOSSARY.md` and nothing else. A new term is added to the glossary in the same change that introduces it. The glossary's table format and its lint for avoided words belong to the `domain-glossary` skill.
 - Decisions are ADRs in `docs/governance/decisions/NNNN-slug.md` with: status, date, context, decision, consequences. An accepted ADR is immutable except its status line. A change of mind is a new ADR that supersedes the old one, and the old one's status becomes `superseded by NNNN`. Exception: when the project records that decisions may be edited in place (common during a proof of concept or prototype), edit the ADR itself, including accepted ones, and add a dated line to it saying what changed. Make the edit; do not only report that it should be made. Before recording an ADR rule, ask which applies if `docs/README.md` does not say. At level 1 a decision is one numbered line in the log; at level 2 only significant decisions get an ADR.
 - Document templates live in this skill and in the documents' own conventions, never as example content in `docs/`. Do not leave a document holding placeholder text.
 
