@@ -2,8 +2,10 @@
 """Check a folder of tickets (tickets/<id>.md) against the ticket format. Exit 1 on any error.
 
 Usage:
-  python3 check_tickets.py TICKETS [--root DIR]   TICKETS is the folder; links resolve from --root
-                                                  (default: the folder's parent) or from the ticket
+  python3 check_tickets.py TICKETS [--root DIR] [--unchanged PATH ...]
+      TICKETS is the folder; links resolve from --root (default: the folder's parent) or from the
+      ticket. --unchanged: PATH (from the root) must match the last git commit, no file changed or
+      added, for a review that may only edit tickets.
   python3 check_tickets.py --selftest
 
 Errors: missing or unknown front matter, a ticket id that is not the file name, a bad status,
@@ -13,6 +15,7 @@ that names no gate. Warnings: a ready ticket that links no spec, a criterion suc
 """
 import argparse
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -151,6 +154,20 @@ def check(folder, root):
     return errs, warns, len(files)
 
 
+def unchanged(root, paths):
+    errs = []
+    for p in paths:
+        r = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=all", "--", p],
+                           capture_output=True, text=True)
+        if r.returncode:
+            errs.append(f"cannot check that {p} is unchanged: {r.stderr.strip() or 'git failed'}")
+            continue
+        for line in r.stdout.splitlines():
+            errs.append(f"{line[3:]} changed since the last commit: a review never edits a source; "
+                        f"restore it and park the finding as a gate")
+    return errs
+
+
 TICKET = """---
 ticket: {id}
 title: {title}
@@ -214,6 +231,21 @@ def selftest():
                                                      spec="none", notes="none"))
         errs, _, _ = check(Path(d), Path(d))
         assert any("cycle" in e for e in errs), errs
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "docs").mkdir()
+        (root / "docs/spec.md").write_text("- AC1: x\n")
+        assert unchanged(root, ["docs"])[0].startswith("cannot check"), "no git repo"
+        git = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, check=True)
+        git("init", "-q")
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x", "--allow-empty")
+        git("add", ".")
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "docs")
+        assert unchanged(root, ["docs"]) == []
+        (root / "docs/spec.md").write_text("- AC1: y\n")
+        (root / "docs/new.yaml").write_text("openapi: 3.1.0\n")
+        errs = unchanged(root, ["docs"])
+        assert len(errs) == 2 and "docs/spec.md changed" in errs[0] + errs[1], errs
     print("selftest passed")
 
 
@@ -221,6 +253,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("tickets", nargs="?")
     ap.add_argument("--root")
+    ap.add_argument("--unchanged", action="append", default=[])
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -228,7 +261,9 @@ def main():
     if not a.tickets or not Path(a.tickets).is_dir():
         ap.error("TICKETS must be a folder")
     folder = Path(a.tickets).resolve()
-    errs, warns, n = check(folder, Path(a.root).resolve() if a.root else folder.parent)
+    root = Path(a.root).resolve() if a.root else folder.parent
+    errs, warns, n = check(folder, root)
+    errs += unchanged(root, a.unchanged)
     for e in errs:
         print("ERROR", e)
     for w in warns:
