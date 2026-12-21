@@ -10,8 +10,14 @@ In spec-driven development the spec is the source of truth. It is written before
 ## Process
 
 1. **Read first.** The domain glossary, accepted decisions, standards, the existing specs and contracts, and the code the feature touches. The spec uses glossary terms only. A question the code or docs answer is not open.
-2. **Write the parts below** in `docs/specs/<feature>/`, with contracts in `docs/specs/contracts/`. Layout, front matter, criterion ids, and scenario tags follow the conventions `docs/README.md` sets.
-3. **Validate.** Run the project's contract validator or linter on every contract, and check every criterion has a scenario.
+2. **Write the parts below** in `docs/specs/<feature>/spec.md`, Gherkin in a `gherkin` block there or in `scenarios.feature` beside it, contracts in `docs/specs/contracts/`. Criteria are `AC1`, `AC2`, ..., and one that serves a business requirement cites it (`AC1 (BR2): ...`); invariants are `INV1`, ...; each scenario is tagged with the criteria it covers (`@AC1`), and scenario names are unique within the feature. Front matter follows `docs/README.md`.
+3. **Validate** from the project root, and fix every error:
+
+   ```sh
+   python3 <this skill>/scripts/check_spec.py docs --contract-cmd "<the project's contract validator> {}" [--tests <test dir>]
+   ```
+
+   It checks ids, tags, that every criterion has a scenario, links, and every contract through the validator. With `--tests`, once tests exist, every scenario name and every `INV` id must appear in a test. A level 1 project's specs under `## Specs` in `docs/README.md` are checked too. `--selftest` tests the script.
 4. **Record what you cannot decide** as an open question, with the options and the default you would take. Do not guess it into the spec.
 5. **Change the spec first.** A behavior change starts as a spec change. When code and spec disagree, decide which is wrong and fix the spec before the code.
 
@@ -22,6 +28,7 @@ In spec-driven development the spec is the source of truth. It is written before
 | Purpose and scope | Prose | One paragraph, plus what is out of scope |
 | Acceptance criteria | Numbered list (`AC1`) | Each is observable and testable by a test, a command, or a measurable artifact. "It works" is not a criterion. |
 | Scenarios | Gherkin | Every criterion has a scenario; every error and boundary has one too, not only the happy path |
+| Invariants | Numbered list (`INV1`) | What must hold for every input and every order of events ("a refund never exceeds the order total"), each naming how it is checked: a property-based test, or a model check for concurrent or multi-step flows |
 | API contract | OpenAPI (HTTP) or AsyncAPI (events) | See below |
 | Multi-step API workflows | Arazzo | Each step names a contract operation |
 | Data | Tables or examples | Every accepted value saves, reloads, and still validates (storage round trip) |
@@ -41,8 +48,8 @@ An API is only specified when its contract document exists.
 
 ## From spec to tests
 
-Every criterion maps to a scenario, and every scenario to a test with the same name. Every contract gets a contract test that loads the contract file. Which approach and stage each test uses is out of scope.
+Every criterion maps to a scenario, and every scenario to a test with the same name. Every invariant maps to a property-based test or a model check that names its `INV` id. Every contract gets a contract test that loads the contract file. A scenario proven by driving the running app (a browser, the CLI, the device) still gets a script with the scenario's name, and its screenshot, recording, or output is the evidence the verifier attaches. Which approach and stage each test uses is out of scope.
 
 ## Reply
 
-List the spec and contract paths written or changed, the criteria with their scenarios, the validator command and result, and the open questions.
+List the spec and contract paths written or changed, the criteria with their scenarios, the invariants, the `check_spec.py` command and its last line, and the open questions.
