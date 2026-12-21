@@ -1,6 +1,6 @@
 ---
 name: data-architecture
-description: Use when deciding which system owns which data, classifying personal data, setting retention, tracing copies, designing data security or residency, or when several systems write the same data.
+description: Use when deciding which system owns which data, classifying personal data, setting retention, tracing copies, data security or residency, or several systems write the same data. Not schema design.
 ---
 
 # Data architecture

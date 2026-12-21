@@ -1,6 +1,6 @@
 ---
 name: architecture-views
-description: Use when deciding which architecture diagrams or documents a project needs, drawing or reviewing one, tailoring them to an audience, or when diagrams go unread or contradict each other.
+description: Use when deciding which architecture diagrams or documents a project needs, drawing or reviewing one, tailoring them to an audience such as a client or auditor, or when diagrams go unread or clash.
 ---
 
 # Architecture views
