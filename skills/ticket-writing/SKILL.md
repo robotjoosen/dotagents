@@ -47,7 +47,17 @@ for the scope cut. Include links to sibling tickets.
 
 `status` is `draft`, `blocked` or `ready`. `depends_on` lists ticket ids this ticket cannot start without, as `[T1, T2]` or one `- T1` per line.
 
-A new ticket is `draft`. It becomes `ready` only after a hardening review.
+A new ticket is `draft`. It becomes `ready` only after a hardening review. A `ready` ticket has no open question in `## Notes`; a `blocked` one names its gate id there (`G3`, `G-001`).
+
+## Check
+
+Run the checker on the ticket folder and fix every error before you hand the tickets on:
+
+```sh
+python3 <this skill>/scripts/check_tickets.py tickets
+```
+
+It checks the front matter, `status`, `depends_on` (ids exist, no cycle), that every section is there and filled, that every link resolves, and that every `AC` id in `## Spec` is defined in the spec it links. Links resolve from the repository root. `--selftest` tests the script. It does not judge whether a criterion is testable or the outcome observable: that stays your review.
 
 ### Example acceptance criterion
 
