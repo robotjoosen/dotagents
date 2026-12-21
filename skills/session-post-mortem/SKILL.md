@@ -24,7 +24,7 @@ Past sessions show what agents actually do: where the user had to correct them, 
 
 - A skill is standalone: no reference to an agent, a person, another skill, or a project. Inline what it needs.
 - Never copy session content into a skill: no secrets, personal data, client or project names, paths, or quotes. Generalize the lesson.
-- Description: starts with "Use when", third person, triggers only, no workflow summary, under 500 characters.
+- Description: starts with "Use when", third person, triggers only, no workflow summary, at most 200 characters.
 - Body under about 500 words; long reference goes to `references/`.
 - Prefer improving an existing skill over adding a new one with an overlapping trigger.
 - Cite the evidence for every change in the report, not in the skill.
