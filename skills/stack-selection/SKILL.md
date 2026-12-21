@@ -1,6 +1,6 @@
 ---
 name: stack-selection
-description: Use when a project needs its language, framework, database, SaaS, PaaS, or self-hosted services chosen, usually after discovery and before building; when asked which technology, vendor, or hosting model fits a set of requirements; or when a stack was picked by habit or popularity and needs to be justified against alternatives.
+description: Use when choosing a project's language, framework, database, SaaS, PaaS, or self-hosted services, when asked which technology or vendor fits requirements, or when a stack was picked by habit.
 ---
 
 # Stack selection

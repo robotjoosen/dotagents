@@ -1,6 +1,6 @@
 ---
 name: docs-levels
-description: Use when creating, restructuring, or adding to a docs/ directory, deciding how much documentation a project needs, promoting or demoting its documentation level, or writing an ADR, spec, glossary entry, or open question in docs/.
+description: Use when creating, restructuring, or adding to a docs/ directory, deciding how much documentation a project needs, or writing an ADR, spec, glossary entry, or open question in docs/.
 ---
 
 # Docs levels and structure

@@ -1,6 +1,6 @@
 ---
 name: test-strategy
-description: "Use when setting or changing a project's testing standard, when writing tests for a change, or deciding which tests a change, ticket, or service needs and at which stage (unit, integration, contract, property-based, fuzz, end-to-end, load, canary, monitoring in production), when writing or reviewing the tests for an OpenAPI or AsyncAPI contract, when choosing between mocks, fakes, stubs, and real dependencies, when building on a stub of an API that has not landed yet, or when a ticket has a latency or capacity criterion."
+description: Use when setting a project's testing standard, writing tests for a change, deciding which tests a change needs and at which stage, testing an API contract, or choosing mocks, fakes, or real services.
 ---
 
 # Test strategy

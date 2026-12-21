@@ -1,6 +1,6 @@
 ---
 name: interoperability-map
-description: Use when a system exchanges data with other systems or organisations, when planning or reviewing integrations, replacing or retiring a system that others depend on, connecting a third-party or client system, or when nobody knows which systems talk to which.
+description: Use when a system exchanges data with other systems or organisations, when planning integrations, retiring a system others depend on, or when nobody knows which systems talk to which.
 ---
 
 # Interoperability map

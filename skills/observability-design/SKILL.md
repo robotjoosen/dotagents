@@ -1,6 +1,6 @@
 ---
 name: observability-design
-description: Use when a service, endpoint, job or integration is added or changed and nobody has said how anyone will know it works in production; when defining SLIs, SLOs, error budgets, alerts, dashboards, logs, metrics or traces; or when alerts are noisy, missing, or users noticed an outage first.
+description: Use when a service, endpoint, job or integration changes and nobody has said how to know it works in production; when defining SLOs, alerts, dashboards, logs, metrics or traces; or alerts are noisy.
 ---
 
 # Observability design

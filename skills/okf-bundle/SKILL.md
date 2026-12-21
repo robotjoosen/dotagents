@@ -1,6 +1,6 @@
 ---
 name: okf-bundle
-description: Use when making a folder of markdown an OKF (Open Knowledge Format) bundle, checking whether a folder conforms to OKF, adding, renaming or indexing a document in one, or when an index.md carries okf_version.
+description: Use when making a folder of markdown an OKF (Open Knowledge Format) bundle, checking conformance, adding, renaming or indexing a document in one, or when an index.md carries okf_version.
 ---
 
 # OKF bundle

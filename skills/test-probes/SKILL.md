@@ -1,6 +1,6 @@
 ---
 name: test-probes
-description: "Use when hunting for bugs the author did not think of in a change that is already written: reviewing a diff for edge cases, mutation testing, checking that existing tests would catch a regression, re-proving a fix against the real running stack, or chasing a flaky test."
+description: "Use when hunting for bugs the author missed in a written change: edge cases in a diff, mutation testing, checking tests would catch a regression, re-proving a fix on the real stack, or a flaky test."
 ---
 
 # Test probes

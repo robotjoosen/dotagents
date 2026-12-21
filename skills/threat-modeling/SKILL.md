@@ -1,6 +1,6 @@
 ---
 name: threat-modeling
-description: Use when a design adds or changes a trust boundary, an entry point, authentication or authorization, or handles personal, financial or secret data; when asked for a threat model, abuse cases, STRIDE, or a security design review before building; or when tickets need security acceptance criteria.
+description: Use when a design changes a trust boundary, entry point, or auth, or handles personal, financial or secret data; or when asked for a threat model, abuse cases, STRIDE, or security acceptance criteria.
 ---
 
 # Threat modeling

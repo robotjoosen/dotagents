@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Use when reviewing an architecture design, solution design, or ADR before it is accepted, self-reviewing a design you wrote, or when a design looks over-engineered, fashion-driven, unaffordable, untestable, or not backed by data.
+description: Use when reviewing an architecture design, solution design, or ADR before acceptance, or when a design looks over-engineered, fashion-driven, unaffordable, untestable, or not backed by data.
 ---
 
 # Architecture review

@@ -1,6 +1,6 @@
 ---
 name: cloud-platform-design
-description: Use when designing or reviewing architecture on AWS, Azure, Google Cloud, a sovereign cloud, hybrid, multi-cloud, or on-prem, when the platform choice itself is open, or when a design leans on a vendor service or a multi-cloud claim.
+description: Use when choosing or designing the cloud platform for a system (AWS, Azure, Google Cloud, sovereign cloud, hybrid, multi-cloud, on-prem), or when a design leans on a vendor service or multi-cloud.
 ---
 
 # Cloud platform design

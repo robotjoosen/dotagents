@@ -1,6 +1,6 @@
 ---
 name: skill-benchmark
-description: Use when a skill (SKILL.md) was created or changed and needs evidence that the change is an improvement before it is kept, when comparing two versions of a skill, or when deciding whether a proposed skill edit should be applied or reverted.
+description: Use when a skill (SKILL.md) was created or changed and needs evidence the change is an improvement, when comparing two versions of a skill, or deciding whether to keep or revert a skill edit.
 ---
 
 # Skill benchmark

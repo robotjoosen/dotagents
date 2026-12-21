@@ -1,6 +1,6 @@
 ---
 name: outcome-review
-description: Use when a released change should be judged against the outcome it was built for, when a success metric or KPI set before building is now due, when deciding whether a launched feature worked and should be kept, iterated or rolled back, or when someone claims a launch was a success.
+description: Use when a released change should be judged against the outcome it was built for, a success metric is due, or deciding whether a launched feature is kept, iterated, or rolled back.
 ---
 
 # Outcome review

@@ -1,6 +1,6 @@
 ---
 name: transition-roadmap
-description: Use when planning how to get from the current architecture to a target architecture, migrating or replacing a system in steps, doing a gap analysis between baseline and target, ordering a large change into releases, or when a migration plan has a big-bang cutover or half-migrated states.
+description: Use when planning the path from current to target architecture, migrating or replacing a system in steps, doing a gap analysis, ordering a large change into releases, or avoiding a big-bang cutover.
 ---
 
 # Transition roadmap

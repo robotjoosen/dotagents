@@ -1,6 +1,6 @@
 ---
 name: decision-report
-description: Use when findings or proposals must be written up for a customer, client, or stakeholder outside the team to review and sign off, such as a discovery summary, a stack or vendor selection, or an architecture proposal; or when a write-up is asked for "for the customer", "for review", or "for sign-off".
+description: Use when findings or proposals must be written up for a customer or stakeholder outside the team to review and sign off, such as a discovery summary, stack selection, or architecture proposal.
 ---
 
 # Decision report

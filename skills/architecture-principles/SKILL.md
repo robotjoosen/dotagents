@@ -1,6 +1,6 @@
 ---
 name: architecture-principles
-description: Use when writing, reviewing, or pruning architecture or engineering principles, when decisions keep being argued from scratch, when an ADR or design seems to conflict with a principle, or when principles exist that nobody uses to decide anything.
+description: Use when writing, reviewing, or pruning architecture or engineering principles, when decisions keep being re-argued, or when a design or ADR seems to conflict with a principle.
 ---
 
 # Architecture principles

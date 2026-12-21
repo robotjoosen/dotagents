@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: Use when a code-level design problem may call for a Gang of Four pattern (a switch on type that grows with every new case, construction logic copied across callers, a library interface that does not fit yours, objects that must react when another changes), when implementing or reviewing a named pattern (factory, builder, singleton, strategy, observer, adapter, decorator, visitor, and others), or when deciding whether a pattern is over-engineering. Not for service-level or distributed-system patterns.
+description: Use when a code-level design problem may call for a Gang of Four pattern, when implementing or reviewing a named pattern (factory, strategy, observer, ...), or judging if one is over-engineering.
 ---
 
 # Design patterns
