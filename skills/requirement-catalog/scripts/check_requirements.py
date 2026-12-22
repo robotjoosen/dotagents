@@ -171,7 +171,7 @@ RULE = """| when customer: new, returning | when total: < 100, >= 100 | then dis
 | new | >= 100 | 5% |
 | returning | - | 10% |
 """
-SPEC = "- AC1 (BR1): A paid order reaches the warehouse within 15 minutes.\n- AC2 (BR2): Discounts follow the rule table.\n"
+SPEC = "- ORDER-001 (BR1): A paid order reaches the warehouse within 15 minutes.\n- ORDER-002 (BR2): Discounts follow the rule table.\n"
 
 
 def selftest():
@@ -197,8 +197,8 @@ def selftest():
         (dict(catalog=CATALOG.replace("| should |", "| high |")), "priority `high`"),
         (dict(catalog=CATALOG.replace("| Sales director |", "|  |")), "empty `source`"),
         (dict(catalog=CATALOG.replace("| why |", "| reason |")), "catalog columns"),
-        (dict(spec=SPEC + "- AC3 (BR7): x\n"), "cites BR7"),
-        (dict(spec="- AC1 (BR1): x\n"), "BR2 (should) is cited by no spec"),
+        (dict(spec=SPEC + "- ORDER-003 (BR7): x\n"), "cites BR7"),
+        (dict(spec="- ORDER-001 (BR1): x\n"), "BR2 (should) is cited by no spec"),
         (dict(rule=RULE.replace("| returning | - | 10% |\n", "")), "no row for customer = returning"),
         (dict(rule=RULE + "| - | >= 100 | 7% |\n"), "overlap for customer = new, total = >= 100"),
         (dict(tests="def test_other(): ..."), "no test names the rule `discount`"),
@@ -211,7 +211,7 @@ def selftest():
         assert any(expect in e for e in errs), (expect, errs)
     _, warns, _ = run(catalog=CATALOG.replace("within 15 minutes", "fast"))
     assert any("unbounded words (fast)" in w for w in warns), warns
-    errs, _, _ = run(spec="- AC1 (BR1): x\n", traced=False)
+    errs, _, _ = run(spec="- ORDER-001 (BR1): x\n", traced=False)
     assert errs == [], errs
     readme = "# P\n\n## Specs\n\n### Requirements\n\n" + CATALOG.split("\n", 2)[2] + "\n## Open questions\n"
     errs, _, n = run(catalog=None, readme=readme)

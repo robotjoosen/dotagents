@@ -7,9 +7,12 @@ Usage:
 
 A feature is docs/specs/<feature>/spec.md (with scenarios.feature when it exists), or a
 `### <feature>` under `## Specs` in docs/README.md at level 1. Per feature:
-  - AC ids (AC1) and invariant ids (INV1) are unique;
-  - every scenario has a tag, every @AC tag names a defined criterion, scenario names are unique;
-  - every criterion has at least one scenario;
+  - it has criteria (ORDER-001); their ids are unique across all features, and invariant ids (INV1)
+    within one;
+  - every criterion has a `Check:` line under it: a type from CHECK_TYPES with the command
+    that proves it in backticks, or `sign-off:` with what a person judges;
+  - every scenario has a tag, every criterion tag names a defined criterion, scenario names are unique;
+  - every criterion of type test has at least one scenario;
   - every relative link resolves;
   - with --tests: every scenario name and every INV id appears in a test file under DIR
     (names compared case-insensitively, any run of non-letters and non-digits read as one separator).
@@ -24,7 +27,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-AC_DEF_RE = re.compile(r"^\s*(?:[-*]|\d+\.|\|)?\s*\**(AC\d+)\b", re.M)
+REQ_DEF_RE = re.compile(r"^\s*[-*]\s+\**([A-Z][A-Z0-9]+-\d{3})\**(?:\s*\([^)\n]*\))?\**:(.*(?:\n(?!\s*(?:[-*]\s|\d+\.\s|#|$)).*)*)", re.M)
+CHECK_RE = re.compile(r"^\s+Check:[ \t]*([\w-]*)(.*)$", re.M)
+CHECK_TYPES = ("test", "property", "contract", "schema", "budget", "scan")
 INV_DEF_RE = re.compile(r"^\s*(?:[-*]|\d+\.|\|)?\s*\**(INV\d+)\b", re.M)
 FENCE_RE = re.compile(r"^```(?:gherkin|feature)\s*\n(.*?)^```", re.M | re.S)
 LINK_RE = re.compile(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)|`([^`\s]+/[^`\s]+\.(?:md|feature|ya?ml|json))`")
@@ -73,6 +78,19 @@ def features(docs):
             yield name.strip(), [readme], body
 
 
+def check_line(body):
+    """Return (type, error) for the text of one criterion."""
+    found = CHECK_RE.findall(body)
+    if len(found) != 1:
+        return None, "has more than one `Check:` line" if found else "has no `Check:` line"
+    kind, rest = found[0]
+    if kind == "sign-off":
+        return kind, None if re.match(r":\s*\S", rest) else "sign-off does not say what a person judges"
+    if kind not in CHECK_TYPES:
+        return kind, f"unknown check type `{kind}`, use {', '.join(CHECK_TYPES)} or sign-off"
+    return kind, None if re.fullmatch(r"\s*`[^`]*[^`\s][^`]*`\s*", rest) else f"check `{kind}` names no command in backticks"
+
+
 def check_feature(name, files, source, tests_text, root):
     errs, where = [], f"{name}"
     if isinstance(source, str):
@@ -86,19 +104,28 @@ def check_feature(name, files, source, tests_text, root):
         else:
             gherkin += "\n".join(FENCE_RE.findall(t)) + "\n"
             prose += FENCE_RE.sub("", t)
-    for label, rx in (("criterion", AC_DEF_RE), ("invariant", INV_DEF_RE)):
-        ids = rx.findall(prose)
+    reqs = REQ_DEF_RE.findall(prose)
+    invariants = INV_DEF_RE.findall(prose)
+    if not reqs:
+        errs.append(f"{where}: has no criterion such as `- ORDER-001: ...`")
+    for label, ids in (("criterion", [i for i, _ in reqs]), ("invariant", invariants)):
         for d in sorted({i for i in ids if ids.count(i) > 1}):
             errs.append(f"{where}: {label} {d} is defined more than once")
-    acs, invs = set(AC_DEF_RE.findall(prose)), set(INV_DEF_RE.findall(prose))
+    criteria, need_scenario = {i for i, _ in reqs}, set()
+    for i, body in reqs:
+        kind, err = check_line(body)
+        if err:
+            errs.append(f"{where}: {i} {err}")
+        if kind == "test":
+            need_scenario.add(i)
     covered, names = set(), []
     for sname, tags in scenarios(gherkin):
         names.append(sname)
         if not tags:
             errs.append(f"{where}: scenario \"{sname}\" has no tag")
         for t in tags:
-            m = re.fullmatch(r"@(AC\d+)", t)
-            if m and m.group(1) not in acs:
+            m = re.fullmatch(r"@([A-Z][A-Z0-9]+-\d{3})", t)
+            if m and m.group(1) not in criteria:
                 errs.append(f"{where}: scenario \"{sname}\" is tagged {t}, but no {m.group(1)} is defined")
             elif m:
                 covered.add(m.group(1))
@@ -106,10 +133,10 @@ def check_feature(name, files, source, tests_text, root):
             errs.append(f"{where}: scenario \"{sname}\" has no test with its name")
     for d in sorted({n for n in names if names.count(n) > 1}):
         errs.append(f"{where}: scenario name \"{d}\" is used more than once")
-    for a in sorted(acs - covered, key=lambda x: int(x[2:])):
+    for a in sorted(need_scenario - covered):
         errs.append(f"{where}: {a} has no scenario tagged @{a}")
     if tests_text is not None:
-        for i in sorted(invs, key=lambda x: int(x[3:])):
+        for i in sorted(set(invariants), key=lambda x: int(x[3:])):
             if norm(i) not in tests_text:
                 errs.append(f"{where}: {i} has no test that names it")
     for f, t in texts.items():
@@ -119,7 +146,7 @@ def check_feature(name, files, source, tests_text, root):
                 continue
             if not any((base / target).exists() for base in (f.parent, root)):
                 errs.append(f"{where}: link {target} in {f.name} does not resolve")
-    return errs, len(acs)
+    return errs, criteria
 
 
 def check_contracts(docs, cmd):
@@ -149,15 +176,18 @@ def read_tests(dirs):
 
 
 def check(docs, tests=None, cmd=None):
-    errs, n_feat, n_ac = [], 0, 0
+    errs, n_feat, n_crit, owner = [], 0, 0, {}
     tests_text = read_tests(tests)
     for name, files, source in features(docs):
-        e, k = check_feature(name, files, source, tests_text, docs.parent)
+        e, ids = check_feature(name, files, source, tests_text, docs.parent)
         errs += e
+        for i in sorted(ids):
+            if owner.setdefault(i, name) != name:
+                errs.append(f"{i} is defined in {owner[i]} and {name}")
         n_feat += 1
-        n_ac += k
+        n_crit += len(ids)
     ce, warns = check_contracts(docs, cmd)
-    return errs + ce, warns, n_feat, n_ac
+    return errs + ce, warns, n_feat, n_crit
 
 
 SPEC = """---
@@ -167,18 +197,20 @@ title: Import
 
 # Import
 
-- AC1: An order from the shop is imported once.
-- AC2: A duplicate order is rejected.
+- ORDER-001: An order from the shop is imported once.
+  Check: test `pytest -k imported`
+- ORDER-002: A duplicate order is rejected.
+  Check: test `pytest -k duplicate`
 - INV1: An order is never imported twice.
 
 Contract: [orders](../contracts/orders.yaml), also `docs/specs/contracts/orders.yaml`.
 
 ```gherkin
 Feature: Import
-  @AC1
+  @ORDER-001
   Scenario: An order is imported
     Given an order
-  @AC2
+  @ORDER-002
   Scenario: A duplicate order is rejected
     Given an imported order
 ```
@@ -210,16 +242,17 @@ def selftest():
     assert (errs, n, k) == ([], 1, 2), errs
     assert any("not validated" in w for w in warns), warns
     cases = [
-        (dict(spec=SPEC.replace("  @AC2\n", "")), "has no tag"),
-        (dict(spec=SPEC.replace("  @AC2\n", "  @AC9\n")), "no AC9 is defined"),
-        (dict(spec=SPEC.replace("  @AC2\n", "  @smoke\n")), "AC2 has no scenario"),
+        (dict(spec=SPEC.replace("  @ORDER-002\n", "")), "has no tag"),
+        (dict(spec=SPEC.replace("  @ORDER-002\n", "  @ORDER-009\n")), "no ORDER-009 is defined"),
+        (dict(spec=SPEC.replace("  @ORDER-002\n", "  @smoke\n")), "ORDER-002 has no scenario"),
         (dict(spec=SPEC.replace("A duplicate order is rejected\n    Given", "An order is imported\n    Given")),
          "used more than once"),
-        (dict(spec=SPEC.replace("- AC2:", "- AC1:")), "AC1 is defined more than once"),
+        (dict(spec=SPEC.replace("- ORDER-002:", "- ORDER-001:")), "ORDER-001 is defined more than once"),
         (dict(spec=SPEC.replace("orders.yaml", "missing.yaml")), "does not resolve"),
         (dict(spec=SPEC + "See `docs/specs/contracts/gone.yaml`.\n"), "docs/specs/contracts/gone.yaml"),
         (dict(tests="def test_an_order_is_imported(): ...\n# INV1"), "has no test with its name"),
         (dict(tests=TESTS.replace("INV1", "")), "INV1 has no test"),
+        (dict(spec="# Import\n\n- The import works.\n"), "has no criterion"),
         (dict(contract="title: orders\n"), "names no openapi"),
         (dict(cmd="false {}"), "validator exited 1"),
     ]
@@ -230,12 +263,34 @@ def selftest():
     assert errs == [] and warns == [], (errs, warns)
     errs, _, _, _ = run(tests=None)
     assert errs == [], errs
-    feature = "@AC2\nFeature: Import\n  Scenario: A duplicate order is rejected\n    Given x\n"
+    feature = "@ORDER-002\nFeature: Import\n  Scenario: A duplicate order is rejected\n    Given x\n"
     errs, _, _, _ = run(spec=SPEC.split("```gherkin")[0], feature=feature)
-    assert errs == ["import: AC1 has no scenario tagged @AC1"], errs
-    readme = "# P\n\n## Specs\n\n### Login\n\n- AC1: Logs in.\n\n## Open questions\n"
+    assert errs == ["import: ORDER-001 has no scenario tagged @ORDER-001"], errs
+    no_scenario = "- ORDER-003 (BR1): The list loads fast.\n  Check: {}\n- INV1:"
+    for check_line in ("budget `make budget`", "sign-off: the owner compares it with the design"):
+        errs, _, _, _ = run(spec=SPEC.replace("- INV1:", no_scenario.format(check_line)))
+        assert errs == [], errs
+    for check_line, expect in [
+        ("test `pytest -k fast`", "ORDER-003 has no scenario"),
+        ("magic `x`", "unknown check type `magic`"),
+        ("budget", "names no command"),
+        ("budget ` `", "names no command"),
+        ("sign-off", "does not say what a person judges"),
+    ]:
+        errs, _, _, _ = run(spec=SPEC.replace("- INV1:", no_scenario.format(check_line)))
+        assert any(expect in e for e in errs), (expect, errs)
+    errs, _, _, _ = run(spec=SPEC.replace("  Check: test `pytest -k imported`\n", ""))
+    assert errs == ["import: ORDER-001 has no `Check:` line"], errs
+    errs, _, _, _ = run(spec=SPEC.replace("@ORDER-002", "@ORDER-009"))
+    assert any("no ORDER-009 is defined" in e for e in errs), errs
+    other = "# P\n\n## Specs\n\n### Other\n\n- ORDER-001: x.\n  Check: sign-off: the owner reads it\n"
+    errs, _, _, _ = run(spec=SPEC, readme=other)
+    assert errs == ["ORDER-001 is defined in import and Other"], errs
+    errs, _, _, _ = run(spec=SPEC + "\n- G-001: who pays?\n- SHA-256 is the hash.\n")
+    assert errs == [], errs
+    readme = "# P\n\n## Specs\n\n### Login\n\n- LOGIN-001: Logs in.\n  Check: test `pytest -k login`\n\n## Open questions\n"
     errs, _, n, _ = run(readme=readme)
-    assert n == 2 and errs == ["Login: AC1 has no scenario tagged @AC1"], (n, errs)
+    assert n == 2 and errs == ["Login: LOGIN-001 has no scenario tagged @LOGIN-001"], (n, errs)
     print("selftest passed")
 
 

@@ -57,7 +57,7 @@ Run the checker on the ticket folder and fix every error before you hand the tic
 python3 <this skill>/scripts/check_tickets.py tickets
 ```
 
-It checks the front matter, `status`, `depends_on` (ids exist, no cycle), that every section is there and filled, that every link resolves, and that every `AC` id in `## Spec` is defined in the spec it links. Links resolve from the repository root. `--selftest` tests the script. It does not judge whether a criterion is testable or the outcome observable: that stays your review.
+It checks the front matter, `status`, `depends_on` (ids exist, no cycle), that every section is there and filled, that every link resolves, and that every criterion id in `## Spec` is defined in the spec it links, and that a ticket names at least one criterion of that spec. Links resolve from the repository root. `--selftest` tests the script. It does not judge whether a criterion is testable or the outcome observable: that stays your review.
 
 ### Example acceptance criterion
 
@@ -79,7 +79,7 @@ Scenario: A duplicate name is rejected
 - For privacy or security outcomes ("no personal data in logs", "no bypass"), specify default-deny and an allow-list, not a deny-list of known routes. A deny-list defends known routes while the surface is open-ended.
 - For a UI that edits through partial updates (PATCH), add scenarios for elements the form cannot show: a row that looks empty but holds hidden fields must survive an untouched save.
 - Link the project's spec documents (vision, domain, standards) in `## Spec` instead of restating them.
-- Link, by its stable id, every source the ticket serves: the spec's `AC` ids, the ADR number, and the work package, when one exists. A decision no source makes is an open question, not a criterion.
+- Link, by its stable id, every source the ticket serves: the spec's criterion ids, the ADR number, and the work package, when one exists. A decision no source makes is an open question, not a criterion.
 
 ## Splitting a ticket
 

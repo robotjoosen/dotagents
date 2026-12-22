@@ -41,7 +41,7 @@ The table becomes a table-driven test whose name contains the rule's file name.
 
 ## Tracing
 
-The catalog does not link down to specs. A spec criterion cites the requirement it serves: `AC1 (BR1): ...`. A criterion that serves no business requirement (a technical one) cites none. This keeps the catalog unchanged once it is accepted, while specs are written later.
+The catalog does not link down to specs. A spec criterion cites the requirement it serves: `ORDER-001 (BR1): ...`. A criterion that serves no business requirement (a technical one) cites none. This keeps the catalog unchanged once it is accepted, while specs are written later.
 
 ## Check
 
