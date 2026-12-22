@@ -12,7 +12,8 @@ Errors: missing or unknown front matter, a ticket id that is not the file name, 
 an unknown or circular depends_on, a missing or empty section, a link that does not resolve,
 a criterion id (AC1, ORDER-001) that no linked spec defines, a linked spec with ORDER-001 ids of
 which the ticket names none, a ready ticket with an open question, a blocked ticket
-that names no gate. Warnings: a ready ticket that links no spec, a criterion such as "it works".
+that names no gate. Warnings: a ready ticket that links no spec, an old
+criterion id (AC1), which has no check, a criterion such as "it works".
 """
 import argparse
 import re
@@ -141,6 +142,9 @@ def check(folder, root):
             elif hit.name == "spec.md" or (hit.suffix == ".md" and ac_ids(hit)):
                 specs_linked.append(hit)
         refs = set(AC_REF_RE.findall(spec))
+        if refs:
+            warns.append(f"{where}: names old criteria without a check ({', '.join(sorted(refs, key=lambda x: int(x[2:])))}); "
+                         f"fettle sends this ticket back, so give the spec ids such as ORDER-001 with a `Check:` line")
         defined = set().union(*(ac_ids(p) for p in specs_linked))
         reqs = {i for i in defined if "-" in i}
         # Only keys the linked specs use: "SHA-256" in a ticket is not a reference.
@@ -219,7 +223,8 @@ def selftest():
             return check(root / "tickets", root)
 
     errs, warns, n = run([{"id": "T1"}, {"id": "T2", "deps": "[T1]"}])
-    assert (errs, warns, n) == ([], [], 2), (errs, warns)
+    old = "names old criteria without a check (AC1)"
+    assert (errs, n) == ([], 2) and [old in w for w in warns] == [True, True], (errs, warns)
     cases = [
         ({"id": "T1", "status": "done"}, "status `done`"),
         ({"id": "T1", "deps": "[T9]"}, "depends_on `T9`"),
