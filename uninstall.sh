@@ -1,5 +1,5 @@
 #!/bin/sh
-# Remove the links install.sh made from the agents you pick.
+# Remove my skills from the agents you pick: the rjstack plugin from Claude Code, the links from the rest.
 # Run: curl -fsSL https://raw.githubusercontent.com/robotjoosen/dotagents/main/uninstall.sh | sh
 # Only links into ~/.local/share/dotagents are removed. When no agent has any left,
 # that clone is deleted too, unless it has local changes.
@@ -9,18 +9,11 @@ repo="$HOME/.local/share/dotagents"
 [ -d "$repo/.git" ] || { echo "not installed: $repo does not exist" >&2; exit 1; }
 . "$repo/agents.sh"
 
-# Print the links in skills folder $1 that point to one of my skills.
-my_links() {
-  my_skills | while read -r name; do
-    if [ -L "$1/$name" ] && [ "$(readlink "$1/$name")" = "$repo/skills/$name" ]; then
-      echo "$1/$name"
-    fi
-  done
-}
-
 linked() {
   agents | while IFS='|' read -r name home dir; do
-    if [ -n "$(my_links "$dir")" ]; then echo "$name|$dir"; fi
+    if [ -n "$(my_links "$dir")" ] || { [ "$dir" = "$claude_skills" ] && has_plugin; }; then
+      echo "$name|$dir"
+    fi
   done
 }
 
@@ -28,10 +21,11 @@ targets=$(pick "$(linked)" "Uninstall from which agents?") || exit 1
 
 echo "$targets" | while read -r target; do
   echo "== $target"
-  my_links "$target" | while read -r link; do
-    rm "$link"
-    echo "removed ${link##*/}"
-  done
+  if [ "$target" = "$claude_skills" ] && has_plugin; then
+    claude plugin uninstall "$plugin" </dev/null
+    claude plugin marketplace remove "$marketplace" </dev/null
+  fi
+  remove_links "$target"
 done
 
 if [ -z "$(linked)" ]; then

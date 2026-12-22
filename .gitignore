@@ -2,6 +2,7 @@
 # A new own skill needs a `!/skills/<name>/` line here; installed skills stay ignored.
 /*
 !/.gitignore
+!/.claude-plugin/
 !/README.md
 !/agents.sh
 !/index.md
