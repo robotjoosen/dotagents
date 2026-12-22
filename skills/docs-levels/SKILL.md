@@ -51,7 +51,7 @@ A level is a compressed or expanded view of the same structure. Promotion moves 
   | `## Open questions` | `docs/governance/open-questions.md` |
 
 - **Level 2 paths are the level 3 paths.** A level 2 document stays at its path at level 3. Level 3 adds documents and splits large ones (for example `vision.md` gains `users.md` and `stakeholders.md`, and a `spec.md` moves its Gherkin to `scenarios.feature`); it does not move existing ones. A split leaves the original file as the overview and links to the new parts.
-- **Identifiers are stable.** Decisions are numbered (`0001`, ...), acceptance criteria are `ORDER-001`, ... (`AC1`, ... in older specs), open questions are `G-001`, ..., and scenarios have unique names within a feature, all from the start. Those become the ADR number, the spec criteria, and the question ids at the next level, so existing references keep working.
+- **Identifiers are stable.** Decisions are numbered (`0001`, ...), acceptance criteria are `ORDER-001`, ..., open questions are `G-001`, ..., and scenarios have unique names within a feature, all from the start. Those become the ADR number, the spec criteria, and the question ids at the next level, so existing references keep working.
 - **Terms are stable.** A glossary term keeps its exact wording across levels.
 - **Front matter is additive.** Promotion adds the fields the new level requires, filling `owner` from what you know and raising an open question for the rest. It never removes a field.
 

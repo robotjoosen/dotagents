@@ -43,7 +43,7 @@ When asked to set or change the project's testing standard, interview the human 
 ## Plan template
 
 ```text
-| Spec item (AC, scenario, contract operation) or risk | Approach | Stage | Real or fake dependencies | Test file or command | Seen failing |
+| Spec item (criterion, scenario, contract operation) or risk | Approach | Stage | Real or fake dependencies | Test file or command | Seen failing |
 ```
 
 Then list the approaches considered and left out, each with the reason (the standard's rule, or why the default does not apply), the spec gaps found, any exceptions recorded, and the open questions for the standard. Keep the plan where the standard's `## Plans` says; with no rule, put it in the change's description.

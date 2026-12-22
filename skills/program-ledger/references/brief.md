@@ -29,7 +29,7 @@ The paths it may write; everything else is read-only. No new dependencies unless
 ## Context
 Pointers to files and docs, the facts the worker would otherwise rediscover, and the full
 report of each unit in depends_on. Check each claim against the repo before writing it.
-The paths of the sources the ticket links (spec with its AC ids, contract, ADR, work
+The paths of the sources the ticket links (spec with its criterion ids, contract, ADR, work
 package): they are the guide, not a suggestion.
 
 ## Verify

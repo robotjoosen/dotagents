@@ -6,7 +6,7 @@
 
 1. `test-probes` per unit, as evidence for the verdict.
 2. `test-strategy` per unit with a latency or capacity criterion: run its load test and record the command and numbers as evidence.
-3. `ticket-verification` per unit, on a different model than the worker. The brief's criteria are the ticket's criteria plus the spec `AC` ids and ADRs it links and the testing standard, read from `docs/` at the commit the verdict names. Record the verdict through `program-ledger`.
+3. `ticket-verification` per unit, on a different model than the worker. The brief's criteria are the ticket's criteria plus the spec criterion ids and ADRs it links and the testing standard, read from `docs/` at the commit the verdict names. Record the verdict through `program-ledger`.
 4. `architecture-compliance-review` once all tickets in scope are verified, when accepted ADRs apply to the work or it reaches a milestone.
 
 **Output:** a verdict per unit at its head SHA, naming the `docs/` commit it checked against; per failed verdict, a fix request when the code is wrong, or a finding for the source's owner when the source is wrong or silent; the compliance report.

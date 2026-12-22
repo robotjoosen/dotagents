@@ -10,10 +10,10 @@ Usage:
 
 Errors: missing or unknown front matter, a ticket id that is not the file name, a bad status,
 an unknown or circular depends_on, a missing or empty section, a link that does not resolve,
-a criterion id (AC1, ORDER-001) that no linked spec defines, a linked spec with ORDER-001 ids of
-which the ticket names none, a ready ticket with an open question, a blocked ticket
-that names no gate. Warnings: a ready ticket that links no spec, an old
-criterion id (AC1), which has no check, a criterion such as "it works".
+a criterion id (ORDER-001) that the linked spec does not define, a linked spec of which the ticket
+names no criterion, a ready ticket with an open question, a blocked ticket
+that names no gate. Warnings: a ready ticket that links no spec, a
+criterion such as "it works".
 """
 import argparse
 import re
@@ -26,9 +26,6 @@ KEYS = ["ticket", "title", "status", "depends_on"]
 STATUSES = {"draft", "blocked", "ready"}
 SECTIONS = ["Situation", "Desired outcome", "Out of scope", "Spec", "Notes"]
 LINK_RE = re.compile(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)|`([^`\s]+\.(?:md|feature|ya?ml|json))`")
-AC_DEF_RE = re.compile(r"^\s*(?:[-*]|\d+\.|\|)?\s*\**(AC\d+)\b", re.M)
-AC_REF_RE = re.compile(r"\bAC\d+\b")
-# The same ids as check_spec.py in the spec-writing skill.
 REQ_DEF_RE = re.compile(r"^\s*[-*]\s+\**([A-Z][A-Z0-9]+-\d{3})\**(?:\s*\([^)\n]*\))?\**:", re.M)
 REQ_REF_RE = re.compile(r"\b[A-Z][A-Z0-9]+-\d{3}\b")
 GATE_RE = re.compile(r"\bG-?\d+\b")
@@ -65,11 +62,8 @@ def parse(text):
     return fm, {k: ["\n".join(b).strip() for b in v] for k, v in sections.items()}, None
 
 
-def ac_ids(path):
-    if not path.is_file():
-        return set()
-    text = path.read_text()
-    return set(AC_DEF_RE.findall(text)) | set(REQ_DEF_RE.findall(text))
+def criteria(path):
+    return set(REQ_DEF_RE.findall(path.read_text())) if path.is_file() else set()
 
 
 def cycles(deps):
@@ -139,24 +133,15 @@ def check(folder, root):
             hit = next((p for p in (root / target, f.parent / target) if p.exists()), None)
             if hit is None:
                 errs.append(f"{where}: link `{target}` does not resolve")
-            elif hit.name == "spec.md" or (hit.suffix == ".md" and ac_ids(hit)):
+            elif hit.name == "spec.md" or (hit.suffix == ".md" and criteria(hit)):
                 specs_linked.append(hit)
-        refs = set(AC_REF_RE.findall(spec))
-        if refs:
-            warns.append(f"{where}: names old criteria without a check ({', '.join(sorted(refs, key=lambda x: int(x[2:])))}); "
-                         f"fettle sends this ticket back, so give the spec ids such as ORDER-001 with a `Check:` line")
-        defined = set().union(*(ac_ids(p) for p in specs_linked))
-        reqs = {i for i in defined if "-" in i}
-        # Only keys the linked specs use: "SHA-256" in a ticket is not a reference.
-        keys = {i.split("-")[0] for i in reqs}
-        refs |= {r for r in REQ_REF_RE.findall(spec) if r.split("-")[0] in keys}
-        if reqs and not refs & defined:
-            errs.append(f"{where}: names none of the requirements in the linked spec")
-        if refs and specs_linked:
-            for r in sorted(refs - defined, key=lambda x: (len(x), x)):
-                errs.append(f"{where}: {r} is not defined in the linked spec")
-        elif refs:
-            errs.append(f"{where}: names {', '.join(sorted(refs))} but links no spec that defines them")
+        defined = set().union(*(criteria(p) for p in specs_linked))
+        keys = {i.split("-")[0] for i in defined}
+        refs = {r for r in REQ_REF_RE.findall(spec) if r.split("-")[0] in keys}
+        if defined and not refs & defined:
+            errs.append(f"{where}: names no criterion of the linked spec")
+        for r in sorted(refs - defined):
+            errs.append(f"{where}: {r} is not defined in the linked spec")
         if status == "ready":
             if OPEN_Q_RE.search(notes):
                 errs.append(f"{where}: ready, but `## Notes` holds an open question")
@@ -210,7 +195,7 @@ none
 
 
 def selftest():
-    def run(tickets, spec="- AC1: imports\n- AC2: rejects\n"):
+    def run(tickets, spec="- ORDER-001: imports\n- ORDER-002: rejects\n"):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "docs/specs/import").mkdir(parents=True)
@@ -218,18 +203,17 @@ def selftest():
             (root / "tickets").mkdir()
             for t in tickets:
                 v = {"title": "Import", "status": "ready", "deps": "[]", "notes": "none",
-                     "spec": "Serves AC1 of [import](docs/specs/import/spec.md)."} | t
+                     "spec": "Serves ORDER-001 of [import](docs/specs/import/spec.md)."} | t
                 (root / "tickets" / f"{v['id']}.md").write_text(TICKET.format(**v))
             return check(root / "tickets", root)
 
     errs, warns, n = run([{"id": "T1"}, {"id": "T2", "deps": "[T1]"}])
-    old = "names old criteria without a check (AC1)"
-    assert (errs, n) == ([], 2) and [old in w for w in warns] == [True, True], (errs, warns)
+    assert (errs, warns, n) == ([], [], 2), (errs, warns)
     cases = [
         ({"id": "T1", "status": "done"}, "status `done`"),
         ({"id": "T1", "deps": "[T9]"}, "depends_on `T9`"),
-        ({"id": "T1", "spec": "AC7 in [import](docs/specs/import/spec.md)"}, "AC7 is not defined"),
-        ({"id": "T1", "spec": "AC1 of [x](docs/specs/missing/spec.md)"}, "does not resolve"),
+        ({"id": "T1", "spec": "ORDER-007 in [import](docs/specs/import/spec.md)"}, "ORDER-007 is not defined"),
+        ({"id": "T1", "spec": "ORDER-001 of [x](docs/specs/missing/spec.md)"}, "does not resolve"),
         ({"id": "T1", "notes": "- Open question: who pays?"}, "holds an open question"),
         ({"id": "T1", "status": "blocked", "notes": "waiting"}, "names no gate"),
         ({"id": "T1", "notes": ""}, "`## Notes` is empty"),
@@ -244,7 +228,7 @@ def selftest():
     errs, _, _ = run([{"id": "T1", "spec": f"ORDER-001 and ORDER-002 of {link}"}], spec=keyed)
     assert errs == ["T1.md: ORDER-002 is not defined in the linked spec"], errs
     errs, _, _ = run([{"id": "T1", "spec": f"Build {link}"}], spec=keyed)
-    assert any("names none of the requirements" in e for e in errs), errs
+    assert any("names no criterion" in e for e in errs), errs
     errs, _, _ = run([{"id": "T1", "deps": "[T2]"}, {"id": "T2", "deps": "[T1]"}])
     assert any("cycle" in e for e in errs), errs
     errs, _, _ = run([{"id": "T1", "status": "blocked", "notes": "Waits on G-003."}])
@@ -259,7 +243,7 @@ def selftest():
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         (root / "docs").mkdir()
-        (root / "docs/spec.md").write_text("- AC1: x\n")
+        (root / "docs/spec.md").write_text("- ORDER-001: x\n")
         assert unchanged(root, ["docs"])[0].startswith("cannot check"), "no git repo"
         git = lambda *a: subprocess.run(["git", "-C", d, *a], capture_output=True, check=True)
         git("init", "-q")
@@ -267,7 +251,7 @@ def selftest():
         git("add", ".")
         git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "docs")
         assert unchanged(root, ["docs"]) == []
-        (root / "docs/spec.md").write_text("- AC1: y\n")
+        (root / "docs/spec.md").write_text("- ORDER-001: y\n")
         (root / "docs/new.yaml").write_text("openapi: 3.1.0\n")
         errs = unchanged(root, ["docs"])
         assert len(errs) == 2 and "docs/spec.md changed" in errs[0] + errs[1], errs

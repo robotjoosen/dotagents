@@ -57,7 +57,7 @@ Run the checker on the ticket folder and fix every error before you hand the tic
 python3 <this skill>/scripts/check_tickets.py tickets
 ```
 
-It checks the front matter, `status`, `depends_on` (ids exist, no cycle), that every section is there and filled, that every link resolves, and that every criterion id in `## Spec` (`ORDER-001`, or `AC1` in an older spec) is defined in the spec it links, and that a ticket names at least one id of a spec that has `ORDER-001` ids. It warns about `AC1` ids: they have no command that proves them, and fettle refuses such a ticket. Links resolve from the repository root. `--selftest` tests the script. It does not judge whether a criterion is testable or the outcome observable: that stays your review.
+It checks the front matter, `status`, `depends_on` (ids exist, no cycle), that every section is there and filled, that every link resolves, and that every criterion id in `## Spec` is defined in the spec it links, and that a ticket names at least one criterion of that spec. Links resolve from the repository root. `--selftest` tests the script. It does not judge whether a criterion is testable or the outcome observable: that stays your review.
 
 ### Example acceptance criterion
 

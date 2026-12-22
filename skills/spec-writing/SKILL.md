@@ -49,7 +49,6 @@ In spec-driven development the spec is the source of truth. It is written before
 - `Check:` holds the type and the one command that proves the criterion: `test`, `property`, `contract`, `schema`, `budget`, or `scan`. Exit 0 means proven, and the same commit always gives the same result.
 - `sign-off` is for what no command can judge, such as look and tone. It says who judges what. A criterion that is only vague is rewritten instead.
 - The command fails when its test does not exist. Many runners pass when a name filter matches nothing (`go test -run` does), so see the command fail without the feature before you trust it.
-- An older spec may keep `AC1` ids, without `Check:` lines, until a ticket builds on it. fettle refuses such a ticket, so convert the spec first. Do not mix the two forms in one spec.
 
 ## The contract comes first
 
