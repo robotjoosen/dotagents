@@ -10,7 +10,8 @@ Usage:
 
 Errors: missing or unknown front matter, a ticket id that is not the file name, a bad status,
 an unknown or circular depends_on, a missing or empty section, a link that does not resolve,
-an AC id that no linked spec defines, a ready ticket with an open question, a blocked ticket
+a criterion id (AC1, ORDER-001) that no linked spec defines, a linked spec with ORDER-001 ids of
+which the ticket names none, a ready ticket with an open question, a blocked ticket
 that names no gate. Warnings: a ready ticket that links no spec, a criterion such as "it works".
 """
 import argparse
@@ -26,6 +27,9 @@ SECTIONS = ["Situation", "Desired outcome", "Out of scope", "Spec", "Notes"]
 LINK_RE = re.compile(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)|`([^`\s]+\.(?:md|feature|ya?ml|json))`")
 AC_DEF_RE = re.compile(r"^\s*(?:[-*]|\d+\.|\|)?\s*\**(AC\d+)\b", re.M)
 AC_REF_RE = re.compile(r"\bAC\d+\b")
+# The same ids as check_spec.py in the spec-writing skill.
+REQ_DEF_RE = re.compile(r"^\s*[-*]\s+\**([A-Z][A-Z0-9]+-\d{3})\**(?:\s*\([^)\n]*\))?\**:", re.M)
+REQ_REF_RE = re.compile(r"\b[A-Z][A-Z0-9]+-\d{3}\b")
 GATE_RE = re.compile(r"\bG-?\d+\b")
 OPEN_Q_RE = re.compile(r"^\s*[-*]?\s*\**open question\b", re.I | re.M)
 VAGUE_RE = re.compile(r"\bit works\b|\bfeels? right\b|\bworks as expected\b", re.I)
@@ -61,7 +65,10 @@ def parse(text):
 
 
 def ac_ids(path):
-    return set(AC_DEF_RE.findall(path.read_text())) if path.is_file() else set()
+    if not path.is_file():
+        return set()
+    text = path.read_text()
+    return set(AC_DEF_RE.findall(text)) | set(REQ_DEF_RE.findall(text))
 
 
 def cycles(deps):
@@ -134,9 +141,15 @@ def check(folder, root):
             elif hit.name == "spec.md" or (hit.suffix == ".md" and ac_ids(hit)):
                 specs_linked.append(hit)
         refs = set(AC_REF_RE.findall(spec))
+        defined = set().union(*(ac_ids(p) for p in specs_linked))
+        reqs = {i for i in defined if "-" in i}
+        # Only keys the linked specs use: "SHA-256" in a ticket is not a reference.
+        keys = {i.split("-")[0] for i in reqs}
+        refs |= {r for r in REQ_REF_RE.findall(spec) if r.split("-")[0] in keys}
+        if reqs and not refs & defined:
+            errs.append(f"{where}: names none of the requirements in the linked spec")
         if refs and specs_linked:
-            defined = set().union(*(ac_ids(p) for p in specs_linked))
-            for r in sorted(refs - defined, key=lambda x: int(x[2:])):
+            for r in sorted(refs - defined, key=lambda x: (len(x), x)):
                 errs.append(f"{where}: {r} is not defined in the linked spec")
         elif refs:
             errs.append(f"{where}: names {', '.join(sorted(refs))} but links no spec that defines them")
@@ -220,6 +233,13 @@ def selftest():
     for t, expect in cases:
         errs, _, _ = run([t])
         assert any(expect in e for e in errs), (expect, errs)
+    link, keyed = "[import](docs/specs/import/spec.md)", "- ORDER-001: imports\n  Check: test `make t`\n"
+    errs, warns, _ = run([{"id": "T1", "spec": f"ORDER-001 of {link}, hashed with SHA-256."}], spec=keyed)
+    assert (errs, warns) == ([], []), (errs, warns)
+    errs, _, _ = run([{"id": "T1", "spec": f"ORDER-001 and ORDER-002 of {link}"}], spec=keyed)
+    assert errs == ["T1.md: ORDER-002 is not defined in the linked spec"], errs
+    errs, _, _ = run([{"id": "T1", "spec": f"Build {link}"}], spec=keyed)
+    assert any("names none of the requirements" in e for e in errs), errs
     errs, _, _ = run([{"id": "T1", "deps": "[T2]"}, {"id": "T2", "deps": "[T1]"}])
     assert any("cycle" in e for e in errs), errs
     errs, _, _ = run([{"id": "T1", "status": "blocked", "notes": "Waits on G-003."}])

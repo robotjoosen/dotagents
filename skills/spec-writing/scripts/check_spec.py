@@ -7,9 +7,12 @@ Usage:
 
 A feature is docs/specs/<feature>/spec.md (with scenarios.feature when it exists), or a
 `### <feature>` under `## Specs` in docs/README.md at level 1. Per feature:
-  - AC ids (AC1) and invariant ids (INV1) are unique;
-  - every scenario has a tag, every @AC tag names a defined criterion, scenario names are unique;
-  - every criterion has at least one scenario;
+  - criterion ids (ORDER-001, or AC1) and invariant ids (INV1) are unique, and an ORDER-001 id is
+    unique across all features;
+  - every ORDER-001 criterion has a `Check:` line under it: a type from CHECK_TYPES with the command
+    that proves it in backticks, or `sign-off:` with what a person judges;
+  - every scenario has a tag, every criterion tag names a defined criterion, scenario names are unique;
+  - every AC1 criterion, and every ORDER-001 criterion of type test, has at least one scenario;
   - every relative link resolves;
   - with --tests: every scenario name and every INV id appears in a test file under DIR
     (names compared case-insensitively, any run of non-letters and non-digits read as one separator).
@@ -25,6 +28,11 @@ import tempfile
 from pathlib import Path
 
 AC_DEF_RE = re.compile(r"^\s*(?:[-*]|\d+\.|\|)?\s*\**(AC\d+)\b", re.M)
+# The colon is required, so a list item that starts with "SHA-256" defines nothing. The key has two
+# letters or more, so an open question (G-001) is not a criterion.
+REQ_DEF_RE = re.compile(r"^\s*[-*]\s+\**([A-Z][A-Z0-9]+-\d{3})\**(?:\s*\([^)\n]*\))?\**:(.*(?:\n(?!\s*(?:[-*]\s|\d+\.\s|#|$)).*)*)", re.M)
+CHECK_RE = re.compile(r"^\s+Check:[ \t]*([\w-]*)(.*)$", re.M)
+CHECK_TYPES = ("test", "property", "contract", "schema", "budget", "scan")
 INV_DEF_RE = re.compile(r"^\s*(?:[-*]|\d+\.|\|)?\s*\**(INV\d+)\b", re.M)
 FENCE_RE = re.compile(r"^```(?:gherkin|feature)\s*\n(.*?)^```", re.M | re.S)
 LINK_RE = re.compile(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)|`([^`\s]+/[^`\s]+\.(?:md|feature|ya?ml|json))`")
@@ -73,6 +81,19 @@ def features(docs):
             yield name.strip(), [readme], body
 
 
+def check_line(body):
+    """Return (type, error) for the text of one ORDER-001 criterion."""
+    found = CHECK_RE.findall(body)
+    if len(found) != 1:
+        return None, "has more than one `Check:` line" if found else "has no `Check:` line"
+    kind, rest = found[0]
+    if kind == "sign-off":
+        return kind, None if re.match(r":\s*\S", rest) else "sign-off does not say what a person judges"
+    if kind not in CHECK_TYPES:
+        return kind, f"unknown check type `{kind}`, use {', '.join(CHECK_TYPES)} or sign-off"
+    return kind, None if re.fullmatch(r"\s*`[^`]*[^`\s][^`]*`\s*", rest) else f"check `{kind}` names no command in backticks"
+
+
 def check_feature(name, files, source, tests_text, root):
     errs, where = [], f"{name}"
     if isinstance(source, str):
@@ -86,18 +107,29 @@ def check_feature(name, files, source, tests_text, root):
         else:
             gherkin += "\n".join(FENCE_RE.findall(t)) + "\n"
             prose += FENCE_RE.sub("", t)
+    reqs = REQ_DEF_RE.findall(prose)
     for label, rx in (("criterion", AC_DEF_RE), ("invariant", INV_DEF_RE)):
         ids = rx.findall(prose)
+        if label == "criterion":
+            ids += [i for i, _ in reqs]
         for d in sorted({i for i in ids if ids.count(i) > 1}):
             errs.append(f"{where}: {label} {d} is defined more than once")
     acs, invs = set(AC_DEF_RE.findall(prose)), set(INV_DEF_RE.findall(prose))
+    need_scenario = set(acs)
+    for i, body in reqs:
+        kind, err = check_line(body)
+        if err:
+            errs.append(f"{where}: {i} {err}")
+        if kind == "test":
+            need_scenario.add(i)
+    acs |= {i for i, _ in reqs}
     covered, names = set(), []
     for sname, tags in scenarios(gherkin):
         names.append(sname)
         if not tags:
             errs.append(f"{where}: scenario \"{sname}\" has no tag")
         for t in tags:
-            m = re.fullmatch(r"@(AC\d+)", t)
+            m = re.fullmatch(r"@(AC\d+|[A-Z][A-Z0-9]+-\d{3})", t)
             if m and m.group(1) not in acs:
                 errs.append(f"{where}: scenario \"{sname}\" is tagged {t}, but no {m.group(1)} is defined")
             elif m:
@@ -106,7 +138,7 @@ def check_feature(name, files, source, tests_text, root):
             errs.append(f"{where}: scenario \"{sname}\" has no test with its name")
     for d in sorted({n for n in names if names.count(n) > 1}):
         errs.append(f"{where}: scenario name \"{d}\" is used more than once")
-    for a in sorted(acs - covered, key=lambda x: int(x[2:])):
+    for a in sorted(need_scenario - covered, key=lambda x: (len(x), x)):
         errs.append(f"{where}: {a} has no scenario tagged @{a}")
     if tests_text is not None:
         for i in sorted(invs, key=lambda x: int(x[3:])):
@@ -119,7 +151,7 @@ def check_feature(name, files, source, tests_text, root):
                 continue
             if not any((base / target).exists() for base in (f.parent, root)):
                 errs.append(f"{where}: link {target} in {f.name} does not resolve")
-    return errs, len(acs)
+    return errs, acs
 
 
 def check_contracts(docs, cmd):
@@ -149,13 +181,16 @@ def read_tests(dirs):
 
 
 def check(docs, tests=None, cmd=None):
-    errs, n_feat, n_ac = [], 0, 0
+    errs, n_feat, n_ac, owner = [], 0, 0, {}
     tests_text = read_tests(tests)
     for name, files, source in features(docs):
-        e, k = check_feature(name, files, source, tests_text, docs.parent)
+        e, ids = check_feature(name, files, source, tests_text, docs.parent)
         errs += e
+        for i in sorted(i for i in ids if "-" in i):
+            if owner.setdefault(i, name) != name:
+                errs.append(f"{i} is defined in {owner[i]} and {name}")
         n_feat += 1
-        n_ac += k
+        n_ac += len(ids)
     ce, warns = check_contracts(docs, cmd)
     return errs + ce, warns, n_feat, n_ac
 
@@ -233,6 +268,33 @@ def selftest():
     feature = "@AC2\nFeature: Import\n  Scenario: A duplicate order is rejected\n    Given x\n"
     errs, _, _, _ = run(spec=SPEC.split("```gherkin")[0], feature=feature)
     assert errs == ["import: AC1 has no scenario tagged @AC1"], errs
+    keyed = SPEC.replace("AC1", "ORDER-001").replace("AC2", "ORDER-002")
+    keyed = keyed.replace("imported once.\n", "imported once.\n  Check: test `pytest -k imported`\n")
+    keyed = keyed.replace("order is rejected.\n", "order is rejected.\n  Check: test `pytest -k duplicate`\n", 1)
+    errs, _, _, k = run(spec=keyed)
+    assert (errs, k) == ([], 2), errs
+    no_scenario = "- ORDER-003 (BR1): The list loads fast.\n  Check: {}\n- INV1:"
+    for check_line in ("budget `make budget`", "sign-off: the owner compares it with the design"):
+        errs, _, _, _ = run(spec=keyed.replace("- INV1:", no_scenario.format(check_line)))
+        assert errs == [], errs
+    for check_line, expect in [
+        ("test `pytest -k fast`", "ORDER-003 has no scenario"),
+        ("magic `x`", "unknown check type `magic`"),
+        ("budget", "names no command"),
+        ("budget ` `", "names no command"),
+        ("sign-off", "does not say what a person judges"),
+    ]:
+        errs, _, _, _ = run(spec=keyed.replace("- INV1:", no_scenario.format(check_line)))
+        assert any(expect in e for e in errs), (expect, errs)
+    errs, _, _, _ = run(spec=keyed.replace("  Check: test `pytest -k imported`\n", ""))
+    assert errs == ["import: ORDER-001 has no `Check:` line"], errs
+    errs, _, _, _ = run(spec=keyed.replace("@ORDER-002", "@ORDER-009"))
+    assert any("no ORDER-009 is defined" in e for e in errs), errs
+    other = "# P\n\n## Specs\n\n### Other\n\n- ORDER-001: x.\n  Check: sign-off: the owner reads it\n"
+    errs, _, _, _ = run(spec=keyed, readme=other)
+    assert errs == ["ORDER-001 is defined in import and Other"], errs
+    errs, _, _, _ = run(spec=SPEC + "\n- G-001: who pays?\n- SHA-256 is the hash.\n")
+    assert errs == [], errs
     readme = "# P\n\n## Specs\n\n### Login\n\n- AC1: Logs in.\n\n## Open questions\n"
     errs, _, n, _ = run(readme=readme)
     assert n == 2 and errs == ["Login: AC1 has no scenario tagged @AC1"], (n, errs)
