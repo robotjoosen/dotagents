@@ -1,0 +1,15 @@
+{
+  "name": "dotagents",
+  "owner": {
+    "name": "robotjoosen",
+    "url": "https://github.com/robotjoosen"
+  },
+  "description": "robotjoosen's agent skills.",
+  "plugins": [
+    {
+      "name": "rjstack",
+      "source": "./",
+      "description": "robotjoosen's agent skills: architecture, specs, tickets, docs, testing, release and the lifecycle that ties them together."
+    }
+  ]
+}

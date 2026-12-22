@@ -1,8 +1,9 @@
 #!/bin/sh
 # Install my skills from GitHub into the agents you pick.
 # Run: curl -fsSL https://raw.githubusercontent.com/robotjoosen/dotagents/main/install.sh | sh
-# Clones the repo to ~/.local/share/dotagents (or updates it), then links each of my
-# skills into the chosen agents' skills folders. Safe to rerun.
+# Clones the repo to ~/.local/share/dotagents (or updates it). Claude Code gets the
+# rjstack plugin; for the other agents each skill is linked into their skills folder.
+# Safe to rerun.
 set -eu
 
 repo="$HOME/.local/share/dotagents"
@@ -21,9 +22,24 @@ found=$(agents | while IFS='|' read -r name home dir; do
 done)
 targets=$(pick "$found" "Install for which agents?") || exit 1
 
+# Install the plugin, or update it, then drop the unprefixed links older versions made.
+# </dev/null: stdin is the target list, or this script itself.
+install_plugin() {
+  command -v claude >/dev/null || { echo "claude is not on your PATH" >&2; return 1; }
+  claude plugin marketplace add "$url" </dev/null
+  claude plugin marketplace update "$marketplace" </dev/null
+  claude plugin install "$plugin" </dev/null
+  claude plugin update "$plugin" </dev/null
+  remove_links "$claude_skills"
+}
+
 echo "$targets" | while read -r target; do
-  mkdir -p "$target"
   echo "== $target"
+  if [ "$target" = "$claude_skills" ]; then
+    install_plugin
+    continue
+  fi
+  mkdir -p "$target"
   my_skills | while read -r name; do
     dest="$target/$name"
     if [ -e "$dest" ] && [ ! -L "$dest" ]; then
