@@ -130,7 +130,7 @@ Summaries are paraphrased; the linked page is the authority. Source: refactoring
 - Family: Moving Features between Objects
 - Fixes: Incomplete Library Class when one needed method is missing from a class you cannot edit
 - Use when: you need a single utility-style operation, ideally repeated in places, on a third-party object
-- Mechanics: add a method in the client class → pass the utility object in as a parameter → extract the relevant code into it and call it → record its future home in a ticket → run tests
+- Mechanics: add a method in the client class → pass the utility object in as a parameter → extract the relevant code into it and call it → mark it with a foreign-method comment suggesting a future home → run tests
 - Watch for: maintainers may not see why it lives here; with several such methods, prefer Introduce Local Extension
 - Source: https://refactoring.guru/introduce-foreign-method
 

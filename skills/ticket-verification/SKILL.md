@@ -31,7 +31,6 @@ A reviewer who cannot answer a question from the code asks the author.
 - Behavior changes need a test that would fail without the change, or a run against the real artifact.
 - A verdict belongs to one head SHA. A new SHA voids it. Record verdict, SHA, and evidence together.
 - A worker's report is a claim, not evidence. The diff, not the worker's account, shows what changed. Re-prove runtime claims on the real stack (real container, raw sockets, parallel requests, fuzzed inputs, the original failure reproduced on the fixed build) and name each claim as a check in the verifier brief. Compare collected test IDs with the previous SHA; none may go missing.
-- A comment, docstring, or name is a claim too. Answer from what the code does; where the two disagree, the code is what ships and the comment is a finding.
 - For an API ticket, check that the contract document exists, covers every endpoint, method, and status the code serves, and that the contract test fails when the contract or a response is mutated. A contract test that reads no contract file is a failed verdict.
 - A ticket's verifier runs on a different model than its worker. Same-model verification is one model agreeing with itself and does not count. Agreement across models is high signal.
 - A failed verdict gets a fresh fix ticket, not a re-verify.
