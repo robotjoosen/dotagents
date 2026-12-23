@@ -13,7 +13,8 @@ an unknown or circular depends_on, a missing or empty section, a link that does 
 a criterion id (ORDER-001) that the linked spec does not define, a linked spec of which the ticket
 names no criterion, a ready ticket with an open question, a blocked ticket
 that names no gate. Warnings: a ready ticket that links no spec, a
-criterion such as "it works".
+criterion such as "it works". A document with short ids (N1) counts as the spec when `## Spec` names
+one that it defines; G1 is a gate, not a criterion.
 """
 import argparse
 import re
@@ -28,6 +29,7 @@ SECTIONS = ["Situation", "Desired outcome", "Out of scope", "Spec", "Notes"]
 LINK_RE = re.compile(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)|`([^`\s]+\.(?:md|feature|ya?ml|json))`")
 REQ_DEF_RE = re.compile(r"^\s*[-*]\s+\**([A-Z][A-Z0-9]+-\d{3})\**(?:\s*\([^)\n]*\))?\**:", re.M)
 REQ_REF_RE = re.compile(r"\b[A-Z][A-Z0-9]+-\d{3}\b")
+SHORT_DEF_RE = re.compile(r"^\s*[-*]\s+\**([A-FH-Z]\d{1,3})\**(?:\s*\([^)\n]*\))?\**:", re.M)
 GATE_RE = re.compile(r"\bG-?\d+\b")
 OPEN_Q_RE = re.compile(r"^\s*[-*]?\s*\**open question\b", re.I | re.M)
 VAGUE_RE = re.compile(r"\bit works\b|\bfeels? right\b|\bworks as expected\b", re.I)
@@ -64,6 +66,13 @@ def parse(text):
 
 def criteria(path):
     return set(REQ_DEF_RE.findall(path.read_text())) if path.is_file() else set()
+
+
+def names_short_id(spec, path):
+    """True when the spec section names an id such as N1 that the document defines."""
+    if path.suffix != ".md":
+        return False
+    return any(re.search(rf"\b{i}\b", spec) for i in SHORT_DEF_RE.findall(path.read_text()))
 
 
 def cycles(deps):
@@ -133,7 +142,7 @@ def check(folder, root):
             hit = next((p for p in (root / target, f.parent / target) if p.exists()), None)
             if hit is None:
                 errs.append(f"{where}: link `{target}` does not resolve")
-            elif hit.name == "spec.md" or (hit.suffix == ".md" and criteria(hit)):
+            elif hit.name == "spec.md" or (hit.suffix == ".md" and criteria(hit)) or names_short_id(spec, hit):
                 specs_linked.append(hit)
         defined = set().union(*(criteria(p) for p in specs_linked))
         keys = {i.split("-")[0] for i in defined}
@@ -233,6 +242,18 @@ def selftest():
     assert any("cycle" in e for e in errs), errs
     errs, _, _ = run([{"id": "T1", "status": "blocked", "notes": "Waits on G-003."}])
     assert errs == [], errs
+    short = "- N1: adds\n- N2 (proposed): lists\n"
+    assert run([{"id": "T1", "spec": f"N2 of {link}"}], spec=short)[:2] == ([], [])
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "docs").mkdir()
+        (root / "docs/README.md").write_text(short + "- BR1: a rule\n- G1: a gate\n")
+        (root / "tickets").mkdir()
+        for named, expected in [("N2", 0), ("N7", 1), ("BR1", 1), ("G1", 1), ("nothing", 1)]:
+            (root / "tickets/T1.md").write_text(TICKET.format(
+                id="T1", title="x", status="ready", deps="[]", notes="none", spec=f"{named} of [x](docs/README.md)"))
+            errs, warns, _ = check(root / "tickets", root)
+            assert (len(errs), len(warns)) == (0, expected), (named, errs, warns)
     _, warns, _ = run([{"id": "T1", "spec": "It works."}])
     assert any("links no spec" in w for w in warns) and any("untestable" in w for w in warns), warns
     with tempfile.TemporaryDirectory() as d:
