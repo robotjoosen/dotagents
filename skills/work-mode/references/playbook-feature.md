@@ -1,6 +1,6 @@
 # Feature
 
-1. **Find the source.** Read the ticket, spec, contract and ADRs. New behavior with no spec: run `spec-writing` first and commit it as `proposed`. A missing decision about shape: design playbook.
+1. **Start from an accepted ticket,** checked with "Take it in" in `handoff.md`, and read the spec, contract and ADRs it links. None yet: `spec-writing`, then the tickets playbook, and build after the yes. A missing decision about shape: design playbook.
 2. **Name the data shape** and where it lives, before any logic. A fork that running something can settle: prototype playbook.
 3. `test-strategy`: plan the checks from the spec's criteria.
 4. **Build in small steps** on a branch, each with its check seen failing and then passing, each committed. Follow `language-standards` and run its comment check; use `design-patterns` and `refactoring` when the problem they describe shows up.

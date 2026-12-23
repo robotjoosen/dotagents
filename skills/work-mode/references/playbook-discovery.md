@@ -14,6 +14,6 @@ From a need to a problem worth solving. Run only the skills whose condition hold
 
 - The problem statement says who has the problem and what it costs them, the outcome has a measure, and out of scope is written.
 - When made: `check_glossary.py` from `domain-glossary` and `check_requirements.py` from `requirement-catalog` pass on `docs/`.
-- All of it is committed in `docs/` as `proposed`, and acceptance is asked.
+- All of it is committed in `docs/` as `proposed`. When building follows, acceptance is asked with the tickets (tickets playbook); else ask now.
 
-**Next:** design when there is a choice of shape, else the spec step of the feature playbook.
+**Next:** design when there is a choice of shape, else `spec-writing` and then the tickets playbook.

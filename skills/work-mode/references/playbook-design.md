@@ -30,4 +30,4 @@ From a problem to an accepted shape and a spec. Run only the skills whose condit
 - The review verdict is `approve`, or `approve with conditions` with each condition a ticket to write.
 - Every exchange has a contract owner, and every roadmap state can ship and roll back on its own.
 - `check_spec.py` from `spec-writing` passes on `docs/` with the project's contract validator. When a requirement catalog exists, `check_requirements.py --traced` passes too.
-- All of it is committed in `docs/` as `proposed`, and acceptance is asked once, for the whole set of paths.
+- All of it is committed in `docs/` as `proposed`. When building follows, acceptance is asked with the tickets (tickets playbook); else ask now, once, for the whole set of paths.
