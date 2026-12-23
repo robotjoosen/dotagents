@@ -3,8 +3,9 @@
 Usage: python3 check_comments.py [--base REF] [--repo DIR] [--allow REGEX ...]
        python3 check_comments.py --selftest
 
-Checks the lines added since REF (default HEAD), untracked files included, in Python, Go,
-PHP, JavaScript and TypeScript. Other file types are counted as not checked.
+Checks the lines added since the merge base of REF (default HEAD) and HEAD, untracked files
+included, in Python, Go, PHP, JavaScript and TypeScript. Other file types are counted as not
+checked. Needs git 2.30 or later.
 
 Allowed: directives a tool reads, licence headers, Go doc comments on a package or an
 exported name, PHPDoc with a type tag, and whatever --allow matches at the start of the
@@ -288,7 +289,7 @@ def added_lines(repo, base):
     changed = {}
     current = None
     options = ["--unified=0", "--no-color", "--no-ext-diff", "--src-prefix=a/", "--dst-prefix=b/", "--relative"]
-    for line in git(repo, "diff", *options, base, "--").splitlines():
+    for line in git(repo, "diff", *options, "--merge-base", base, "--").splitlines():
         if line.startswith("diff --git "):
             current = None
         elif line.startswith("+++ b/") and current is None:
@@ -364,6 +365,15 @@ def selftest():
             failures.append(f"diff: {found} {unreadable} {checked}")
         if len(check(repo, "HEAD", [re.compile("new")])[0]) != 1:
             failures.append("--allow is ignored")
+        git(repo, "branch", "feature")
+        (repo / "old.py").write_text("x = 1\n")
+        git(repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qam", "base drops a comment")
+        git(repo, "branch", "moved")
+        git(repo, "checkout", "-q", "feature")
+        (repo / "old.py").write_text("# old\nx = 1\ny = 2  # new\n")
+        found = check(repo, "moved")[0]
+        if [(name, c.first) for name, c in found] != [("new é.go", 3), ("old.py", 3)]:
+            failures.append(f"moved base: {found}")
     print("\n".join(failures) or f"selftest passed, {len(SAMPLES)} samples")
     return 1 if failures else 0
 
