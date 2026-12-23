@@ -1,6 +1,6 @@
 ---
 name: ticket-writing
-description: Use when writing a new ticket, story, or issue, turning a request or briefing into tickets, or splitting one ticket into smaller tickets (not into briefs for workers).
+description: Use when writing a new ticket, story, or issue, turning a request or briefing into tickets or a feature with parts, or splitting a ticket into smaller ones (not into briefs for workers).
 ---
 
 # Ticket writing
@@ -87,3 +87,16 @@ Scenario: A duplicate name is rejected
 - Link every sibling in `## Notes` and record the order in `depends_on`.
 - Put downstream requirements in the upstream ticket. When ticket B needs something from ticket A (a type, a parser, a header), A's `## Spec` states it, so A's verifier checks it.
 - Building on an unlanded dependency (stubs) is a recorded decision per ticket. In the same decision, create the re-verify ticket that runs the e2e unstubbed after the dependency lands, with an owner and a `depends_on`. State in `## Spec` that the stub must be as strict as the real contract, has its own tests, and that the worker lists every stub-versus-real difference.
+
+## Splitting a request into a feature
+
+A request that needs several tickets for one outcome is a feature: one ticket for the outcome, and one for each part. Unrelated fixes are separate tickets, not a feature.
+
+- **The feature ticket** holds the outcome and the criteria that only show when the parts work together. It `depends_on` its parts. In a tracker, it is the parent issue and the parts are its sub-issues.
+- **Three to five parts.** One part is an ordinary ticket. For more than five, make two features that are each useful on their own.
+- **Cut by behavior, not by layer.** Each part has a result that can be seen and tested, passes the project's checks by itself, and leaves everything that worked working.
+- **Every criterion has one home:** one part, or the feature. Go through the request once more and point at the ticket for each thing it asks.
+- **Order:** first the part that others need or that is most likely to fail. Use `depends_on` only for a real need, so that the other parts can run at the same time.
+- **Specs and contracts come before the feature.** They are accepted first, and are not a part.
+- **Test in two sizes**, when the project's tooling allows it: quick checks for each part, and the full tests with one independent verification for the whole feature. Say so in the feature ticket.
+- **After that verification**, what does harm is solved in this feature. Everything else goes together into one follow-up ticket.
