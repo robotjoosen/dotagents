@@ -49,6 +49,7 @@ Read the file in full before you apply one. In the report, name each principle t
 | `references/principle-smallest-change.md` | Sizing a change; tempted to add a layer, option or abstraction |
 | `references/principle-attack-the-premise.md` | Two fixes that share an assumption failed |
 | `references/principle-source-first.md` | Code, ticket and document disagree, or none of them says |
+| `references/principle-code-over-comments.md` | Reading code that has comments, or tempted to write one |
 | `references/principle-one-home-per-fact.md` | About to write down something that may already be written |
 | `references/principle-model-the-domain.md` | Before logic with state, many branches, or a repeated shape |
 | `references/principle-guard-the-boundary.md` | Validation, error handling, or an adapter to something external |

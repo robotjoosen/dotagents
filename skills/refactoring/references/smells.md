@@ -111,7 +111,7 @@ Summaries are paraphrased; the linked page is the authority. Source: refactoring
 - Signs: Code leaning on lots of explanatory comments to be understood.
 - Why it hurts: Comments often mask unclear code that could be restructured so they are unnecessary.
 - Treat with: Extract Variable; Extract Method; Rename Method; Introduce Assertion (for stated preconditions)
-- Leave it when: The comment explains why something is done a certain way, or documents a complex algorithm already simplified as far as possible.
+- Leave it when: The language's standard or a tool asks for it. The source page also keeps comments that explain why; here a why goes in a name, a test, an ADR or the commit message.
 - Source: https://refactoring.guru/smells/comments
 
 ### Duplicate Code

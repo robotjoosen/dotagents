@@ -10,4 +10,4 @@ The structure changes, the behavior does not. A bug or missing feature you meet 
 6. **Compare old and new** on the real artifact: same inputs, diffed outputs.
 7. `ticket-verification`, on a different model than the author, for anything larger than one file.
 
-**Done when:** the pin passes unchanged, the outputs match, and the result is simpler to read. If it is not simpler, revert it and say so.
+**Done when:** the pin passes unchanged, the outputs match, the comment check of `language-standards` is clean, and the result is simpler to read. If it is not simpler, revert it and say so.

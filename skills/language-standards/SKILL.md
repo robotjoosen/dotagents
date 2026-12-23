@@ -28,6 +28,24 @@ Design in the language's own idiom; do not import a Java shape into a language t
 
 Where the repo has a convention, follow it unless it is the problem, and then say so.
 
+## Comments
+
+Code carries no comments. When one disagrees with the code, the code is what runs: never read, explain or change code on the word of a comment.
+
+- **The language's standard overrules this** where it asks for documentation: Python docstrings on public names (PEP 257), Go doc comments on packages and exported names. The repo's own linter config counts too.
+- Also allowed: what a tool reads (`//go:embed`, `# noqa`, `@ts-expect-error`, PHPDoc types) and licence headers.
+- Documentation says what a caller needs. It never explains the body, tells history, or holds a rule that the code does not enforce.
+- "But this one explains why": a why goes in a name, a test, an ADR or the commit message. A TODO is a ticket.
+- Changing code under a comment: remove the comment, or correct it when the standard asks for it. Leave comments elsewhere alone.
+
+Run it on every change, and fix each line it prints:
+
+```sh
+python3 <this skill>/scripts/check_comments.py --base <branch the change starts from>
+```
+
+It checks added lines in Python, Go, PHP, JavaScript and TypeScript. A comment the repo's convention requires is let through with `--allow <regex>`, naming that convention in the report. For another language, read the diff.
+
 ## Rules
 
 - Use the version of the standard the project already targets (Go version in `go.mod`, Python and PHP version in the config). If unsure, check; do not assume.
