@@ -22,11 +22,12 @@ found=$(agents | while IFS='|' read -r name home dir; do
 done)
 targets=$(pick "$found" "Install for which agents?") || exit 1
 
-# Install the plugin, or update it, then drop the unprefixed links older versions made.
+# Install the plugin from the clone, or update it, then drop the unprefixed links older versions made.
+# The clone, not the URL: Claude Code 2.1.357 cannot update a marketplace from a SHA-256 repo.
 # </dev/null: stdin is the target list, or this script itself.
 install_plugin() {
   command -v claude >/dev/null || { echo "claude is not on your PATH" >&2; return 1; }
-  claude plugin marketplace add "$url" </dev/null
+  claude plugin marketplace add "$repo" </dev/null
   claude plugin marketplace update "$marketplace" </dev/null
   claude plugin install "$plugin" </dev/null
   claude plugin update "$plugin" </dev/null
