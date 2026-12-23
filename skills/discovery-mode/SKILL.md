@@ -32,6 +32,28 @@ At the start, name the playbook and the ticket home, as "Start" in `../work-mode
 - **Challenge the idea.** Say when the evidence does not support it, when something that exists already solves it, or when it is not worth doing. "Do not build this" is a valid result, and needs no ticket.
 - **Stop after the tickets playbook.** The yes makes a ticket ready for build mode, not for you.
 
+## The request for the yes
+
+Unless the result is "do not build this", write the spec and the tickets first, also when answers are missing: an open question blocks a ticket, it does not replace the spec.
+
+Then end your message with this form, filled in, in this order. No ticket is listed above it. Leave no line out, and write `nothing` where nothing is needed.
+
+```markdown
+## Request for your yes
+
+**Design review:** <verdict, and the model that gave it> or `not reviewed`
+**Test command:** <the project command the `Check:` lines use>: <its result here> or `not tried`
+**Already there:** <each thing the plan needs to exist: a running service, an account, a device>: <who said it or what showed it> or `not known`
+
+| Ticket | Outcome | Stands on | Out of scope | Defaults taken | Needs to start |
+| --- | --- | --- | --- | --- | --- |
+| <id> | <one sentence> | <documents, criterion ids> | | | <parts, access, a person; mark each `there`, `missing` or `not known`> |
+
+Which of these tickets do you accept?
+```
+
+A thing marked `not known` is an open question or an assumption in the documents too, never a fact. A file that configures a service does not show that it runs.
+
 ## Done when
 
 - The "Done when" of every playbook you ran holds.
