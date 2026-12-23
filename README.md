@@ -17,6 +17,10 @@ claude plugin marketplace add robotjoosen/dotagents
 claude plugin install rjstack@dotagents
 ```
 
+## Work mode
+
+`/rjstack:work-mode <what you want>` takes a task from request to proven result: it picks a playbook, runs the skills that playbook names, and reads a principle only when one applies. It starts only when you ask for it. Every other skill also works on its own.
+
 ## Uninstall
 
 ```sh
