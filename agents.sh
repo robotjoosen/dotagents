@@ -24,11 +24,21 @@ my_skills() {
   done
 }
 
-# Print the links in skills folder $1 that point to one of my skills.
+# Print the links in skills folder $1 that point into my skills, also to one I since removed.
 my_links() {
-  my_skills | while read -r name; do
-    if [ -L "$1/$name" ] && [ "$(readlink "$1/$name")" = "$repo/skills/$name" ]; then
-      echo "$1/$name"
+  for link in "$1"/*; do
+    if [ -L "$link" ]; then
+      case "$(readlink "$link")" in "$repo/skills/"*) echo "$link" ;; esac
+    fi
+  done
+}
+
+# Remove the links in skills folder $1 to skills that no longer exist.
+remove_dead_links() {
+  my_links "$1" | while read -r link; do
+    if [ ! -e "$link" ]; then
+      rm "$link"
+      echo "removed link ${link##*/}: the skill no longer exists"
     fi
   done
 }

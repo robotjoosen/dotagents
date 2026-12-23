@@ -40,6 +40,7 @@ echo "$targets" | while read -r target; do
     continue
   fi
   mkdir -p "$target"
+  remove_dead_links "$target"
   my_skills | while read -r name; do
     dest="$target/$name"
     if [ -e "$dest" ] && [ ! -L "$dest" ]; then

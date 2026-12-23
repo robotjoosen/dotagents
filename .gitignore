@@ -32,7 +32,6 @@
 !/skills/incident-response/
 !/skills/interoperability-map/
 !/skills/language-standards/
-!/skills/lifecycle-orchestration/
 !/skills/observability-design/
 !/skills/okf-bundle/
 !/skills/outcome-review/
@@ -56,5 +55,6 @@
 !/skills/ticket-verification/
 !/skills/ticket-writing/
 !/skills/transition-roadmap/
+!/skills/work-mode/
 
 __pycache__/
