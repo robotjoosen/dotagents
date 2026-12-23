@@ -9,7 +9,8 @@ Usage:
   python3 check_tickets.py --selftest
 
 Errors: missing or unknown front matter, a ticket id that is not the file name, a bad status,
-an unknown or circular depends_on, a missing or empty section, a link that does not resolve,
+an unknown or circular depends_on, a missing or empty section, a link that does not resolve
+(a bare file name in backticks, such as `notes.json`, is a link only when that file exists),
 a criterion id (ORDER-001) that the linked spec does not define, a linked spec of which the ticket
 names no criterion, a ready ticket with an open question, a blocked ticket
 that names no gate. Warnings: a ready ticket that links no spec, a
@@ -131,6 +132,8 @@ def check(folder, root):
             if re.match(r"^[a-z]+:", target):
                 continue  # a URL
             hit = next((p for p in (root / target, f.parent / target) if p.exists()), None)
+            if hit is None and b and "/" not in b:
+                continue
             if hit is None:
                 errs.append(f"{where}: link `{target}` does not resolve")
             elif hit.name == "spec.md" or (hit.suffix == ".md" and criteria(hit)):
@@ -222,6 +225,10 @@ def selftest():
     for t, expect in cases:
         errs, _, _ = run([t])
         assert any(expect in e for e in errs), (expect, errs)
+    errs, _, _ = run([{"id": "T1", "notes": "Notes are kept in `notes.json`."}])
+    assert errs == [], errs
+    errs, _, _ = run([{"id": "T1", "notes": "See `docs/missing.md` and [x](missing.md)."}])
+    assert len(errs) == 2 and all("does not resolve" in e for e in errs), errs
     link, keyed = "[import](docs/specs/import/spec.md)", "- ORDER-001: imports\n  Check: test `make t`\n"
     errs, warns, _ = run([{"id": "T1", "spec": f"ORDER-001 of {link}, hashed with SHA-256."}], spec=keyed)
     assert (errs, warns) == ([], []), (errs, warns)
