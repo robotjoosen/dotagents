@@ -13,7 +13,7 @@ Source: the structure and part of the principles are adapted from `poteto-mode` 
 ## Start
 
 1. State the goal in one sentence, and what will prove it is reached.
-2. Match the task to one playbook below and read it. One skill covers the whole request: run that skill alone. A change with one obvious edit: make it, check it, report.
+2. Match the task to one playbook below and read it. One skill covers the whole request: run that skill alone. One obvious edit that changes no behavior a user can see (a typo, a wording, a dead link): make it, check it, report.
 3. Copy the playbook's steps to the task list. A step whose condition does not hold stays on the list as `skipped: <reason>`.
 4. Work through them. Read a principle when its "applies when" holds, before you make the choice.
 
@@ -27,7 +27,7 @@ A task that changes kind (a bug turns out to be a missing decision) moves to the
 | An idea or need whose problem is unclear | `references/playbook-discovery.md` |
 | A choice of shape: system, boundary, platform, data, integration, migration | `references/playbook-design.md` |
 | A question that running something can settle | `references/playbook-prototype.md` |
-| Turn accepted documents into tickets | `references/playbook-tickets.md` |
+| Turn documents into tickets the human can accept | `references/playbook-tickets.md` |
 | Add or change behavior | `references/playbook-feature.md` |
 | Something behaves wrongly | `references/playbook-bug-fix.md` |
 | Change structure, keep behavior | `references/playbook-refactoring.md` |
@@ -68,10 +68,10 @@ Read the file in full before you apply one. In the report, name each principle t
 
 ## What you decide, what the human decides
 
-- **Do it:** everything you can undo inside the repository: code, branches, drafts, prototypes, tickets.
+- **Do it:** everything you can undo inside the repository: branches, drafts, prototypes, tickets, and code that an accepted ticket, a bug or a refactoring asks for.
 - **Stop for a yes:** merging to a shared branch, releasing or deploying, deleting data, force-pushing a shared branch, spending money, and any message or post others will see.
-- **Only the human accepts a source of truth** (problem statement, principles, ADR, spec, contract, standard, roadmap). Commit it as `proposed` where `docs-levels` puts it and ask for acceptance. No default, review verdict or agent accepts it. When the human does, quote their words and set the status.
-- **Work goes on against a proposed source, on a branch.** Nothing built on it merges or ships before it is accepted.
+- **Only the human accepts a source of truth** (problem statement, principles, ADR, spec, contract, standard, roadmap). Commit it as `proposed` where `docs-levels` puts it and ask for acceptance. No default, review verdict or agent accepts it. When the human does, quote their words and set the status. When building follows, this goes through tickets: `references/handoff.md` says where they live, how to ask, and how to record the yes.
+- **New behavior is built from an accepted ticket,** however small it is, and also on a branch. A new command, option, field, message or endpoint is new behavior. The request that asks for it is not the yes: the human has not seen the defaults you would pick. Write the spec lines and the ticket, ask, and end there when nothing else is left to do. A bug fix and a refactoring need no ticket.
 - **Park a question, do not wait on it.** Write it as a gate in the `program-ledger` format, with the default you take: in `gates.md` when the work has a state directory, else in the report.
 - **Say no.** Asked for a judgment, give yours, also when it is "this is not worth doing".
 

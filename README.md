@@ -19,7 +19,12 @@ claude plugin install rjstack@dotagents
 
 ## Work mode
 
-`/rjstack:work-mode <what you want>` takes a task from request to proven result: it picks a playbook, runs the skills that playbook names, and reads a principle only when one applies. It starts only when you ask for it. Every other skill also works on its own.
+`/rjstack:work-mode <what you want>` takes a task from request to proven result: it picks a playbook, runs the skills that playbook names, and reads a principle only when one applies. It starts only when you ask for it. New behavior is built only from a ticket you accepted; tickets live in files, GitHub issues or Jira. Every other skill also works on its own.
+
+Two modes cover half of that road each, with the same rules:
+
+- `/rjstack:discovery-mode <idea>` ends with tickets for you to accept, and the documents they stand on. It writes no product code.
+- `/rjstack:build-mode <ticket or bug>` ends with verified work on a branch.
 
 ## Uninstall
 
