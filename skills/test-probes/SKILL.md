@@ -40,6 +40,7 @@ A worker's report is a claim, not evidence. Re-prove runtime behavior on the rea
 ## Suite comparison
 
 - Run the full suite before and after. Compare collected test IDs with the previous revision; none may go missing.
+- When a system runs the full suite itself on the same revision, or the suite takes longer than the time you have, do not run it. Compare the lists of test IDs, run the tests of the changed code, and say who runs the rest.
 - Report skipped tests separately, and e2e results separately from the skipped count.
 - Flaky is a finding, not noise. Reproduce it, then report the conditions.
 

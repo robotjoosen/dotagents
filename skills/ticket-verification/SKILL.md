@@ -38,6 +38,25 @@ A reviewer who cannot answer a question from the code asks the author.
 - When a verifier passes a worker's undeclared design decision, record the decision in the verdict evidence.
 - Findings use one scale: Blocker, Major, Minor, Nit. An open Blocker or Major fails the verdict.
 
+  | Rank | The finding is one of these |
+  | --- | --- |
+  | Blocker | Work or data can be lost; a secret or personal data can leak; something runs or costs money without an end; something that worked before no longer works |
+  | Major | A criterion of the ticket is not met, or only in part; a behavior change has no proof (see above); a rule of the spec or of the project's standards is broken; the change does something that the ticket leaves out of scope |
+  | Minor | A case that no criterion covers and that is rare; a text or name that misleads; code that can be simpler |
+  | Nit | A matter of taste |
+
+  In doubt between two ranks, take the higher one. A problem that shows only with a setting on is ranked as if that setting is on.
+
+## Verification in a harness
+
+When a system starts the verifier and moves the ticket by itself:
+
+- The ranks and the verdict rules above stay. Only the steps around them change.
+- Its form of the answer replaces the report below. A failed verdict is its answer for "not good enough", and every finding keeps its rank.
+- Commands that it runs itself on the same SHA are not run again. Name them as "run by the system", not as evidence.
+- When nobody can answer a question, the unanswered question is a finding.
+- When it sends the same ticket back instead of making a fix ticket, each time counts as a failed round.
+
 ## Verifier brief
 
 When another agent verifies, fill every slot; write "none" rather than drop one.

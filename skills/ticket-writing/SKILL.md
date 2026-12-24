@@ -99,4 +99,4 @@ A request that needs several tickets for one outcome is a feature: one ticket fo
 - **Order:** first the part that others need or that is most likely to fail. Use `depends_on` only for a real need, so that the other parts can run at the same time.
 - **Specs and contracts come before the feature.** They are accepted first, and are not a part.
 - **Test in two sizes**, when the project's tooling allows it: quick checks for each part, and the full tests with one independent verification for the whole feature. Say so in the feature ticket.
-- **After that verification**, what does harm is solved in this feature. Everything else goes together into one follow-up ticket.
+- **After that verification**, every open Blocker and Major (the ranks of `ticket-verification`) is solved in this feature. Minor and Nit findings go together into one follow-up ticket.
